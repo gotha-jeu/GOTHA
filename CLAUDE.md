@@ -56,11 +56,14 @@ Les données de référence (`donnees/cartes.json`, `castes.json`, `REGLES.md`) 
 - V1 à V10 : développement sur claude.ai.
 - Reprise du 16 décembre 2026 : version graphique définitive, puis deux correctifs. D'abord, la fiche défile au lieu d'écraser le portrait à 320 px. Ensuite, la fiche d'un collaborateur éliminé se ferme.
 - Publié comme artifact claude.ai « Gotha — jeu de cartes ». Pour cette publication, `../polices/` est réécrit en `polices/`, car l'artifact sert `index.html` à la racine.
+- Correctif du 16 décembre 2026 : l'invité qui recharge sa page reprend la numérotation de ses actions après le dernier accusé de l'hôte. Sans cela, l'hôte les ignorait toutes.
+- Publié sur GitHub Pages le 16 décembre 2026 : https://gotha-jeu.github.io/GOTHA/ (dépôt public `gotha-jeu/GOTHA`). Le workflow `.github/workflows/pages.yml` relance simulation et e2e à chaque push sur `main`, et ne publie que si les deux passent. Le site ne contient que `jeu/`, `polices/` et la redirection `index.html`.
+- **Anonymat** : l'identité de l'auteur ne doit apparaître nulle part, ni dans les fichiers ni dans les commits. Ce dépôt signe ses commits « GOTHA <gotha@localhost> » (configuration locale).
 
 ## Chantiers en attente
 
 1. Tester le multijoueur sur **deux vrais appareils**, avec PeerJS et le salon claude.ai : partie complète, revanche, coupure réseau.
 2. Si l'hôte recharge sa page, la partie est perdue, car l'état n'existe qu'en mémoire chez l'hôte. On pourrait le sauvegarder ou le confier à l'invité.
 3. Raccourcir les noms de carte les plus longs, avec l'accord de l'auteur sur les nouveaux noms.
-4. Web app installable (manifest, service worker, icônes) au nom de Gotha, puis hébergement public.
+4. Web app installable (manifest, service worker, icônes) au nom de Gotha. L'hébergement public est fait (GitHub Pages).
 5. Consolider les feuilles de style, sans changer le rendu.

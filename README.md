@@ -4,6 +4,10 @@
 
 Jeu de cartes satirique dans les coulisses du pouvoir. Six castes (Politique, Ingénieur, Artiste, Affaires, Juriste, Médias) et des Neutres. Trois façons de jouer : contre l'IA, à deux sur le même appareil, ou en ligne avec un code de partie.
 
+## Jouer en ligne
+
+https://gotha-jeu.github.io/GOTHA/
+
 ## Jouer en local
 
 ```bash
