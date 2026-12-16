@@ -62,7 +62,7 @@ Les données de référence (`donnees/cartes.json`, `castes.json`, `REGLES.md`) 
 
 ## Chantiers en attente
 
-1. Tester le multijoueur sur **deux vrais appareils**, avec PeerJS et le salon claude.ai : partie complète, revanche, coupure réseau.
+1. Multijoueur sur **deux vrais appareils** : une partie en ligne via le site GitHub Pages (PeerJS) a fonctionné le 16 décembre 2026. Restent à éprouver : revanche, coupure réseau, et le salon claude.ai.
 2. Si l'hôte recharge sa page, la partie est perdue, car l'état n'existe qu'en mémoire chez l'hôte. On pourrait le sauvegarder ou le confier à l'invité.
 3. Raccourcir les noms de carte les plus longs, avec l'accord de l'auteur sur les nouveaux noms.
 4. Web app installable (manifest, service worker, icônes) au nom de Gotha. L'hébergement public est fait (GitHub Pages).
