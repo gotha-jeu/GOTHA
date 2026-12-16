@@ -1,0 +1,8 @@
+# Tests
+jeu/.test.html
+tests/captures/
+# Systèmes
+.DS_Store
+Thumbs.db
+__pycache__/
+node_modules/

@@ -1,0 +1,34 @@
+# GOTHA
+
+*Pour monter, il faut bien marcher sur quelqu'un.*
+
+Jeu de cartes satirique dans les coulisses du pouvoir. Six castes (Politique, Ingénieur, Artiste, Affaires, Juriste, Médias) et des Neutres. Trois façons de jouer : contre l'IA, à deux sur le même appareil, ou en ligne avec un code de partie.
+
+## Jouer en local
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+Ouvrir ensuite http://127.0.0.1:8000/jeu/
+
+## Vérifier
+
+```bash
+node outils/simulation.js 300          # 300 parties IA contre IA : moteur et équilibrage
+pip install playwright && python3 -m playwright install chromium
+python3 tests/e2e.py                   # solo (320 à 1 440 px), galerie et règles, même appareil, en ligne
+```
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `jeu/` | le jeu : `index.html` (HTML + CSS + JS), images WebP, PeerJS |
+| `polices/` | Barlow et Barlow Condensed (licence SIL OFL) |
+| `donnees/` | exports de référence : cartes, castes, règles |
+| `outils/` | simulateur IA, feuille des polices |
+| `tests/` | tests de bout en bout Playwright |
+
+Les consignes de développement (direction artistique définitive, architecture, chantiers en attente) sont dans `CLAUDE.md`.
+
+Tous les personnages sont des archétypes fictifs. Toute ressemblance avec une personne réelle relèverait du pur génie satirique.

@@ -1,0 +1,99 @@
+{
+  "pol": {
+    "nom": "Politique",
+    "couleur": "#2d5fae",
+    "emoji": "🏛️",
+    "chef": "Le Chef de Parti",
+    "mecanique": "Majorité",
+    "description": "Occuper le terrain : bonus quand tu as plus de collaborateurs que l'adversaire. Coups de force et contrôle.",
+    "pouvoir": {
+      "nom": "Nomination",
+      "cout": 2,
+      "texte": "Invoque un Conseiller 1/1."
+    },
+    "medaillon": "img/ui/m-pol.webp",
+    "cadre": "img/ui/cadre-pol.webp"
+  },
+  "ing": {
+    "nom": "Ingénieur",
+    "couleur": "#1d8a95",
+    "emoji": "⚙️",
+    "chef": "Le CTO",
+    "mecanique": "Itération",
+    "description": "Des collaborateurs qui grandissent à chaque carte Ingénieur jouée. Lent au départ, écrasant ensuite.",
+    "pouvoir": {
+      "nom": "Mise à jour",
+      "cout": 2,
+      "texte": "+1/+1 à un de tes collaborateurs au hasard."
+    },
+    "medaillon": "img/ui/m-ing.webp",
+    "cadre": "img/ui/cadre-ing.webp"
+  },
+  "art": {
+    "nom": "Artiste",
+    "couleur": "#8a3fb0",
+    "emoji": "🎨",
+    "chef": "La Directrice Artistique",
+    "mecanique": "Inspiration",
+    "description": "Se déclenche quand tu joues une carte d'une autre caste : la caste rêvée des decks hybrides. Effets imprévisibles.",
+    "pouvoir": {
+      "nom": "Improvisation",
+      "cout": 2,
+      "texte": "Inflige 1 à 3 dégâts à un ennemi au hasard."
+    },
+    "medaillon": "img/ui/m-art.webp",
+    "cadre": "img/ui/cadre-art.webp"
+  },
+  "aff": {
+    "nom": "Affaires",
+    "couleur": "#c9a227",
+    "emoji": "💼",
+    "chef": "Le PDG",
+    "mecanique": "Rachat",
+    "description": "Influence en plus, pioche, et rachat des collaborateurs adverses. L'argent n'a pas d'odeur, il a un plan.",
+    "pouvoir": {
+      "nom": "Note de frais",
+      "cout": 2,
+      "texte": "Pioche une carte, qui coûte 1 de moins."
+    },
+    "medaillon": "img/ui/m-aff.webp",
+    "cadre": "img/ui/cadre-aff.webp"
+  },
+  "jur": {
+    "nom": "Juriste",
+    "couleur": "#8c1d2c",
+    "emoji": "⚖️",
+    "chef": "La Première Présidente",
+    "mecanique": "Recours",
+    "description": "Le premier dégât subi est annulé. Défense solide, Immunité et censure.",
+    "pouvoir": {
+      "nom": "Plaidoirie",
+      "cout": 2,
+      "texte": "Gagne 2 d’Immunité."
+    },
+    "medaillon": "img/ui/m-jur.webp",
+    "cadre": "img/ui/cadre-jur.webp"
+  },
+  "med": {
+    "nom": "Médias",
+    "couleur": "#cf5b22",
+    "emoji": "📰",
+    "chef": "La Patronne de Presse",
+    "mecanique": "Buzz",
+    "description": "Après un Scandale, tes effets Buzz sont renforcés. Dégâts directs à la Crédibilité adverse.",
+    "pouvoir": {
+      "nom": "Petite phrase",
+      "cout": 2,
+      "texte": "Inflige 2 dégâts à la Crédibilité adverse."
+    },
+    "medaillon": "img/ui/m-med.webp",
+    "cadre": "img/ui/cadre-med.webp"
+  },
+  "neu": {
+    "nom": "Neutre",
+    "couleur": "#6b7279",
+    "pouvoir": null,
+    "medaillon": "img/ui/m-neu.webp",
+    "cadre": "img/ui/cadre-neu.webp"
+  }
+}
