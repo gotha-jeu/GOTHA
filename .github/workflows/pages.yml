@@ -1,0 +1,66 @@
+# Publie le jeu sur GitHub Pages à chaque push sur main,
+# seulement si le moteur et l'interface passent les vérifications de CLAUDE.md.
+name: Publier sur GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Moteur (300 parties IA contre IA)
+        run: |
+          node outils/simulation.js 300 | tee simulation.txt
+          grep -q "errors: 0," simulation.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Installer Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Interface, mobile, multijoueur
+        run: python tests/e2e.py
+      - name: Captures en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-e2e
+          path: tests/captures/
+
+  publier:
+    needs: verifier
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Assembler le site (jeu et polices seulement)
+        run: |
+          mkdir _site
+          cp -R jeu polices index.html _site/
+          rm -f _site/jeu/.test.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
