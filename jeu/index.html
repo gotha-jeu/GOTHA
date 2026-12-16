@@ -2470,6 +2470,7 @@ function guestSend(intent){
 async function guestApply(m){
   if (!Number.isInteger(m.seq) || m.seq <= NET.last || !m.st) return;
   const gap = m.seq !== NET.last + 1; NET.last = m.seq; NET.gotStart = true;
+  NET.iid = Math.max(NET.iid, m.ack || 0); // après un rechargement, reprendre la numérotation là où l'hôte l'a laissée
   if (NET.pending && (m.ack || 0) >= NET.pending.id){ NET.pending = null; clearInterval(NET.rt); }
   const fresh = m.t === 'start' || !G || G.net !== 'guest' || !$('#hs0') || !$('#hs0').firstChild;
   if (fresh){
