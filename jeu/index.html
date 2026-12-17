@@ -38,6 +38,67 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffe58a;outline-
 h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="gotha-collection">
+/* Mode Collection : compte local, decks construits. Reprend les couleurs et composants existants (tuiles de caste, galerie, boutons). */
+#start .picks .ct.deckt .band2 h3,#ov .ct.deckt .band2 h3{display:flex;align-items:center;gap:6px;min-width:0}
+.ct.deckt .band2 h3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct.deckt .band2 h3 .med{width:30px;height:30px;flex:0 0 auto}
+.ct.deckt.ko{opacity:.72}
+.ct.deckt.ko .pw b{color:#ffb08a}
+.ct.deckt.gerer{border-style:dashed;border-color:#d6b25a77;background:#081918}
+.ct.deckt.gerer .band2{background:linear-gradient(110deg,#1d3a33,#0f2622)}
+.ct.deckt.gerer .band2 h3{color:var(--miel)}
+#ov .collection .ctabs{display:grid;grid-template-columns:1fr 1fr;background:#061411;border-radius:8px;padding:4px;margin:0 48px 12px 0;max-width:560px}
+#ov .collection .ctabs button{border:0;border-radius:5px;font:600 18px 'Barlow Condensed';min-height:44px;background:transparent;color:#ebdfc6}
+#ov .collection .ctabs button[aria-pressed=true]{background:linear-gradient(125deg,#24403b,#112c29);color:#ffde91;box-shadow:inset 0 0 0 1px #ffda80}
+#ov .collection .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;padding:18px 0}
+#ov .collection .dgrid .ct{cursor:default}
+#ov .collection .dgrid .ct.gerer{cursor:pointer;min-height:150px}
+#ov .dtools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#ov .dtools .btn{min-height:38px;padding:4px 12px;font-size:15px}
+#ov .card .qty{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);z-index:6;background:var(--brass);color:#241600;font:800 15px 'Barlow Condensed';padding:1px 10px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 6px #0008}
+#ov .card .qty.non{background:#2b3431;color:#cfd8d2;border:1px solid #ffffff30}
+#ov .card .qty.left:empty{display:none}
+#ov .card.miss>:not(.qty){filter:grayscale(1) brightness(.55)}
+#ov .card.used>:not(.qty){filter:grayscale(.8) brightness(.5)}
+#ov .card.used .qty{background:#2b3431;color:#cfd8d2}
+#ov .deckedit .dkname{display:flex;align-items:center;gap:10px;color:var(--miel);font-weight:600;margin:0 48px 10px 0}
+#ov .deckedit .dkname input,#ov .acc input{flex:1;min-height:44px;border-radius:8px;border:1px solid #ffffff30;background:#061411;color:var(--ivoire);padding:6px 12px;font:600 18px 'Barlow'}
+#ov .deckedit .edgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+#ov .deckedit .edcards .gal{--cols:4}
+#ov .deckedit .edlist{position:sticky;top:calc(var(--shelfh,200px) + 12px);max-height:calc(94dvh - var(--shelfh,200px) - 110px);overflow:auto;background:#081615;border:1px solid var(--filet);border-radius:12px;padding:12px;margin-top:22px}
+#ov .edhead{color:#e3d6bc;font-size:15px;border-bottom:1px solid #ddbd7b33;padding-bottom:10px;margin-bottom:8px}
+#ov .edhead .edsum>b{font:700 28px 'Barlow Condensed';color:#ffb08a}
+#ov .edhead .edsum>b.ok{color:#9fe3a8}
+#ov .edhead .edcs{display:flex;align-items:center;gap:4px;margin:4px 0;flex-wrap:wrap}
+#ov .edhead .edcs .med{width:24px;height:24px}
+#ov .edhead select,#ov .collection .tools select{min-height:40px;border-radius:8px;background:#061411;color:var(--ivoire);border:1px solid #ffffff30;padding:4px 8px}
+#ov .edhead label{display:flex;gap:8px;align-items:center;margin:6px 0}
+#ov .edok{color:#9fe3a8;margin:6px 0 0}
+#ov .ederr{color:#ffb08a;margin:6px 0 0;padding-left:18px;font-size:14px}
+#ov .drow{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;width:100%;min-height:36px;margin:3px 0;padding:2px 8px 2px 2px;border-radius:7px;border:0;border-left:4px solid var(--cc);background:#ffffff0a;color:var(--ivoire);text-align:left;font:600 15px 'Barlow'}
+#ov .drow:hover{background:#ffffff18}
+#ov .drow .dcost{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6fa7ff,#173f8f);font:700 16px 'Barlow Condensed';color:#fff}
+#ov .drow .dn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ov .drow .dq{color:var(--miel);font-weight:700}
+#ov .edlist .edtog{display:none}
+#ov .ct.deckt.gerer .band2{height:56px}
+#ov .modal.acc{max-width:560px}
+#ov .modal.acc .accl{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--miel);font-weight:600}
+#start .picks .ct.deckt.gerer .band2{height:56px}
+@media(max-width:760px){
+ #ov .collection .tools input[type=search]{flex:1 1 100%;max-width:none;width:100%}
+ #ov .deckedit .edgrid{grid-template-columns:1fr;gap:6px}
+ #ov .deckedit .edlist{position:sticky;top:auto;bottom:0;z-index:7;max-height:62dvh;margin:6px -6px 0;border-radius:12px 12px 0 0;box-shadow:0 -8px 20px #000a;padding:8px 12px}
+ #ov .deckedit .edlist:not(.open) .edbody{display:none}
+ #ov .deckedit .edlist:not(.open) .edhead{border:0;margin:0;padding:0}
+ #ov .deckedit .edlist:not(.open) .edhead>:not(.edsum){display:none}
+ #ov .edlist .edtog{display:inline-flex;float:right;min-height:36px;padding:4px 12px;font-size:15px;margin-left:6px}
+ #ov .deckedit .edcards .gal{--cols:2}
+ #ov .collection .ctabs{margin-right:44px}
+ #ov .collection .dgrid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 
@@ -137,6 +198,7 @@ body:has(#start:not([hidden])) .top .brand span{display:none}
 </div>
   <div id="subBar" class="mode sub" data-step="Où jouez-vous ?" hidden><button class="mbtn" data-sub="local"><b>Sur le même appareil</b><span>On se passe le téléphone</span></button><button class="mbtn" data-sub="net"><b>Chacun sur son appareil</b><span>Partie en ligne avec un code</span></button></div>
   <div id="roleBar" class="mode sub" data-step="La partie" hidden><button class="mbtn" data-role="host"><b>Créer une partie</b><span>Vous recevez un code à donner</span></button><button class="mbtn" data-role="join"><b>Rejoindre une partie</b><span>Avec le code de votre ami</span></button></div>
+  <div id="fmtBar" class="mode sub" data-step="Vos cartes"><button class="mbtn" data-fmt="libre"><b>Mode libre</b><span>Un deck renouvelé à chaque partie</span></button><button class="mbtn" data-fmt="collection"><b id="fmtColl">Ma collection</b><span id="fmtCollS">Pour collectionner des cartes</span></button></div>
   <h2 id="pickTitle" style="font-size:26px;margin-bottom:12px">Choisissez une caste… ou deux</h2>
   <div class="picks" id="picks"></div>
   <div class="go">
@@ -1784,8 +1846,47 @@ function buildDeck(castes){
   add(pick(pool('neu'),40-ids.length));
   return ids;
 }
-function mkP(i, name, castes, ai){
-  return {i, name, castes, ai, hp:30, max:30, armor:0, mana:0, maxMana:0, deck:shuffle(buildDeck(castes).map(card)), hand:[], board:[], powerUsed:false, scandal:false, fat:0};
+/* Decks construits (mode Collection) : 30 à 40 cartes, 2 exemplaires au plus, 1 par légendaire.
+   Les castes du deck sont celles de ses cartes ; la caste principale (pouvoir, portrait) vient en tête. */
+const DECK_MIN = 30, DECK_MAX = 40;
+const maxCopies = d => d.r === 'L' ? 1 : 2;
+function deckCastes(ids, main){
+  const s = new Set(); for (const id of ids){ const d = CARDS[id]; if (d && d.c !== 'neu') castesOf(d).forEach(c => s.add(c)); }
+  const L = Object.keys(CASTES).filter(k => s.has(k));
+  if (main && s.has(main)){ L.splice(L.indexOf(main), 1); L.unshift(main); }
+  return L;
+}
+function deckCheck(ids, own){
+  if (!Array.isArray(ids) || ids.some(id => !CARDS[id] || CARDS[id].tok)) return {ok:false, errs:['Deck illisible.'], castes:[]};
+  const errs = [], n = {};
+  for (const id of ids) n[id] = (n[id] || 0) + 1;
+  if (ids.length < DECK_MIN) errs.push(`${ids.length} cartes : il en faut au moins ${DECK_MIN}.`);
+  if (ids.length > DECK_MAX) errs.push(`${ids.length} cartes : ${DECK_MAX} au maximum.`);
+  for (const id in n){ const d = CARDS[id], m = maxCopies(d);
+    if (n[id] > m) errs.push(`${d.n} : ${m === 1 ? 'un seul exemplaire (légendaire)' : 'deux exemplaires au maximum'}.`);
+    else if (own && n[id] > (own[id] || 0)) errs.push(`${d.n} : vous n’en possédez que ${own[id] || 0}.`); }
+  const castes = deckCastes(ids);
+  if (!castes.length) errs.push('Il faut au moins une carte de caste.');
+  else if (castes.length < 2 && ids.some(id => CARDS[id].bridge)) errs.push('Pantouflard et Commission mixte paritaire demandent au moins deux castes.');
+  return {ok:!errs.length, errs, castes};
+}
+/* Deck construit au hasard dans les 150 cartes, deux exemplaires de chaque (réserve pour une IA plus variée). */
+function builtDeck(ks){
+  const per = Math.floor(15 / ks.length), ids = [];
+  for (const k of ks){ let n = 0; for (const d of shuffle(Object.values(CARDS).filter(d => !d.tok && d.c === k && !d.bridge))){ if (n++ >= per) break; ids.push(d.id); if (d.r !== 'L') ids.push(d.id); } }
+  if (ks.length === 2) for (const d of Object.values(CARDS)) if (!d.tok && (d.bridge || Array.isArray(d.c) && d.c.every(c => ks.includes(c))) && ids.length < 32) ids.push(d.id);
+  for (const d of shuffle(Object.values(CARDS).filter(d => !d.tok && d.c === 'neu' && !d.bridge))){ if (ids.length >= 38) break; ids.push(d.id, d.id); }
+  return ids.slice(0, DECK_MAX);
+}
+/* Gouvernement de coalition : avec trois castes ou plus, le pouvoir change à chaque tour personnel, dans l'ordre des castes du deck. */
+const coalition = p => p.castes.length >= 3;
+function powerCaste(p){
+  if (!coalition(p)) return p.castes[0];
+  const t = G.cur === p.i ? G.turn : G.turn + 1;
+  return p.castes[Math.floor(Math.max(0, t - 1) / 2) % p.castes.length];
+}
+function mkP(i, name, castes, ai, ids){
+  return {i, name, castes, ai, hp:30, max:30, armor:0, mana:0, maxMana:0, deck:shuffle((ids || buildDeck(castes)).map(card)), hand:[], board:[], powerUsed:false, scandal:false, fat:0};
 }
 function draw(p, n=1){
   let last = null;
@@ -1895,9 +1996,9 @@ function play(p, c, t){
 }
 function usePower(p){
   if (p.powerUsed || p.mana < 2 || G.over) return;
-  const pw = CASTES[p.castes[0]].pw;
+  const pc = powerCaste(p), pw = CASTES[pc].pw;
   p.mana -= 2; p.powerUsed = true; log(`${V(p,'Vous utilisez','L’adversaire utilise')} ${pw.n}.`);
-  G.src = hk(p); ev('power', {d:PWD(p.castes[0]), p:p.i});
+  G.src = hk(p); ev('power', {d:PWD(pc), p:p.i});
   pw.f(p); deaths(); G.src = null;
 }
 function attack(m, t){
@@ -1960,7 +2061,7 @@ function aiAttack(p, m){
   }
   return L.filter(t => t.hp <= a && !t.kw.has('shield'))[0] || [...L].sort((x, y) => x.hp - y.hp)[0];
 }
-function powerOk(p){ const c = p.castes[0]; if (c === 'ing') return p.board.length > 0; if (c === 'soc') return opp(p).board.length > 0; if (c === 'aff') return p.hand.length < 9; if (c === 'pol') return p.board.length < 7; return true; }
+function powerOk(p){ const c = powerCaste(p); if (c === 'ing') return p.board.length > 0; if (c === 'soc') return opp(p).board.length > 0; if (c === 'aff') return p.hand.length < 9; if (c === 'pol') return p.board.length < 7; return true; }
 async function aiTurn(){
   LOCK = true; render(); const p = cur(); await sleep(500);
   const skip = new Set(); let n = 0;
@@ -1996,8 +2097,10 @@ function newGame(mine, theirs, o = {}){
   UID = 0; SEL = null; LOCK = false;
   G = {p:[], cur:0, log:[], over:false, turn:0, insp:null, winner:null, rec:null, src:null, hot:!!o.hot, net:o.net || null, view:0};
   LAST = {mine, theirs, o};
-  const nm = o.names || ['Vous', 'L’adversaire'];
-  G.p = [mkP(0, nm[0], mine, false), mkP(1, nm[1], theirs, !G.hot && !G.net)];
+  const nm = o.names || ['Vous', 'L’adversaire'], dk = o.decks || [];
+  if (dk[0]) mine = deckCastes(dk[0], mine && mine[0]);
+  if (dk[1]) theirs = deckCastes(dk[1], theirs && theirs[0]);
+  G.p = [mkP(0, nm[0], mine, false, dk[0]), mkP(1, nm[1], theirs, !G.hot && !G.net, dk[1])];
   if (HEADLESS && globalThis.BOTH_AI) G.p[0].ai = true;
   const first = rint(2);
   draw(G.p[first], 3); draw(G.p[1 - first], 4); G.p[1 - first].hand.push(card('n0'));
@@ -2127,8 +2230,9 @@ function manaHTML(P){
   return `<div class="mana">${s}<b>${P.mana}/${P.maxMana}</b></div>`;
 }
 function pwrHTML(P, mine){
-  const pw = CASTES[P.castes[0]].pw, ok = mine && myTurn() && !P.powerUsed && P.mana >= 2;
-  return `<button class="pwr ${ok ? 'ok' : ''}" ${mine ? 'data-act="power"' : ''} ${ok ? '' : 'disabled'} title="${pw.t}"><b>${pw.n} · 2</b><span>${P.powerUsed ? 'Déjà utilisé' : pw.t}</span></button>`;
+  const pc = powerCaste(P), pw = CASTES[pc].pw, ok = mine && myTurn() && !P.powerUsed && P.mana >= 2;
+  const tip = coalition(P) ? `Gouvernement de coalition : pouvoir ${CASTES[pc].n} ce tour. ${pw.t}` : pw.t;
+  return `<button class="pwr ${ok ? 'ok' : ''}" ${mine ? 'data-act="power"' : ''} ${ok ? '' : 'disabled'} title="${tip}"><b>${pw.n} · 2</b><span>${P.powerUsed ? 'Déjà utilisé' : pw.t}</span></button>`;
 }
 function validSet(){
   if (!SEL || LOCK) return new Set();
@@ -2230,7 +2334,7 @@ function renderInsp(){
     h = `<button class="x" data-act="close" aria-label="Fermer la fiche"><img src="img/ui/btn-x.webp" alt=""></button>`;
     if (I.hero){
       const p = I.hero, c = p.castes[0];
-      h += `<div class="hpic">${art(HD(c), 'thumb')}</div><h3 style="font-size:24px">${esc(who(p))}</h3><p class="kw">${p.castes.map(x => `${MED(x)}<b>${CASTES[x].n}</b> (${CASTES[x].mech}) : ${CASTES[x].d}`).join('<br><br>')}</p><p class="kw"><b>Pouvoir, ${CASTES[c].pw.n} (2) :</b> ${CASTES[c].pw.t}</p><p class="kw">Crédibilité ${p.hp}/30${p.armor ? ` · Immunité ${p.armor}` : ''} · Main ${p.hand.length} · Deck ${p.deck.length}</p>`;
+      h += `<div class="hpic">${art(HD(c), 'thumb')}</div><h3 style="font-size:24px">${esc(who(p))}</h3><p class="kw">${p.castes.map(x => `${MED(x)}<b>${CASTES[x].n}</b> (${CASTES[x].mech}) : ${CASTES[x].d}`).join('<br><br>')}</p><p class="kw">${coalition(p) ? `<b>Gouvernement de coalition :</b> le pouvoir change à chaque tour (${p.castes.map(k => CASTES[k].pw.n).join(', ')}). Ce tour : <b>${CASTES[powerCaste(p)].pw.n} (2)</b>, ${CASTES[powerCaste(p)].pw.t}` : `<b>Pouvoir, ${CASTES[c].pw.n} (2) :</b> ${CASTES[c].pw.t}`}</p><p class="kw">Crédibilité ${p.hp}/30${p.armor ? ` · Immunité ${p.armor}` : ''} · Main ${p.hand.length} · Deck ${p.deck.length}</p>`;
     } else {
       const m = I.m, d = m ? m.d : I.d;
       h += cardHTML(d, m ? {cls:'big', a:atk(m), h:m.hp} : {cls:'big', cost:I.cost});
@@ -2481,17 +2585,19 @@ function netRecv(m){
   if (NET.role === 'host'){
     if (m.t === 'hello'){
       NET.peerName = String(m.name || 'Votre ami').slice(0, 18);
-      const cs = Array.isArray(m.castes) ? m.castes.filter(c => CASTES[c] && c !== 'neu').slice(0, 2) : [];
-      if (!G || !G.net || G.over && !NET.started){ if (!cs.length) return; NET.started = true; NET.guestCastes = cs; $('#start').hidden = true; $('#game').hidden = false; closeOv(); newGame([...NET.castes], cs, {net:'host', names:[NET.name, NET.peerName]}); }
+      let cs = Array.isArray(m.castes) ? m.castes.filter(c => CASTES[c] && c !== 'neu').slice(0, 2) : [], dk = null;
+      if (m.deck){ const ck = deckCheck(m.deck); if (!ck.ok){ NET.tr.send({t:'refus', why:'Votre deck ne respecte pas les règles : ' + ck.errs[0]}); return; } dk = m.deck.slice(0, DECK_MAX); cs = deckCastes(dk, cs[0]); }
+      if (!G || !G.net || G.over && !NET.started){ if (!cs.length) return; NET.started = true; NET.guestCastes = cs; NET.guestDeck = dk; $('#start').hidden = true; $('#game').hidden = false; hostStart(); }
       else netSendState([], 'state');
     } else if (m.t === 'act'){ NET.q = NET.q.then(() => hostAct(m)).catch(() => {}); }
     else if (m.t === 'sync'){ if (G && G.net) netSendState([], 'state'); }
-    else if (m.t === 'again'){ if (G && G.net && G.over){ closeOv(); newGame([...NET.castes], NET.guestCastes, {net:'host', names:[NET.name, NET.peerName]}); } }
+    else if (m.t === 'again'){ if (G && G.net && G.over) hostStart(); }
     else if (m.t === 'bye'){ netStatus(`${NET.peerName || 'Votre ami'} a quitté la partie.`, true); }
   } else if (NET.role === 'guest'){
     if (m.t === 'start' || m.t === 'state'){ NET.q = NET.q.then(() => guestApply(m)).catch(e => console.error(e)); }
     else if (m.t === 'ping'){ if ((m.seq || 0) > NET.last) NET.tr.send({t:'sync'}); }
     else if (m.t === 'bye'){ netStatus('L’hôte a quitté la partie.', true); }
+    else if (m.t === 'refus' && !NET.gotStart){ const why = String(m.why || 'Partie refusée.').slice(0, 200); netClose(); lobbyShow(`<p class="err">${esc(why)}</p><button class="btn" data-ui="cancelnet">Retour</button>`); }
   }
 }
 async function netOpen(role, code){
@@ -2525,11 +2631,14 @@ async function netOpen(role, code){
     }
   });
 }
+const helloMsg = () => ({t:'hello', name:NET.name, castes:NET.castes, deck:NET.deck || null});
+/* L'hôte lance la partie : decks construits s'il y en a (règles vérifiées), sinon decks du mode libre. */
+function hostStart(){ closeOv(); newGame([...NET.castes], NET.guestCastes, {net:'host', names:[NET.name, NET.peerName], decks:[NET.deck || null, NET.guestDeck || null]}); }
 function netLost(){
   netStatus('Connexion perdue… reconnexion en cours.', true);
   if (NET.role === 'guest' && NET.tr && NET.tr.kind === 'peer'){
     clearTimeout(NET.rcT);
-    NET.rcT = setTimeout(async () => { try { NET.tr.close(); await netOpen('guest', NET.code); netStatus(''); NET.tr.send({t:'hello', name:NET.name, castes:NET.castes}); } catch (e) { netLost(); } }, 3000);
+    NET.rcT = setTimeout(async () => { try { NET.tr.close(); await netOpen('guest', NET.code); netStatus(''); NET.tr.send(helloMsg()); } catch (e) { netLost(); } }, 3000);
   }
 }
 function netBeat(){
@@ -2537,7 +2646,7 @@ function netBeat(){
   NET.timers = [setInterval(() => {
     if (!NET.tr) return;
     NET.tr.send(NET.role === 'host' ? {t:'ping', seq:NET.seq} : {t:'ping'});
-    if (NET.role === 'guest' && !NET.gotStart) NET.tr.send({t:'hello', name:NET.name, castes:NET.castes});
+    if (NET.role === 'guest' && !NET.gotStart) NET.tr.send(helloMsg());
     if (Date.now() - NET.seen > 15000 && (NET.role === 'guest' || NET.started)) netLost();
   }, 3000)];
 }
@@ -2545,7 +2654,7 @@ function netClose(){
   netForget();
   if (NET.tr){ try { NET.tr.send({t:'bye'}); } catch (e) {} setTimeout(() => NET.tr && NET.tr.close(), 200); }
   NET.timers.forEach(clearInterval); clearInterval(NET.rt); clearTimeout(NET.rcT);
-  Object.assign(NET, {tr:null, role:null, seq:0, last:0, ack:0, iid:0, pending:null, q:Promise.resolve(), started:false, gotStart:false, conn:null, peer:null});
+  Object.assign(NET, {tr:null, role:null, seq:0, last:0, ack:0, iid:0, pending:null, q:Promise.resolve(), started:false, gotStart:false, conn:null, peer:null, deck:null, guestDeck:null});
   netStatus('');
 }
 /* reprise après rechargement : chaque onglet garde sa partie en ligne (sessionStorage). L'hôte, qui fait autorité,
@@ -2553,9 +2662,9 @@ function netClose(){
 const NET_KEY = 'gotha-partie-en-ligne';
 function netSave(){
   if (!NET.role || HEADLESS) return;
-  const o = {v:1, t:Date.now(), role:NET.role, code:NET.code, name:NET.name, castes:NET.castes};
+  const o = {v:1, t:Date.now(), role:NET.role, code:NET.code, name:NET.name, castes:NET.castes, deck:NET.deck || null};
   if (NET.role === 'host' && G && G.net === 'host')
-    Object.assign(o, {guestCastes:NET.guestCastes, peerName:NET.peerName, seq:NET.seq, ack:NET.ack, uid:UID, g:serGame()});
+    Object.assign(o, {guestCastes:NET.guestCastes, guestDeck:NET.guestDeck || null, peerName:NET.peerName, seq:NET.seq, ack:NET.ack, uid:UID, g:serGame()});
   try { sessionStorage.setItem(NET_KEY, JSON.stringify(o)); } catch (e) {}
 }
 function netSaved(){
@@ -2683,6 +2792,163 @@ async function guestApply(m){
   if (G.over) finish();
 }
 
+/* ---------- COLLECTION (compte local) ---------- */
+/* Le compte vit dans ce navigateur (localStorage), en attendant les comptes en ligne.
+   Collection de départ : l'édition de base (78 cartes), en exemplaires complets. Les 72 cartes des lots arriveront par les packs. */
+const ACC_KEY = 'gotha-compte';
+const BASE_SET = 'p1 p2 p3 p4 p5 p6 p7 p8 pL1 pL2 i1 i2 i3 i4 i5 i6 i7 i8 iL1 iL2 a1 a2 a3 a4 a5 a6 a7 a8 aL1 aL2 f1 f2 f3 f4 f5 f6 f7 f8 fL1 fL2 j1 j2 j3 j4 j5 j6 j7 j8 jL1 jL2 m1 m2 m3 m4 m5 m6 m7 m8 mL1 mL2 n1 n2 n3 n4 n5 n6 n7 b1 b2 x1 x2 x3 x4 x8 x9 x11 x12 x13'.split(' ');
+let ACC = null, FORMAT = 'libre', DPICKS = [null, null], ED = null, COLLTAB = 'decks';
+function accLoad(){
+  try { const o = JSON.parse(localStorage.getItem(ACC_KEY) || 'null'); ACC = o && o.v === 1 && o.pseudo && o.cartes && Array.isArray(o.decks) ? o : null; } catch (e) { ACC = null; }
+  FORMAT = ACC ? 'collection' : 'libre';
+  try { if (ACC && localStorage.getItem('pv-format') === 'libre') FORMAT = 'libre'; } catch (e) {}
+}
+function accSave(){ if (!ACC) return; try { localStorage.setItem(ACC_KEY, JSON.stringify(ACC)); } catch (e) { toast('Sauvegarde du compte impossible sur ce navigateur.'); } }
+function starterDeck(k){
+  const ids = [];
+  for (const id of BASE_SET){ const d = CARDS[id]; if (d.c === k){ ids.push(id); if (d.r !== 'L') ids.push(id); } }
+  for (const n of ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7']) ids.push(n, n);
+  return ids;
+}
+function accCreate(pseudo){
+  const cartes = {}; for (const id of BASE_SET) cartes[id] = maxCopies(CARDS[id]);
+  ACC = {v:1, pseudo, cree:Date.now(), cartes, decks:[], nid:1};
+  for (const k of Object.keys(CASTES).filter(k => k !== 'neu')) ACC.decks.push({id:ACC.nid++, nom:CASTES[k].n + ' · départ', main:k, cartes:starterDeck(k)});
+  accSave();
+}
+/* Contre l'IA, en mode Collection : un deck de départ d'une caste tirée au hasard, pour partir à armes égales. */
+const aiCaste = () => rnd(Object.keys(CASTES).filter(k => k !== 'neu'));
+const owned = id => (ACC && ACC.cartes[id]) || 0;
+const deckOf = id => ACC && ACC.decks.find(d => d.id === id);
+function deckInfo(dk){ const ck = deckCheck(dk.cartes, ACC.cartes); return {...ck, castes:ck.castes.length ? deckCastes(dk.cartes, dk.main) : []}; }
+function deckKind(cs){
+  if (!cs.length) return 'Aucune caste pour l’instant';
+  if (cs.length === 1) return 'Mono-caste : bonus de synergie';
+  if (cs.length === 2) return 'Hybride : cartes pont';
+  return 'Gouvernement de coalition : le pouvoir change à chaque tour';
+}
+function deckPower(cs){ return cs.length >= 3 ? cs.map(k => CASTES[k].pw.n).join(', puis ') : CASTES[cs[0]].pw.n + ', ' + CASTES[cs[0]].pw.t.charAt(0).toLowerCase() + CASTES[cs[0]].pw.t.slice(1); }
+function deckTile(dk, o = {}){
+  const inf = deckInfo(dk), c = inf.castes[0];
+  return `<${o.tag || 'button'} class="ct deckt ${o.on ? 'on' : ''} ${inf.ok ? '' : 'ko'}" ${o.attr || ''} style="--cc:${c ? CASTES[c].col : CASTES.neu.col}">
+    <div class="band2"><div class="bart">${c ? art(HD(c)) : ''}</div><h3>${inf.castes.map(k => MED(k)).join('')}<span>${esc(dk.nom)}</span></h3></div>
+    <div class="bd"><span class="chip">${dk.cartes.length} cartes</span><div>${deckKind(inf.castes)}</div>
+    <div class="pw">${inf.ok ? '<b>Pouvoir :</b> ' + deckPower(inf.castes) : '<b>À compléter :</b> ' + esc(inf.errs[0])}</div>${o.tools || ''}</div>
+    ${o.on ? '<span class="bdg">Choisi</span>' : ''}</${o.tag || 'button'}>`;
+}
+/* choix de l'accueil : un deck de la collection, ou des castes en mode libre */
+const pickDeck = i => FORMAT === 'collection' && ACC ? deckOf(DPICKS[i]) || null : null;
+function pickArgs(i){ const dk = pickDeck(i); return dk ? {castes:deckCastes(dk.cartes, dk.main), ids:[...dk.cartes]} : {castes:[...PICKS[i]], ids:null}; }
+function collPicks(local, net){
+  const i = local ? STEP : 0, sel = DPICKS[i];
+  $('#pickTitle').textContent = (local ? pname(STEP) + ' : ' : '') + 'Choisissez un deck';
+  $('#picks').innerHTML = ACC.decks.map(dk => deckTile(dk, {on:dk.id === sel, attr:`data-deck="${dk.id}"`})).join('')
+    + `<button class="ct deckt gerer" data-ui="coll"><div class="band2"><h3>Gérer ma collection</h3></div><div class="bd">Créez et modifiez vos decks, parcourez vos cartes.</div></button>`;
+  const dk = deckOf(sel), inf = dk && deckInfo(dk), b = $('#goBtn');
+  b.disabled = !inf || !inf.ok || (net && ROLE === 'join' && codeVal().length !== 5);
+  let txt = !dk ? 'Sélectionnez un de vos decks.' : !inf.ok ? `<b>${esc(dk.nom)}</b> n’est pas jouable : ${esc(inf.errs[0])}`
+    : `<b>${esc(dk.nom)}</b> · ${dk.cartes.length} cartes. ${deckKind(inf.castes)}. Pouvoir : ${deckPower(inf.castes)}.`;
+  if (local && STEP === 1) txt = `${esc(pname(0))} a fait son choix (gardé secret). ` + txt;
+  if (!local && !net && inf && inf.ok) txt += ' L’IA joue un deck de départ d’une caste tirée au hasard.';
+  $('#pickTxt').innerHTML = txt;
+}
+function fmtRender(){
+  document.querySelectorAll('#fmtBar .mbtn').forEach(b => b.classList.toggle('on', b.dataset.fmt === FORMAT));
+  $('#fmtColl').textContent = ACC ? 'Ma collection' : 'Créer un compte';
+  $('#fmtCollS').textContent = ACC ? `${ACC.pseudo} · vos cartes, vos decks` : 'Pour collectionner des cartes';
+}
+/* fenêtres : compte, collection, éditeur */
+function accOpen(){
+  openOv(`<div class="modal acc" role="dialog" aria-modal="true" aria-labelledby="accTitle"><h2 id="accTitle">Créer un compte</h2>
+  <p>Avec un compte, vous possédez vos cartes et construisez vos propres decks de 30 à 40 cartes. Vous recevez dès maintenant l’<b>édition de base</b> complète (78 cartes) et six decks prêts à jouer, un par caste.</p>
+  <p class="small">Le compte est enregistré dans ce navigateur, sur cet appareil. Le mode libre reste accessible à tout moment.</p>
+  <label class="accl">Pseudo <input id="accName" maxlength="18" autocomplete="nickname" value=""></label>
+  <div class="acts"><button class="btn" data-ui="close">Plus tard</button><button class="btn gold" data-ui="accok">Créer mon compte</button></div></div>`);
+  $('#accName').focus();
+}
+const COLL_GROUPS = () => [...Object.keys(CASTES).filter(k => k !== 'neu').map(k => [MED(k) + CASTES[k].n, Object.values(CARDS).filter(d => !d.tok && !Array.isArray(d.c) && d.c === k)]),
+  [`<img class="med" src="img/ui/embleme.webp" alt="">Cartes pont`, Object.values(CARDS).filter(d => Array.isArray(d.c) || d.bridge)], [MED('neu') + 'Neutres', Object.values(CARDS).filter(d => d.c === 'neu' && !d.bridge && !d.tok)]];
+const withBadge = (h, t, cls = '') => h.replace(/<\/div>$/, `<span class="qty ${cls}">${t}</span></div>`);
+function shelfTools(own){
+  return `<div class="tools"><input type="search" aria-label="Rechercher une carte ou un effet" placeholder="Nom ou effet…" id="cFind">
+    <select id="cFam" aria-label="Caste"><option value="">Toutes les castes</option>${COLL_GROUPS().map(([l], i) => `<option value="${i}">${l.replace(/<[^>]*>/g, '').trim()}</option>`).join('')}</select>
+    ${own ? '<select id="cOwn" aria-label="Possession"><option value="">Toutes les cartes</option><option value="1">Possédées</option><option value="0">Manquantes</option></select>' : ''}<span id="cCount" aria-live="polite"></span></div>`;
+}
+function shelfFilter(){
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").replace(/\*/g, '').trim();
+  const q = norm($('#cFind').value), fam = $('#cFam').value, own = $('#cOwn') ? $('#cOwn').value : '';
+  let n = 0;
+  document.querySelectorAll('#ov .family').forEach(sec => {
+    let v = 0;
+    sec.querySelectorAll('[data-fid]').forEach(el => { const d = CARDS[el.dataset.fid];
+      el.hidden = (fam !== '' && sec.dataset.group !== fam) || !norm(d.n + ' ' + d.txt).includes(q) || (own !== '' && (owned(d.id) > 0) !== (own === '1'));
+      if (!el.hidden) v++; });
+    sec.hidden = !v; n += v;
+  });
+  $('#cCount').textContent = n + (n > 1 ? ' cartes' : ' carte');
+}
+function shelfWire(){ ['#cFind', '#cFam', '#cOwn'].forEach(s => { const el = $(s); if (el) el[s === '#cFind' ? 'oninput' : 'onchange'] = shelfFilter; }); shelfFilter(); }
+function collOpen(tab){
+  if (!ACC){ accOpen(); return; }
+  COLLTAB = tab || COLLTAB;
+  const groups = COLL_GROUPS(), all = groups.flatMap(([, l]) => l), have = all.filter(d => owned(d.id)).length;
+  const tabs = `<nav class="ctabs" aria-label="Collection"><button data-ui="coll" data-tab="decks" aria-pressed="${COLLTAB === 'decks'}">Mes decks (${ACC.decks.length})</button><button data-ui="coll" data-tab="cartes" aria-pressed="${COLLTAB === 'cartes'}">Mes cartes (${have}/${all.length})</button></nav>`;
+  let body;
+  if (COLLTAB === 'cartes'){
+    body = groups.map(([label, list], i) => `<section class="family" data-group="${i}"><h3>${label}</h3><div class="gal">${list.sort((a, b) => a.cost - b.cost).map(d => {
+      const n = owned(d.id); return withBadge(cardHTML(d, {cls:n ? '' : 'miss', attr:`data-fid="${d.id}" data-cz="${d.id}" role="button" tabindex="0" aria-label="${esc(d.n)}, ${n ? n + ' possédée' + (n > 1 ? 's' : '') : 'manquante'}"`}), n ? '×' + n : 'Manquante', n ? '' : 'non'); }).join('')}</div></section>`).join('');
+  } else {
+    body = `<div class="dgrid">${ACC.decks.map(dk => deckTile(dk, {tag:'div', tools:`<div class="dtools"><button class="btn" data-ui="dkedit" data-id="${dk.id}">Modifier</button><button class="btn" data-ui="dkcopy" data-id="${dk.id}">Dupliquer</button><button class="btn" data-ui="dkdel" data-id="${dk.id}">Supprimer</button></div>`})).join('')}
+      <button class="ct deckt gerer" data-ui="dkedit" data-id="0"><div class="band2"><h3>Nouveau deck</h3></div><div class="bd">De 30 à 40 cartes, autant de castes que vous voulez.</div></button></div>`;
+  }
+  openOv(`<div class="modal wide collection mine" role="dialog" aria-label="Ma collection"><div class="shelf"><h2>Ma collection · ${esc(ACC.pseudo)}</h2>${tabs}${COLLTAB === 'cartes' ? shelfTools(true) : ''}</div>${body}
+    <div class="acts"><button class="btn" data-ui="accdel">Supprimer mon compte</button><button class="btn gold" data-ui="collclose">Fermer</button></div></div>`);
+  if (COLLTAB === 'cartes') shelfWire();
+}
+function edOpen(id){
+  const dk = deckOf(id);
+  ED = dk ? {id:dk.id, nom:dk.nom, main:dk.main, cartes:[...dk.cartes]} : {id:0, nom:'Nouveau deck', main:null, cartes:[]};
+  const groups = COLL_GROUPS();
+  openOv(`<div class="modal wide collection deckedit" role="dialog" aria-label="Éditeur de deck"><div class="shelf"><h2>Éditeur de deck</h2>
+    <label class="dkname">Nom <input id="dkName" maxlength="28" value="${esc(ED.nom)}"></label>${shelfTools(false)}</div>
+    <div class="edgrid"><div class="edcards">${groups.map(([label, list], i) => `<section class="family" data-group="${i}"><h3>${label}</h3><div class="gal">${list.filter(d => owned(d.id)).sort((a, b) => a.cost - b.cost).map(d =>
+      withBadge(cardHTML(d, {attr:`data-fid="${d.id}" data-add="${d.id}" role="button" tabindex="0" aria-label="Ajouter ${esc(d.n)}"`}), '', 'left')).join('')}</div></section>`).join('')}</div>
+    <aside class="edlist" id="edList" aria-live="polite"></aside></div>
+    <div class="acts"><button class="btn" data-ui="coll" data-tab="decks">Annuler</button><button class="btn gold" data-ui="dksave">Enregistrer</button></div></div>`);
+  shelfWire(); edRender(); edShelf();
+}
+function edShelf(){ const m = $('#ov .deckedit'), sh = m && m.querySelector('.shelf'); if (sh) m.style.setProperty('--shelfh', sh.offsetHeight + 'px'); }
+function edRender(){
+  const n = {}; for (const id of ED.cartes) n[id] = (n[id] || 0) + 1;
+  document.querySelectorAll('#ov [data-add]').forEach(el => { const id = el.dataset.add, left = Math.min(owned(id), maxCopies(CARDS[id])) - (n[id] || 0);
+    el.classList.toggle('used', left <= 0); const q = el.querySelector('.qty'); if (q) q.textContent = left > 0 ? '+' + left : 'Au complet'; });
+  const ck = deckCheck(ED.cartes, ACC.cartes), cs = ck.castes.length ? deckCastes(ED.cartes, ED.main) : [];
+  if (cs.length && !cs.includes(ED.main)) ED.main = cs[0];
+  const rows = Object.keys(n).map(id => CARDS[id]).sort((a, b) => a.cost - b.cost || a.n.localeCompare(b.n, 'fr'));
+  $('#edList').innerHTML = `<div class="edhead"><div class="edsum"><button class="btn gold edtog" data-ui="dksave">Enregistrer</button><button class="btn edtog" data-ui="edtog">${$('#edList').classList.contains('open') ? 'Masquer' : 'Voir le deck'}</button><b class="${ED.cartes.length >= DECK_MIN && ED.cartes.length <= DECK_MAX ? 'ok' : ''}">${ED.cartes.length}</b> / 30 à 40 cartes${ck.ok ? ' · <span class="edok">jouable</span>' : ''}</div>
+    <div class="edcs">${cs.map(k => MED(k)).join('')} ${deckKind(cs)}</div>
+    ${cs.length > 1 ? `<label>Caste principale <select id="dkMain">${cs.map(k => `<option value="${k}" ${k === ED.main ? 'selected' : ''}>${CASTES[k].n}</option>`).join('')}</select></label>` : ''}
+    ${cs.length ? `<p class="small">Pouvoir : ${deckPower(cs)}.</p>` : ''}
+    ${ck.ok ? '' : `<ul class="ederr">${ck.errs.slice(0, 4).map(e => `<li>${esc(e)}</li>`).join('')}</ul>`}</div>
+    <div class="edbody">${rows.length ? rows.map(d => `<button class="drow" data-rm="${d.id}" style="--cc:${CASTES[castesOf(d)[0]].col}" aria-label="Retirer ${esc(d.n)}"><span class="dcost">${d.cost}</span><span class="dn">${esc(d.n)}</span><span class="dq">${n[d.id] > 1 ? '×' + n[d.id] : d.r === 'L' ? '★' : ''}</span></button>`).join('')
+      : '<p class="small">Touchez une carte pour l’ajouter. Touchez une ligne de cette liste pour la retirer.</p>'}</div>`;
+  const sel = $('#dkMain'); if (sel) sel.onchange = () => { ED.main = sel.value; edRender(); };
+}
+function edAdd(id){
+  const d = CARDS[id], have = ED.cartes.filter(x => x === id).length;
+  if (have >= Math.min(owned(id), maxCopies(d))){ toast(owned(id) > have ? (d.r === 'L' ? 'Une seule légendaire de chaque.' : 'Deux exemplaires au maximum.') : 'Vous n’en possédez pas d’autre.'); return; }
+  if (ED.cartes.length >= DECK_MAX){ toast('Le deck est plein : 40 cartes.'); return; }
+  ED.cartes.push(id); edRender();
+}
+function edRm(id){ const i = ED.cartes.lastIndexOf(id); if (i >= 0){ ED.cartes.splice(i, 1); edRender(); } }
+function edSave(){
+  ED.nom = ($('#dkName').value || '').trim().slice(0, 28) || 'Deck sans nom';
+  const cs = deckCastes(ED.cartes, ED.main), rec = {id:ED.id || ACC.nid++, nom:ED.nom, main:cs[0] || null, cartes:[...ED.cartes]};
+  const i = ACC.decks.findIndex(d => d.id === rec.id); if (i >= 0) ACC.decks[i] = rec; else ACC.decks.push(rec);
+  accSave(); ED = null; toast(deckCheck(rec.cartes, ACC.cartes).ok ? 'Deck enregistré.' : 'Deck enregistré, à compléter avant de jouer.');
+  collOpen('decks'); renderPicks();
+}
+
 /* ---------- INTERACTIONS ---------- */
 function findK(k){ for (const p of G.p){ if (hk(p) === k) return p; const m = p.board.find(x => String(x.uid) === k); if (m) return m; } return null; }
 async function userAct(fn, intent){
@@ -2757,12 +3023,15 @@ function renderPicks(){
     txt = `<b>Deck hybride ${CASTES[PICK[0]].n} + ${CASTES[PICK[1]].n}</b> · 40 cartes différentes. Pouvoir de ${CASTES[PICK[0]].n}. Cartes pont : Pantouflard, Commission mixte paritaire${pont.length ? ', ' + pont.join(', ') : ''}.`; }
   if (local && STEP === 1) txt = `${esc(pname(0))} a fait son choix (gardé secret). ` + txt;
   t.innerHTML = txt;
+  fmtRender();
+  if (FORMAT === 'collection' && ACC) collPicks(local, net);
 }
 
 function lobbyShow(h){ const el = $('#lobby'); el.hidden = !h; el.innerHTML = h || ''; $('#goBtn').hidden = !!h; if (h) el.scrollIntoView({block:'center', behavior:'smooth'}); }
 function shareLink(code){ if (window.claude) return ''; return location.href.split('#')[0].split('?')[0] + '#partie-' + code; }
 async function startOnline(saved){
-  NET.name = saved ? saved.name : pname(0); NET.castes = saved ? [...saved.castes] : [...PICKS[0]];
+  const a0 = saved ? {castes:[...saved.castes], ids:saved.deck || null} : pickArgs(0);
+  NET.name = saved ? saved.name : pname(0); NET.castes = a0.castes; NET.deck = a0.ids;
   const role = saved ? saved.role : ROLE === 'host' ? 'host' : 'guest', code = saved ? saved.code : role === 'host' ? newCode() : codeVal();
   if (saved && saved.g){ netResumeHost(saved); return; }
   lobbyShow(`<p><b>${saved ? 'Reprise de la partie ' + code + '…' : 'Connexion…'}</b></p><button class="btn" data-ui="cancelnet">Annuler</button>`);
@@ -2774,7 +3043,7 @@ async function startOnline(saved){
     lobbyShow(`<p>Partie créée. Donnez ce code à votre ami :</p><div class="bigcode">${code}</div>${link ? `<p class="lnk">ou ce lien : <span>${esc(link)}</span></p><div class="row2"><button class="btn" data-ui="copycode" data-v="${esc(link)}">Copier le lien</button>` : '<div class="row2">'}<button class="btn" data-ui="copycode" data-v="${code}">Copier le code</button><button class="btn" data-ui="cancelnet">Annuler</button></div><p class="wait">En attente de votre ami…</p>`);
   } else {
     lobbyShow(`<p><b>Connecté.</b> En attente de l’hôte…</p><button class="btn" data-ui="cancelnet">Annuler</button>`);
-    NET.tr.send({t:'hello', name:NET.name, castes:NET.castes});
+    NET.tr.send(helloMsg());
   }
 }
 /* Après un rechargement, PeerJS garde parfois l'ancien identifiant de l'hôte quelques secondes : on réessaie. */
@@ -2785,9 +3054,9 @@ async function netOpenRetry(role, code, tries){
   }
 }
 async function netResumeHost(sv){
-  Object.assign(NET, {role:'host', code:sv.code, guestCastes:sv.guestCastes, peerName:sv.peerName, seq:sv.seq || 0, ack:sv.ack || 0, started:true});
+  Object.assign(NET, {role:'host', code:sv.code, guestCastes:sv.guestCastes, guestDeck:sv.guestDeck || null, peerName:sv.peerName, seq:sv.seq || 0, ack:sv.ack || 0, started:true});
   deGame(sv.g, 'host'); UID = sv.uid || 0; SEL = null; LOCK = false;
-  LAST = {mine:[...NET.castes], theirs:sv.guestCastes, o:{net:'host', names:[NET.name, NET.peerName]}};
+  LAST = {mine:[...NET.castes], theirs:sv.guestCastes, o:{net:'host', names:[NET.name, NET.peerName], decks:[NET.deck || null, NET.guestDeck || null]}};
   closeOv(); $('#start').hidden = true; $('#game').hidden = false; window.scrollTo(0, 0);
   buildTable(); chainReset(); render(); requestAnimationFrame(buildCity);
   netStatus('Reprise de la partie… reconnexion de ' + (NET.peerName || 'votre ami') + '.', true);
@@ -2856,7 +3125,10 @@ const RULES = `<div class="modal guide" role="dialog" aria-modal="true" aria-lab
 <ol><li><b>Piochez et gagnez de l’Influence.</b> À chaque tour, vous piochez une carte et votre réserve augmente de 1, jusqu’à 10. Tous les trois tours personnels, piochez une carte supplémentaire si votre main a de la place et votre deck contient encore une carte.</li>
 <li><b>Jouez une carte.</b> Touchez-la deux fois ou sélectionnez-la puis appuyez sur « Jouer ». Les actions disparaissent après leur effet. Vous pouvez garder jusqu’à sept collaborateurs sur la table.</li>
 <li><b>Attaquez.</b> Dès le tour suivant, touchez un collaborateur entouré de vert puis sa cible. Visez la Crédibilité adverse ou un collaborateur ennemi. Dans ce dernier cas, chacun inflige ses dégâts à l’autre.</li></ol>
-<p>Une fois par tour, vous pouvez dépenser <b>2 points d’Influence</b> pour utiliser votre pouvoir de caste.</p></section>
+<p>Une fois par tour, vous pouvez dépenser <b>2 points d’Influence</b> pour utiliser votre pouvoir de caste.</p>
+<h3>Mode libre ou collection</h3>
+<p><b>Mode libre</b>, sans compte : choisissez une ou deux castes, le deck de 40 cartes est tiré au hasard à chaque partie.</p>
+<p><b>Ma collection</b>, avec un compte : vous possédez vos cartes et jouez vos propres decks, de <b>30 à 40 cartes</b>, avec <b>deux exemplaires</b> au plus de chaque carte et <b>une seule</b> de chaque légendaire. Le deck peut mêler autant de castes que vous voulez : une seule donne les bonus mono-caste, deux ouvrent les cartes pont, trois ou plus forment un gouvernement de coalition. Contre l’IA, celle-ci joue un deck de départ d’une caste tirée au hasard.</p></section>
 <section hidden><h3>Lire une carte</h3><div class="legend"><div><span class="pearl" aria-hidden="true"></span><p><b>Influence</b> : ce que coûte la carte.</p></div><div><img src="img/ui/b-atk.webp" alt=""><p><b>Attaque</b> : les dégâts infligés.</p></div><div><img src="img/ui/b-def.webp" alt=""><p><b>Résistance</b> : les dégâts encaissés avant de quitter ses fonctions.</p></div></div>
 <h3>Ordre des effets</h3><p>Les numéros du panneau « Résolution » et les pastilles du plateau indiquent dans quel ordre les effets s’appliquent.</p></section><section hidden><h3>Mots-clés</h3><dl>
 <dt>Garde rapprochée</dt><dd>Les ennemis doivent l'attaquer en priorité.</dd>
@@ -2876,7 +3148,8 @@ const RULES = `<div class="modal guide" role="dialog" aria-modal="true" aria-lab
 <dt><img class="med" src="img/ui/m-aff.webp" alt="">Rachat (Affaires)</dt><dd>Prenez le contrôle d’un collaborateur adverse.</dd>
 <dt><img class="med" src="img/ui/m-jur.webp" alt="">Recours (Juriste)</dt><dd>Le premier dégât subi est annulé.</dd>
 <dt>Mono-caste</dt><dd>Certaines figures légendaires ont un bonus si votre deck n'a qu'une caste (hors neutres).</dd>
-<dt>Pont</dt><dd>Cartes réservées aux decks hybrides, qui comptent pour les deux castes.</dd></dl>
+<dt>Pont</dt><dd>Cartes réservées aux decks hybrides, qui comptent pour les deux castes.</dd>
+<dt>Gouvernement de coalition</dt><dd>Deck de trois castes ou plus (mode Collection) : le pouvoir change à chaque tour, dans l’ordre des castes du deck, en commençant par la caste principale.</dd></dl>
 </section><div class="acts"><button class="btn gold" data-ui="close">Compris</button></div></div>`;
 
 if (!HEADLESS){
@@ -2887,16 +3160,22 @@ if (!HEADLESS){
   addEventListener('pointerdown', () => SFX.ctx || sfxInit(), {once:true});
   spd.addEventListener('click', () => { SPEED = SPEED === 1 ? 2 : SPEED === 2 ? 4 : 1; try { localStorage.setItem('pv-speed', SPEED); } catch (e) {} spdTxt(); });
   { const mh = location.hash.match(/^#partie-([A-Za-z0-9]{5})$/); if (mh){ MODE = 'hot'; SUB = 'net'; ROLE = 'join'; $('#codeIn').value = mh[1].toUpperCase(); } }
+  accLoad();
   const SAVED = netSaved();
   if (SAVED){ MODE = 'hot'; SUB = 'net'; ROLE = SAVED.role === 'host' ? 'host' : 'join'; }
   renderPicks();
   if (SAVED) setTimeout(() => startOnline(SAVED), 0);
   else { const LOC = locSaved(); if (LOC) setTimeout(() => locResume(LOC), 0); }
   $('#picks').addEventListener('click', e => {
+    const dkb = e.target.closest('[data-deck]');
+    if (dkb){ DPICKS[MODE === 'hot' && SUB === 'local' ? STEP : 0] = +dkb.dataset.deck; renderPicks(); return; }
     const b = e.target.closest('[data-c]'); if (!b) return; const k = b.dataset.c, i = PICK.indexOf(k);
     if (i >= 0) PICK.splice(i, 1); else { if (PICK.length >= 2) PICK.shift(); PICK.push(k); }
     renderPicks();
   });
+  $('#fmtBar').addEventListener('click', e => { const b = e.target.closest('[data-fmt]'); if (!b) return;
+    if (b.dataset.fmt === 'collection' && !ACC){ accOpen(); return; }
+    FORMAT = b.dataset.fmt; try { localStorage.setItem('pv-format', FORMAT); } catch (x) {} STEP = 0; renderPicks(); });
   $('#modeBar').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; MODE = b.dataset.mode; STEP = 0; renderPicks(); });
   $('#subBar').addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (!b) return; SUB = b.dataset.sub; STEP = 0; renderPicks(); });
   $('#roleBar').addEventListener('click', e => { const b = e.target.closest('[data-role]'); if (!b) return; ROLE = b.dataset.role; renderPicks(); });
@@ -2908,10 +3187,15 @@ if (!HEADLESS){
     if (MODE === 'hot' && SUB === 'net'){ startOnline(); return; }
     if (MODE === 'hot' && STEP === 0){ STEP = 1; renderPicks(); window.scrollTo(0, 0); return; }
     $('#start').hidden = true; $('#game').hidden = false; window.scrollTo(0, 0);
-    if (MODE === 'hot') newGame([...PICKS[0]], [...PICKS[1]], {hot:true, names:[pname(0), pname(1)]});
-    else newGame([...PICKS[0]], randomCastes());
+    const a0 = pickArgs(0);
+    if (MODE === 'hot'){ const a1 = pickArgs(1); newGame(a0.castes, a1.castes, {hot:true, names:[pname(0), pname(1)], decks:[a0.ids, a1.ids]}); }
+    else if (a0.ids){ const k = aiCaste(); newGame(a0.castes, [k], {decks:[a0.ids, starterDeck(k)]}); }
+    else newGame(a0.castes, randomCastes());
   });
   document.addEventListener('click', e => {
+    const ad = e.target.closest('#ov [data-add]'); if (ad){ edAdd(ad.dataset.add); return; }
+    const rm = e.target.closest('#ov [data-rm]'); if (rm){ edRm(rm.dataset.rm); return; }
+    const cz = e.target.closest('#ov [data-cz]'); if (cz){ const d = CARDS[cz.dataset.cz]; openOv(`<div class="modal zoom">${cardHTML(d, {cls:'big'})}${readHTML(d)}<div class="acts"><button class="btn" data-ui="coll" data-tab="cartes">Retour à ma collection</button></div></div>`); return; }
     const g = e.target.closest('[data-g]'); if (g){ shelfState={q:$('#findCard').value,group:$('#family').value,y:$('.collection').scrollTop,id:g.dataset.g}; const d = CARDS[g.dataset.g]; openOv(`<div class="modal zoom">${cardHTML(d, {cls:'big'})}${readHTML(d)}<div class="acts"><button class="btn" data-ui="gal">Retour à la galerie</button></div></div>`); return; }
     const u = e.target.closest('[data-ui]'); if (!u) return; const a = u.dataset.ui;
     if(a==='journal' && G && !$('#game').hidden){
@@ -2931,9 +3215,23 @@ if (!HEADLESS){
     else if (a === 'close') closeOv();
     else if (a === 'new'){ netClose(); locForget(); lobbyShow(''); closeOv(); $('#ov').classList.remove('opaque'); G = null; LOCK = false; STEP = 0; renderPicks(); $('#game').hidden = true; $('#start').hidden = false; }
     else if (a === 'again' && G && G.net === 'guest'){ closeOv(); NET.tr && NET.tr.send({t:'again'}); toast('Revanche demandée à l’hôte.'); }
-    else if (a === 'again' && G && G.net === 'host'){ closeOv(); newGame([...NET.castes], NET.guestCastes, {net:'host', names:[NET.name, NET.peerName]}); }
+    else if (a === 'again' && G && G.net === 'host') hostStart();
+    else if (a === 'again' && !LAST.o.hot && LAST.o.decks && LAST.o.decks[0]){ closeOv(); const k = aiCaste(); newGame(LAST.mine, [k], {...LAST.o, decks:[LAST.o.decks[0], starterDeck(k)]}); }
     else if (a === 'again'){ closeOv(); newGame(LAST.mine, LAST.o.hot ? LAST.theirs : randomCastes(), LAST.o); }
+    else if (a === 'coll') collOpen(u.dataset.tab);
+    else if (a === 'collclose'){ closeOv(); renderPicks(); }
+    else if (a === 'accok'){ const n = ($('#accName').value || '').trim().slice(0, 18); if (!n){ toast('Choisissez un pseudo.'); $('#accName').focus(); return; }
+      accCreate(n); FORMAT = 'collection'; try { localStorage.setItem('pv-format', FORMAT); } catch (x) {} STEP = 0; closeOv(); renderPicks(); toast(`Bienvenue, ${n} : l’édition de base est à vous.`); }
+    else if (a === 'accdel') openOv(`<div class="modal acc" role="dialog" aria-modal="true"><h2>Supprimer votre compte ?</h2><p>Votre collection et vos ${ACC ? ACC.decks.length : 0} decks seront effacés de cet appareil. C’est définitif.</p><div class="acts"><button class="btn" data-ui="coll">Annuler</button><button class="btn gold" data-ui="accdelok">Supprimer définitivement</button></div></div>`);
+    else if (a === 'accdelok'){ try { localStorage.removeItem(ACC_KEY); } catch (x) {} ACC = null; FORMAT = 'libre'; DPICKS = [null, null]; closeOv(); renderPicks(); toast('Compte supprimé.'); }
+    else if (a === 'dkedit') edOpen(+u.dataset.id);
+    else if (a === 'dksave') edSave();
+    else if (a === 'edtog'){ $('#edList').classList.toggle('open'); edRender(); }
+    else if (a === 'dkcopy'){ const dk = deckOf(+u.dataset.id); if (dk){ ACC.decks.push({...dk, id:ACC.nid++, nom:(dk.nom + ' (copie)').slice(0, 28), cartes:[...dk.cartes]}); accSave(); collOpen('decks'); } }
+    else if (a === 'dkdel'){ const dk = deckOf(+u.dataset.id); if (dk) openOv(`<div class="modal acc" role="dialog" aria-modal="true"><h2>Supprimer « ${esc(dk.nom)} » ?</h2><p>Les cartes restent dans votre collection.</p><div class="acts"><button class="btn" data-ui="coll" data-tab="decks">Annuler</button><button class="btn gold" data-ui="dkdelok" data-id="${dk.id}">Supprimer le deck</button></div></div>`); }
+    else if (a === 'dkdelok'){ ACC.decks = ACC.decks.filter(d => d.id !== +u.dataset.id); DPICKS = DPICKS.map(x => x === +u.dataset.id ? null : x); accSave(); collOpen('decks'); renderPicks(); }
   });
+  document.addEventListener('keydown', k => { if (['Enter', ' '].includes(k.key) && k.target.matches && k.target.matches('#ov [data-add],#ov [data-cz]')){ k.preventDefault(); k.target.click(); } });
   document.addEventListener('keydown', e=>{
     if (e.key!=='Tab' || $('#ov').hidden) return;
     const modal=$('#ov').querySelector('.guide,.handoff,.verdict,.history');
@@ -2959,14 +3257,14 @@ if (!HEADLESS){
     if (SEL && SEL.k !== 'hand'){ SEL = null; render(); }
     else if (narrow() && G.insp){ G.insp = null; if (SEL && SEL.k === 'hand') SEL = null; render(); }
   });
-  let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (G && !$('#game').hidden){ buildCity(); if (VM) render(VM); $('#hand')?.refresh?.(); } }, 250); });
+  let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (ED) edShelf(); if (G && !$('#game').hidden){ buildCity(); if (VM) render(VM); $('#hand')?.refresh?.(); } }, 250); });
   $('#insp').addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (a && G) act(a.dataset.act); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape'){ if (!$('#ov').hidden){ if (!$('#ov').querySelector('.handoff,.verdict')) closeOv(); } else if (G && !LOCK){ SEL = null; G.insp = null; render(); } }
     if (e.key === 'Enter' && G && document.activeElement){ const el = document.activeElement; if (el.dataset && (el.dataset.h !== undefined || el.dataset.k)) el.click(); }
   });
 } else {
-  globalThis.ENGINE = {newGame, CARDS, CASTES, buildDeck, art, get G(){ return G; }};
+  globalThis.ENGINE = {newGame, CARDS, CASTES, buildDeck, builtDeck, deckCheck, deckCastes, art, get G(){ return G; }};
 }
 }
 

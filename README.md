@@ -20,9 +20,10 @@ Ouvrir ensuite http://127.0.0.1:8000/jeu/
 ```bash
 node outils/simulation.js 300          # 300 parties IA contre IA : moteur et équilibrage
 node outils/lot01.js && node outils/lot02.js && node outils/extension.js   # cartes, decks de 40, pioche bonus
+node outils/decks.js                   # mode Collection : règles des decks, decks de départ, coalition
 node outils/equilibre.js 30            # équilibre des castes, IA contre IA, toutes les paires de decks
 pip install playwright && python3 -m playwright install chromium
-python3 tests/e2e.py                   # solo (320 à 1 440 px), galerie et règles, même appareil, rechargement, en ligne
+python3 tests/e2e.py                   # solo (320 à 1 440 px), galerie et règles, même appareil, rechargement, collection, en ligne
 ```
 
 ## Organisation

@@ -25,7 +25,7 @@ def make_test_copy():
     s = (ROOT / 'jeu' / 'index.html').read_text(encoding='utf-8')
     hook = "  document.addEventListener('keydown', e => {"
     assert s.count(hook) == 1, "point d'ancrage du hook de test introuvable dans index.html"
-    TEST_FILE.write_text(s.replace(hook, "  window.__T={get G(){return G}, NET};\n" + hook), encoding='utf-8')
+    TEST_FILE.write_text(s.replace(hook, "  window.__T={get G(){return G}, NET, get ACC(){return ACC}};\n" + hook), encoding='utf-8')
 
 
 def serve():
@@ -298,7 +298,77 @@ async def suite_reprise(b, url):
     return R
 
 
-SUITES = {'solo': suite_solo, 'galerie': suite_galerie, 'local': suite_local, 'reprise': suite_reprise, 'net': suite_net}
+async def suite_collection(b, url):
+    """Mode Collection : compte local, decks de départ, éditeur, coalition, partie contre l'IA, même appareil et en ligne."""
+    errs = []; R = {}
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True, device_scale_factor=2)
+    pg = await ctx.new_page()
+    pg.on('pageerror', lambda e: errs.append(f'JS {e}')); pg.on('console', lambda m: errs.append(f'console {m.text}') if m.type == 'error' else None)
+    await pg.goto(url); await pg.wait_for_timeout(1200)
+    R['mode libre par défaut'] = await pg.locator('#picks [data-c]').count() == 6
+    await pg.click('[data-fmt=collection]'); await pg.fill('#accName', 'Testeur'); await pg.click('[data-ui=accok]'); await pg.wait_for_timeout(500)
+    R['decks de départ'] = await pg.locator('#picks [data-deck]:not(.ko)').count() == 6
+    # éditeur : deck de coalition (Politique, Médias, Juriste)
+    await pg.click('#picks [data-ui=coll]'); await pg.click('.dgrid [data-ui=dkedit][data-id="0"]'); await pg.wait_for_timeout(600)
+    for i in ['p1', 'p2', 'p3', 'p4', 'p5', 'm1', 'm2', 'm3', 'm4', 'm5', 'j1', 'j2', 'j3', 'j4', 'j5']:
+        for _ in range(3):  # le troisième clic doit être refusé
+            el = pg.locator(f'[data-add="{i}"]'); await el.scroll_into_view_if_needed(); await el.click()
+    n = await pg.evaluate("window.__T.ACC && document.querySelector('#edList .edsum b').textContent")
+    R['éditeur : deux exemplaires au plus'] = n == '30'
+    await pg.fill('#dkName', 'Union nationale'); await pg.locator('[data-ui=dksave]').last.click(); await pg.wait_for_timeout(400)
+    await pg.click('[data-ui=collclose]'); await pg.wait_for_timeout(300)
+    await pg.locator('#picks [data-deck]').last.click()
+    R['deck de coalition jouable'] = not await pg.locator('#goBtn').is_disabled()
+    await pg.click('#spd'); await pg.click('#spd'); await pg.click('#goBtn'); await pg.wait_for_timeout(1500)
+    R['partie : castes du deck'] = await pg.evaluate("window.__T.G.p[0].castes.join('+')") == 'pol+jur+med'
+    await idle(pg); await play_turn(pg, attacks=1)
+    if await pg.locator('#endBtn:not([disabled])').count(): await pg.click('#endBtn')
+    await idle(pg)
+    before = await pg.evaluate("JSON.stringify(window.__T.G.p.map(p=>[p.castes,p.deck.map(c=>c.id)]))")
+    await pg.reload(); await pg.wait_for_timeout(2000)
+    R['reprise avec le deck'] = before == await pg.evaluate("window.__T.G && JSON.stringify(window.__T.G.p.map(p=>[p.castes,p.deck.map(c=>c.id)]))")
+    await pg.click('[data-ui=new]'); await pg.wait_for_timeout(500)
+    R['compte conservé'] = await pg.locator('#picks [data-deck]').count() == 7
+    # même appareil : deux decks de la collection
+    await pg.click('[data-mode=hot]'); await pg.click('[data-sub=local]')
+    await pg.locator('#picks [data-deck]').nth(0).click(); await pg.click('#goBtn')
+    await pg.locator('#picks [data-deck]').nth(4).click(); await pg.click('#goBtn'); await pg.wait_for_timeout(1200)
+    R['même appareil'] = await pg.locator('#passGo').count() == 1 and await pg.evaluate("window.__T.G.p.map(p=>p.castes.join('+')).join(' / ')") == 'pol / jur'
+    await ctx.close()
+    # en ligne : l'hôte joue un deck de sa collection, l'invité le mode libre
+    ctx = await b.new_context(); H = await ctx.new_page(); Gp = await ctx.new_page()
+    for n_, q in (('hôte ', H), ('invité ', Gp)):
+        q.on('pageerror', lambda e, n_=n_: errs.append(n_ + 'JS ' + str(e)))
+    u = url + '?bc=1'
+    await H.goto(u); await H.wait_for_timeout(1000)
+    await H.click('[data-fmt=collection]'); await H.fill('#accName', 'Hôte'); await H.click('[data-ui=accok]'); await H.wait_for_timeout(300)
+    await H.click('[data-mode=hot]'); await H.click('[data-sub=net]'); await H.click('[data-role=host]')
+    await H.locator('#picks [data-deck]').nth(5).click(); await H.click('#goBtn'); await H.wait_for_timeout(1500)
+    code = (await H.locator('.bigcode').inner_text()).strip()
+    await Gp.goto(u + '#partie-' + code); await Gp.wait_for_timeout(1000)
+    await Gp.click('[data-fmt=libre]'); await Gp.fill('#n1', 'Invitée'); await Gp.click('[data-c=art]'); await Gp.click('#goBtn'); await Gp.wait_for_timeout(3500)
+    st = await H.evaluate("(()=>{const G=window.__T.G;return G&&G.p.map(p=>[p.castes.join('+'),p.deck.length+p.hand.filter(c=>c.id!=='n0').length])})()")
+    R['en ligne : deck de collection contre mode libre'] = st == [['med', 32], ['art', 40]] and await Gp.locator('#game').is_visible()
+    await ctx.close()
+    # en ligne : les deux joueurs avec un deck de collection (même navigateur, donc même compte)
+    ctx = await b.new_context(); H = await ctx.new_page(); Gp = await ctx.new_page()
+    await H.goto(u); await H.wait_for_timeout(1000)
+    await H.click('[data-fmt=collection]'); await H.fill('#accName', 'Hôte'); await H.click('[data-ui=accok]'); await H.wait_for_timeout(300)
+    await H.click('[data-mode=hot]'); await H.click('[data-sub=net]'); await H.click('[data-role=host]')
+    await H.locator('#picks [data-deck]').nth(1).click(); await H.click('#goBtn'); await H.wait_for_timeout(1500)
+    code = (await H.locator('.bigcode').inner_text()).strip()
+    await Gp.goto(u + '#partie-' + code); await Gp.wait_for_timeout(1000)
+    await Gp.fill('#n1', 'Invitée'); await Gp.locator('#picks [data-deck]').nth(3).click(); await Gp.click('#goBtn'); await Gp.wait_for_timeout(3500)
+    st = await H.evaluate("(()=>{const G=window.__T.G;return G&&G.p.map(p=>[p.castes.join('+'),p.deck.length+p.hand.filter(c=>c.id!=='n0').length])})()")
+    R['en ligne : deux decks de collection'] = st == [['ing', 32], ['aff', 32]] and await Gp.locator('#game').is_visible()
+    await ctx.close()
+    for k, v in R.items():
+        if v is False: errs.append(f'échec : {k}')
+    R['erreurs'] = errs
+    return R
+
+
+SUITES = {'solo': suite_solo, 'galerie': suite_galerie, 'local': suite_local, 'reprise': suite_reprise, 'collection': suite_collection, 'net': suite_net}
 
 
 async def main(names):
