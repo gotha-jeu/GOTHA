@@ -59,13 +59,25 @@ async def idle(pg):
         await pg.wait_for_timeout(200)
 
 
+async def click_visible(pg, loc):
+    """Clique sur une partie visible de la carte, comme un joueur : dans l'éventail mobile,
+    les cartes se chevauchent et le centre d'une carte peut être recouvert par la suivante."""
+    pt = await loc.evaluate("""el => { const r = el.getBoundingClientRect();
+      for (const fy of [.35, .5, .2, .7]) for (let fx = .05; fx <= .95; fx += .05) {
+        const x = r.left + r.width * fx, y = r.top + r.height * fy, h = document.elementFromPoint(x, y);
+        if (h && h.closest('[data-h]') === el) return [x, y]; }
+      return null; }""")
+    if pt: await pg.mouse.click(*pt)
+    else: await loc.click()
+
+
 async def play_turn(pg, attacks=3):
     """Joue une carte jouable puis attaque avec les collaborateurs prêts."""
     for _ in range(3):
         c = pg.locator('#hand .card.ok')
         if not await c.count(): break
-        await c.first.scroll_into_view_if_needed(); await c.first.click(); await pg.wait_for_timeout(150)
-        if await pg.locator('#hand .card.sel').count(): await pg.locator('#hand .card.sel').first.click()
+        await c.first.scroll_into_view_if_needed(); await click_visible(pg, c.first); await pg.wait_for_timeout(150)
+        if await pg.locator('#hand .card.sel').count(): await click_visible(pg, pg.locator('#hand .card.sel').first)
         await pg.wait_for_timeout(300)
         if await pg.locator('#table .tgt').count(): await pg.locator('#table .tgt').first.click()
         await idle(pg)

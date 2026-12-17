@@ -1045,23 +1045,25 @@ body:has(#ov:not([hidden])){overflow:hidden}
 }
 </style>
 <style id="gotha-mobile-main">
-/* Téléphone en portrait : toute la main d'un coup d'œil.
-   Cartes recadrées au ras du parchemin (cadre, illustration, nom, rareté, coût) ; attaque et résistance
-   dépassent sous la coupe comme sur la carte entière. Le texte complet reste dans la fiche, au toucher.
-   --hc : nombre de colonnes, posé par render(). */
+/* Téléphone en portrait (refonte du 17 décembre 2026, validée par l'auteur) :
+   - main en éventail de cartes entières ; toucher une carte la soulève et ouvre sa fiche (« Jouer ») ;
+   - collaborateurs dimensionnés selon leur nombre (--mn, posé par render) ;
+   - plateau recalé : le cuir couvre les deux camps (--pt, --ph, posés par placePlateau) ;
+   - bandeau d'effets masqué : les animations et la carte jouée en grand suffisent, le détail est au journal. */
 @media(max-width:760px) and (orientation:portrait){
  #game{min-height:calc(100dvh - 62px);grid-template-rows:minmax(0,1fr) 0;row-gap:0}
- #table{align-self:stretch}
+ #table{align-self:stretch;overflow:clip;background:#160f0a!important}
+ #table::before{content:'';position:absolute;left:0;right:0;top:var(--pt,0px);height:var(--ph,100%);background:url(img/ui/plateau.webp) center/auto 100% no-repeat;z-index:0;pointer-events:none}
  #table>.board{flex:1 1 auto}
+ #table .board{--mw:min(80px,calc((100vw - 52px - (var(--mn,4) - 1) * 10px) / var(--mn,4)));--mh:calc(var(--mw) * 1.28);gap:10px}
+ #table .board .min{--stat-size:calc(var(--mw) * .4)}
+ #table .board .min .st.a{width:calc(var(--mw) * .4)!important;left:-8%!important}
+ #table .board .min .st.h{width:calc(var(--mw) * .44)!important;right:-8%!important}
  #table #handNav{display:none}
- #table #hand.mini{display:grid;grid-template-columns:repeat(var(--hc,3),auto);justify-content:center;align-content:start;gap:0 7px;overflow:visible;padding:12px 6px 4px;scroll-snap-type:none}
- #table #hand.mini .card{--cw:min(132px,calc((100vw - 40px - (var(--hc,3) - 1) * 7px) / var(--hc,3)));margin:0 0 calc(var(--cw) * -.516 + var(--cw) * .2) 0}
- #table #hand.mini .card .frm{clip-path:inset(0 0 34% 0)}#table #hand.mini .card .frm.f2{clip-path:inset(0 0 34% 50%)}
- #table #hand.mini .card .orn{display:none}
- #table #hand.mini .card .tx{display:none!important}
- #table #hand.mini .card .st{width:23%!important;bottom:calc(34% - 13%)!important}
- #table #hand.mini .card .st.a{left:-2%!important}#table #hand.mini .card .st.h{right:-2%!important}
- #table #hand.mini .card.sel{transform:translateY(-4px)}
+ #table #hand.fan{display:block;position:relative;overflow:visible;padding:0;--cw:min(150px,36vw);height:calc(var(--cw) * 1.5165 + 56px);scroll-snap-type:none}
+ #game #table #hand.fan .card{position:absolute;left:var(--fx);bottom:16px;margin:0;transform-origin:50% 100%;transform:translateY(var(--fy)) rotate(var(--fa));transition:transform .18s ease-out}
+ #game #table #hand.fan .card.sel{transform:translateY(-26px) rotate(0deg) scale(1.06);z-index:60}
+ #chain,#table .mk{display:none!important}
 }
 </style>
 <style id="gotha-finitions">
@@ -2071,11 +2073,29 @@ function render(vm){
     n.classList.toggle('ok', mt && canPlay(me, c)); n.classList.toggle('sel', !!(SEL && SEL.c === c));
   });
   if (!narrow()){ const n = vm.p[vw].hand.length, cw = parseFloat(getComputedStyle(hand).getPropertyValue('--cw')) || 160, av = hand.clientWidth - 56; hand.style.setProperty('--ov', Math.max(-80, Math.min(4, (av - n * cw) / (2 * Math.max(1, n)))) + 'px'); } else hand.style.removeProperty('--ov');
-  const mini = narrow() && matchMedia('(max-width:760px) and (orientation:portrait)').matches, nh = vm.p[vw].hand.length;
-  hand.classList.toggle('mini', mini);
-  if (mini) hand.style.setProperty('--hc', nh <= 6 ? 3 : nh <= 8 ? 4 : 5); else hand.style.removeProperty('--hc');
-  if(narrow() && !mini) hand.refresh?.();
+  const fan = portraitPhone();
+  hand.classList.toggle('fan', fan);
+  if (fan) fanHand(hand); else [...hand.children].forEach(n => n.style.removeProperty('--fx'));
+  if(narrow() && !fan) hand.refresh?.();
+  ['#b0', '#b1'].forEach(b => { const el = $(b); if (fan) el.style.setProperty('--mn', Math.max(4, el.children.length)); else el.style.removeProperty('--mn'); });
+  if (fan) placePlateau();
   renderInsp(); renderLog(); applyMarks();
+}
+const portraitPhone = () => narrow() && matchMedia('(max-width:760px) and (orientation:portrait)').matches;
+function fanHand(hand){
+  // Éventail : cartes entières qui se chevauchent juste assez pour tenir dans la largeur, inclinées en arc.
+  // La marge latérale absorbe la rotation des cartes du bord ; l'arc monte au centre, sans rien faire sortir par le bas.
+  const cards = [...hand.children], n = cards.length; if (!n) return;
+  const W = hand.clientWidth, cw = cards[0].offsetWidth || 130, chh = cards[0].offsetHeight || cw * 1.5165;
+  const mid = (n - 1) / 2, a = Math.min(4, 16 / Math.max(1, n - 1)), m = chh * Math.sin(mid * a * Math.PI / 180) * .6 + 6;
+  const step = n > 1 ? Math.min(cw * .9, (W - 2 * m - cw) / (n - 1)) : 0, x0 = (W - cw - step * (n - 1)) / 2;
+  cards.forEach((c, i) => { const o = i - mid; c.style.setProperty('--fx', (x0 + i * step) + 'px'); c.style.setProperty('--fa', (o * a) + 'deg'); c.style.setProperty('--fy', ((o * o - mid * mid) * a * .45) + 'px'); c.style.zIndex = i + 1; });
+}
+function placePlateau(){
+  // Le cuir occupe 20 % à 86 % de la hauteur de l'image : on le cale du camp adverse à son propre camp.
+  const t = $('#table'), b1 = $('#b1'), b0 = $('#b0'); if (!t || !b1 || !b0) return;
+  const top = b1.offsetTop - 14, bot = b0.offsetTop + b0.offsetHeight + 10, h = (bot - top) / .66;
+  t.style.setProperty('--pt', (top - h * .2) + 'px'); t.style.setProperty('--ph', h + 'px');
 }
 let LASTINSP = '';
 const GLOSS = [[/Garde rapprochée/,'Garde rapprochée','Les ennemis doivent l’attaquer en priorité.'],[/Urgence/,'Urgence','Peut attaquer dès son arrivée.'],
@@ -2759,7 +2779,7 @@ if (!HEADLESS){
     if (SEL && SEL.k !== 'hand'){ SEL = null; render(); }
     else if (narrow() && G.insp){ G.insp = null; if (SEL && SEL.k === 'hand') SEL = null; render(); }
   });
-  let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (G && !$('#game').hidden){ buildCity(); $('#hand')?.refresh?.(); } }, 250); });
+  let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (G && !$('#game').hidden){ buildCity(); if (VM) render(VM); $('#hand')?.refresh?.(); } }, 250); });
   $('#insp').addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (a && G) act(a.dataset.act); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape'){ if (!$('#ov').hidden){ if (!$('#ov').querySelector('.handoff,.verdict')) closeOv(); } else if (G && !LOCK){ SEL = null; G.insp = null; render(); } }
