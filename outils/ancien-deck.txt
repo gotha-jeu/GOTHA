@@ -1,0 +1,14 @@
+function buildDeck(castes){
+  const pool = c => Object.values(CARDS).filter(d => !d.tok && !Array.isArray(d.c) && d.c === c);
+  const ids = [];
+  if (castes.length === 1){ for (const d of pool(castes[0])){ ids.push(d.id); if (d.r !== 'L') ids.push(d.id); } }
+  else {
+    for (const c of castes) for (const d of pool(c)) ids.push(d.id);
+    for (const d of Object.values(CARDS)) if (Array.isArray(d.c) && d.c.every(c => castes.includes(c))) ids.push(d.id, d.id);
+    ids.push('b1','b2');
+  }
+  const N = ['n3','n2','n7','n5','n4','n1','n6'];
+  const count = {}; let i = 0;
+  while (ids.length < 30){ const n = N[i % N.length]; i++; if ((count[n]||0) < 2){ ids.push(n); count[n] = (count[n]||0) + 1; } }
+  return ids;
+}

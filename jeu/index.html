@@ -17,6 +17,10 @@
 @font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(../polices/barlow-condensed-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(../polices/barlow-condensed-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:800;font-style:normal;font-display:swap;src:url(../polices/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+.hero .seal{position:relative;isolation:isolate;background:none;box-shadow:none;font-size:22px;line-height:1;text-shadow:0 1px 2px #320004;padding-top:1px}
+.hero .seal::before{content:"";position:absolute;inset:-18% -17.5% -14% -14.5%;z-index:-1;background:url(img/ui/lauriers-argent.webp) center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px #0009)}
+.hero .arm{z-index:1}
+@media(max-width:900px),(max-height:700px){#table .row .hero .seal{font-size:15px}}
 </style>
 <style>
 /* VOICE: satirique, joueur, sûr de lui — un duel de couloirs de ministère.
@@ -128,7 +132,7 @@ body:has(#start:not([hidden])) .top .brand span{display:none}
 <div class="salon"><h1 class="logo"><img src="img/ui/logo.webp" alt="GOTHA"></h1><div><p class="tagline">Pour monter, il faut bien marcher sur quelqu’un.</p>
       <details><summary>Univers et règles express</summary><p>Bienvenue dans le Gotha, le cercle fermé de ceux qui comptent. <b>L’ascenseur social, version escalier de service</b> : politiques, ingénieurs, artistes, financiers, juristes et journalistes s’y bousculent, chacun avec ses collaborateurs, ses coups tordus et ses figures légendaires. Ici, <b>la méritocratie, ça se mérite</b> : on recrute, on rachète, on censure, on lance un scandale au bon moment. Une seule caste maximise les synergies, deux castes débloquent les cartes « pont ». Et souvenez-vous : <b>le sommet est étroit.</b></p><div class="how"><button class="ib q" data-ui="rules" aria-label="Toutes les règles" title="Toutes les règles"><img src="img/ui/btn-aide.webp" alt=""></button><b>En 30 secondes</b>
       <ol><li>Chaque camp a 30 points de <b>Crédibilité</b>. À 0, vous êtes grillé.</li>
-      <li>Vous gagnez 1 <b>Influence</b> de plus chaque tour (max 10) pour poser vos cartes.</li>
+      <li>Deck de 40 cartes. Une pioche bonus tous les trois tours si possible. Vous gagnez 1 <b>Influence</b> de plus chaque tour (max 10) pour poser vos cartes.</li>
       <li>Vos collaborateurs attaquent ceux d'en face ou la Crédibilité adverse, dès le tour suivant.</li></ol></div></details></div><div id="modeBar" class="mode" data-step="Adversaire"><button class="mbtn on" data-mode="ai"><b>Contre l'IA</b><span>Une partie en solo</span></button><button class="mbtn" data-mode="hot"><b>Contre un ami</b><span>Ensemble ou à distance</span></button></div>
 </div>
   <div id="subBar" class="mode sub" data-step="Où jouez-vous ?" hidden><button class="mbtn" data-sub="local"><b>Sur le même appareil</b><span>On se passe le téléphone</span></button><button class="mbtn" data-sub="net"><b>Chacun sur son appareil</b><span>Partie en ligne avec un code</span></button></div>
@@ -462,7 +466,23 @@ body:has(#start:not([hidden])) .top .brand span{display:none}
 .card.rL::after{inset:auto!important;left:11.9%!important;top:15%!important;width:76.2%!important;height:29.6%!important;border-radius:1.5%!important;z-index:1}
 .card .art{position:absolute!important;left:11.9%;top:15%;width:76.2%!important;height:29.6%!important;margin:0!important;border-radius:1.5%;box-shadow:none!important;z-index:0;background:#111}
 .card .frm{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;user-select:none}
-.card .frm.f2{clip-path:inset(0 0 0 50%)}
+.card.duo .frm.f2{
+  --pont-fondu:linear-gradient(43deg,transparent 38%,rgba(0,0,0,.12) 41%,rgba(0,0,0,.88) 49%,#000 52%);
+  -webkit-mask-image:var(--pont-fondu);
+  mask-image:var(--pont-fondu);
+}
+.card.duo .frm[src$="cadre-med.webp"] + .frm.f2{
+  --pont-fondu:linear-gradient(43deg,transparent 51%,rgba(0,0,0,.12) 54%,rgba(0,0,0,.88) 62%,#000 65%);
+}
+.card.duo .alliance{
+ position:absolute;pointer-events:none;z-index:2;left:28.57%;top:-1.3%;width:42.86%;height:16.02%;
+ --relief:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20136%22%3E%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff5be%22%2F%3E%3Cstop%20offset%3D%22.18%22%20stop-color%3D%22%23efac39%22%2F%3E%3Cstop%20offset%3D%22.37%22%20stop-color%3D%22%238f4106%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23fff4b1%22%2F%3E%3Cstop%20offset%3D%22.74%22%20stop-color%3D%22%23b36712%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffe17e%22%2F%3E%3C%2FlinearGradient%3E%0A%3ClinearGradient%20id%3D%22d%22%3E%3Cstop%20stop-color%3D%22%23110302%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%22.26%22%20stop-opacity%3D%22.13%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-opacity%3D%22.4%22%2F%3E%3Cstop%20offset%3D%22.74%22%20stop-opacity%3D%22.13%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23110302%22%20stop-opacity%3D%22.85%22%2F%3E%3C%2FlinearGradient%3E%0A%3Cpath%20id%3D%22p%22%20d%3D%22M5%20122%20Q38%20106%2027%2048%20L21%2033%20Q87%2024%20120%206%20Q153%2024%20219%2033%20L213%2048%20Q202%20106%20235%20122%20Q184%20116%20120%20130%20Q56%20116%205%20122Z%22%2F%3E%0A%3Cpath%20id%3D%22l%22%20d%3D%22M52%2056%20Q59%2088%2082%20110%20Q44%2097%2052%2056%20M53%2085%20Q64%2091%2069%20102%20Q58%20100%2053%2085%20M59%2071%20Q71%2083%2068%2092%20Q58%2084%2059%2071%20M44%2095%20Q60%2098%2067%20109%20Q51%20108%2044%2095%20M58%20111%20Q70%20105%2085%20115%20Q70%20119%2058%20111%22%2F%3E%0A%3C%2Fdefs%3E%3Cuse%20href%3D%22%23p%22%20stroke%3D%22%23291305%22%20fill%3D%22url%28%23d%29%22%20stroke-width%3D%229%22%2F%3E%3Cuse%20href%3D%22%23p%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%226%22%2F%3E%3Cuse%20href%3D%22%23p%22%20stroke%3D%22%23ffedac%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cg%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23532704%22%20stroke-width%3D%221%22%3E%3Cuse%20href%3D%22%23l%22%20transform%3D%22translate%28-10%200%29%22%2F%3E%3Cuse%20href%3D%22%23l%22%20transform%3D%22translate%28250%200%29%20scale%28-1%201%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;
+}
+.card.duo .alliance::after{content:"";position:absolute;inset:0;background:var(--relief);z-index:-1}
+.card.duo .alliance::before{content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,var(--cc) 18%,var(--cc2) 82%);
+ clip-path:polygon(4% 88%,13% 73%,12% 44%,9% 25%,35% 17%,50% 4%,65% 17%,91% 25%,88% 44%,87% 73%,96% 88%,50% 95%)}
+.card.duo .alliance img{position:absolute;left:25%;top:13%;width:50%;height:79%;object-fit:contain;filter:drop-shadow(0 1px 1px #170801)}
 .card .orn{position:absolute;left:14%;width:72%;bottom:-2.5%;z-index:3;pointer-events:none}
 .card .nm{position:absolute!important;left:13%;right:13%;top:52.4%;height:7.8%;margin:0!important;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;color:#3a2508!important;text-shadow:0 1px 0 #fff7!important;font:700 calc(var(--cw)*.085)/.98 'Barlow Condensed',sans-serif!important}
 .card .nm.n2{font-size:calc(var(--cw)*.072)!important}.card .nm.n3{font-size:calc(var(--cw)*.062)!important}.card .nm.nl{font-size:calc(var(--cw)*.054)!important;line-height:.95!important}
@@ -541,7 +561,9 @@ body:has(#start:not([hidden])) .top .brand span{display:none}
 .hmed{position:absolute;width:26px;height:26px;left:46px;bottom:2px;z-index:2;filter:drop-shadow(0 1px 2px #000)}
 .passic{position:relative;display:inline-block}.passic .hmed{width:46px;height:46px;left:auto;right:-8px;bottom:-4px}
 /* plaque de cuir pour les chevalets */
-.hero{border:16px solid transparent!important;border-image:url(img/ui/plaque.webp) 70 120 fill / 16px 34px stretch!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0 6px 0 0!important;filter:drop-shadow(0 6px 10px #000a)}
+.hero{border:16px solid transparent!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0 6px 0 0!important;filter:drop-shadow(0 6px 10px #000a)}
+.hero::before{content:"";position:absolute;inset:-9px -12px;z-index:-1;pointer-events:none;border-radius:20px;background:linear-gradient(180deg,#421d1370,#1709068c),url(img/ui/plaque.webp) center/195% 194% no-repeat;box-shadow:inset 0 0 0 2px #200f0c,inset 0 3px 1px #ffffff42,inset 0 -4px 5px #140606bb}
+.hero::after{content:"";position:absolute;inset:-3px -6px;pointer-events:none;border-radius:15px;border:1px dashed #d5a28a59;z-index:-1}
 .hero .pt{margin-left:-22px}
 .hero .hmed{left:22px;bottom:-12px}
 .hero.tgt{filter:drop-shadow(0 0 10px #ff4b3e) drop-shadow(0 0 4px #ff4b3e)}
@@ -1255,6 +1277,81 @@ M('x11',['ing','art'],2,2,2,'R','🖥️',`Artiste numérique`,`**Itération.** 
 M('x12',['pol','jur'],3,2,4,'R','📘',`Rapporteur de la commission des lois`,`**Recours.** **Entrée :** **Majorité** : pioche une carte.`,`Amendement n° 4 312, rectifié bis.`,{kw:['shield'],play:p=>{if(maj(p))draw(p)}});
 M('x13',['aff','med'],4,4,4,'E','📡',`Magnat des médias`,`**Entrée :** **Scandale**, et **Rachat** d'un collaborateur adverse ayant 2 Attaque ou moins.`,`Il ne fait pas l'opinion. Il l'achète en gros.`,{tg:'em',flt:t=>atk(t)<=2,play:(p,t)=>{scandal(p);if(t)steal(t,p)}});
 
+M("p9","pol",3,2,4,"R","🗳️","Compteur de voix","**Entrée** — **Majorité** : donne +1 Attaque à tes autres collaborateurs.","Il lui manque deux voix. Il a déjà prévu trois ministères.",{play:(p,t,me)=>{if(maj(p))for(const m of p.board)if(m!==me)buff(m,1,0)}});
+M("f9","aff",4,3,3,"E","♟️","Chasseuse de têtes","**Entrée :** pioche le premier collaborateur de ton deck. Il coûte 1 de moins.","Elle ne débauche personne. Elle prend des nouvelles.",{play:p=>{for(let i=p.deck.length-1;i>=0;i--)if(p.deck[i].d.t==='m'){if(p.hand.length<10){const c=p.deck.splice(i,1)[0];c.mod--;p.hand.push(c);ev('draw',{p:p.i})}break}}});
+M("j9","jur",3,2,3,"R","⚖️","Juge des référés","**Recours.** **Entrée :** gèle un collaborateur adverse.","Le provisoire est reconduit jusqu’à nouvel ordre.",{kw:['shield'],tg:'em',play:(p,t)=>{if(t)frz(t)}});
+M("m9","med",2,2,2,"C","☕","Matinalier","**Entrée :** ajoute un Café du matin à ta main. Deux si **Buzz**.","À six heures, il a déjà interrompu quatre experts et son réveil.",{play:p=>{const n=buzz(p)?2:1;for(let i=0;i<n&&p.hand.length<10;i++){p.hand.push(card('n0'));ev('draw',{p:p.i})}}});
+M("i9","ing",3,2,3,"R","🔎","Responsable qualité","**Itération.** **Entrée :** donne +2 Résistance à un autre collaborateur allié.","Le prototype fonctionne. Il demande à voir le deuxième.",{iter:1,tg:'fm',ai:'buff',play:(p,t)=>{if(t)buff(t,0,2)}});
+M("a9","art",4,2,2,"E","🎭","Doublure de théâtre","**Pot de départ :** invoque une Muse 3/3.","Elle connaît le rôle par cœur. Surtout la scène où la vedette tombe.",{death:p=>summon(p,'t_muse')});
+
+S("p10","pol",2,"C","✋","Vote à main levée","Invoque deux Conseillers 1/1. **Majorité** avant le vote : un de plus.","Les absents ont eu la délicatesse de voter comme prévu.",{play:p=>{const n=maj(p)?3:2;for(let i=0;i<n;i++)summon(p,'t_cons')},aiok:p=>p.board.length<6});
+S("p11","pol",3,"R","🎼","Discipline de groupe","Donne +2 Attaque à un allié. **Majorité** : donne aussi +1 Attaque aux autres alliés.","Le vote est libre. La liste des investitures aussi.",{tg:'fm',play:(p,t)=>{buff(t,2,0);if(maj(p))for(const m of p.board)if(m!==t)buff(m,1,0)}});
+S("f10","aff",2,"R","🪙","Tour de table","Pioche une carte. Gagne 1 Influence ce tour par allié Affaires, jusqu’à 3.","Chacun a mis ce qu’il pouvait. Surtout la banque publique.",{play:p=>{draw(p);const n=Math.min(3,p.board.filter(m=>isC(m.d,'aff')).length);if(n)gain(p,n)}});
+S("f11","aff",2,"E","🪂","Parachute doré","Renvoie un allié dans ta main. Il coûte 2 de moins. Gagne 3 d’**Immunité**.","Il quitte le groupe avec regret. Le groupe chiffre ce regret à huit millions.",{tg:'fm',ai:'low',play:(p,t)=>{bounce(t);p.hand[p.hand.length-1].mod-=2;armorUp(p,3)}});
+S("j10","jur",2,"C","🖋️","Vice de procédure","Retire **Recours** et **Garde rapprochée** à un collaborateur adverse. Il perd 2 Attaque.","Le dossier était accablant. L’agrafe était du mauvais côté.",{tg:'em',play:(p,t)=>{strip(t);debuff(t,2)}});
+S("j11","jur",4,"E","🔑","Huis clos","Gèle tous les collaborateurs adverses. Gagne 1 d’**Immunité** par cible.","La transparence reprendra dès que les portes seront rouvertes.",{play:p=>{const a=opp(p).board;for(const m of a)frz(m);if(a.length)armorUp(p,a.length)},aiok:p=>opp(p).board.length>=2});
+S("m10","med",1,"C","🎙️","Micro ouvert","**Scandale.** Chaque camp pioche une carte.","« C’est bon, on ne nous entend plus ? » a été repris par toutes les agences.",{play:p=>{scandal(p);draw(p);draw(opp(p))}});
+S("m11","med",3,"R","📺","Droit de réponse","Inflige 2 dégâts à un collaborateur adverse. **Buzz** : inflige aussi 2 dégâts à son camp.","Nous lui avons accordé le même temps de parole, dimanche à 5 h 12.",{tg:'em',dmg:2,play:(p,t)=>{dmg(t,2);if(buzz(p))dmg(opp(p),2)}});
+S("i10","ing",3,"E","💾","Sauvegarde automatique","Ajoute à ta main une copie de base d’un allié. Elle coûte 2 de moins.","La dernière version stable date du départ du stagiaire.",{tg:'fm',play:(p,t)=>{if(p.hand.length<10){const c=card(t.id);c.mod-=2;p.hand.push(c);ev('draw',{p:p.i})}}});
+S("i11","ing",2,"R","⚙️","Test de résistance","Inflige 1 dégât à un allié. S’il survit, il gagne +2/+2 et **Garde rapprochée**.","La machine a tenu. Le cahier des charges, beaucoup moins.",{tg:'fm',play:(p,t)=>{dmg(t,1);if(t.hp>0){buff(t,2,2);give(t,'taunt')}}});
+S("a10","art",2,"C","🌹","Rappel","Renvoie un allié dans ta main. Invoque un Fan hystérique 2/1 avec **Urgence**.","Elle avait fait ses adieux. Le public avait gardé le reçu.",{tg:'fm',ai:'low',play:(p,t)=>{bounce(t);summon(p,'t_fan')}});
+S("a11","art",4,"R","👏","Ovation debout","Invoque une Muse 3/3. Si tu as déjà un allié Artiste, invoque aussi un Fan hystérique 2/1 avec **Urgence**.","Le premier rang s’est levé pour partir. Le reste de la salle a suivi.",{play:p=>{const ok=p.board.some(m=>isC(m.d,'art'));summon(p,'t_muse');if(ok)summon(p,'t_fan')},aiok:p=>p.board.length<7});
+
+M("p12", "pol", 2, 2, 2, "C", "🎭", "Cheffe de file", "**Entrée :** donne +1/+1 à un Conseiller allié aléatoire.", "Elle connaît les indécis par leur prénom et leur circonscription.",{play:p=>{const m=rnd(p.board.filter(m=>m.id==='t_cons'));if(m)buff(m,1,1)}});
+M("p13", "pol", 3, 3, 2, "R", "🎭", "Attaché de séance", "**Urgence.** **Majorité** à l’entrée : gagne +2 en défense.", "Il court depuis mardi pour faire gagner cinq minutes au groupe.",{kw:['charge'],play:(p,t,m)=>{if(maj(p))buff(m,0,2)}});
+M("p14", "pol", 5, 3, 5, "E", "🎭", "Maire bâtisseur", "**Garde rapprochée. Pot de départ :** invoque deux Conseillers 1/1.", "Il laisse au village trois ronds-points et deux successeurs.",{kw:['taunt'],death:p=>{summon(p,'t_cons');summon(p,'t_cons')}});
+M("f12", "aff", 2, 2, 2, "C", "🎭", "Analyste de marché", "**Entrée :** si tu as un autre allié Affaires, gagne 1 Influence ce tour.", "Elle avait prévu la baisse dans une annexe du scénario de hausse.",{play:(p,t,m)=>{if(p.board.some(o=>o!==m&&isC(o.d,'aff')))gain(p,1)}});
+M("f13", "aff", 3, 3, 3, "R", "🎭", "Commissaire-priseur", "**Pot de départ :** chaque camp pioche une carte. Gagne 2 d’**Immunité**.", "Adjugé au monsieur qui se grattait le nez.",{death:p=>{draw(p);draw(opp(p));armorUp(p,2)}});
+M("f14", "aff", 4, 2, 5, "E", "🎭", "Investisseuse", "**Début de tour :** gagne 1 Influence ce tour et +1 Attaque.", "Elle a pris 40 % du pot en échange d’un arrosoir.",{startT:(p,m)=>{gain(p,1);buff(m,1,0)}});
+M("j12", "jur", 1, 1, 2, "C", "🎭", "Sténotypiste", "**Pot de départ :** gagne 2 d’**Immunité**.", "Elle a même consigné le silence de la défense.",{death:p=>armorUp(p,2)});
+M("j13", "jur", 3, 2, 4, "R", "🎭", "Expert judiciaire", "**Entrée :** retire 2 Attaque à un ennemi gelé aléatoire.", "Le rapport est formel. Il faut une seconde expertise.",{play:p=>{const m=rnd(opp(p).board.filter(o=>o.frozen));if(m)debuff(m,2)}});
+M("j14", "jur", 5, 4, 4, "E", "🎭", "Procureure", "**Entrée :** détruit un collaborateur adverse ayant 2 Attaque ou moins.", "Elle requiert la peine maximale avec une remarquable modération.",{tg:'em',flt:t=>atk(t)<=2,play:(p,t)=>{if(t)kill(t)}});
+M("m12", "med", 2, 2, 3, "C", "🎭", "Réalisatrice radio", "**Entrée :** si **Buzz** est actif, gagne +2 Attaque.", "Elle baisse les micros pour laisser monter le débat.",{play:(p,t,m)=>{if(buzz(p))buff(m,2,0)}});
+M("m13", "med", 3, 3, 2, "R", "🎭", "Photoreporter", "**Entrée : Scandale.** Si un ennemi est blessé, pioche une carte.", "Il attend le moment décisif. Surtout le faux pas.",{play:p=>{scandal(p);const q=opp(p);if([q,...q.board].some(o=>o.hp<o.max))draw(p)}});
+M("m14", "med", 4, 3, 4, "E", "🎭", "Monsieur Météo", "**Entrée :** gèle un collaborateur adverse. **Buzz** : lui inflige aussi 2 dégâts.", "L’anticyclone a refusé de venir sur le plateau.",{tg:'em',play:(p,t)=>{if(t){frz(t);if(buzz(p))dmg(t,2)}}});
+M("i12", "ing", 2, 1, 3, "C", "🎭", "Experte en sécurité", "**Garde rapprochée. Itération.**", "Son mot de passe a plus de caractères que le règlement intérieur.",{kw:['taunt'],iter:1});
+M("i13", "ing", 4, 3, 5, "R", "🎭", "Ingénieur ferroviaire", "**Entrée :** donne +1/+1 à tes autres alliés avec **Itération**.", "Le prototype est à l’heure. On hésite à le mettre en service.",{play:(p,t,m)=>p.board.forEach(o=>{if(o!==m&&o.d.iter)buff(o,1,1)})});
+M("i14", "ing", 3, 2, 2, "E", "🎭", "Pilote de drones", "**Itération. Fin de tour :** inflige 1 dégât à un ennemi aléatoire.", "Sa dernière livraison survole encore le périphérique.",{iter:1,endT:p=>dmg(rndEnemy(p),1)});
+M("a12", "art", 2, 2, 2, "C", "🎭", "Costumière", "**Entrée :** donne +2 en défense à un allié.", "Elle a doublé la veste de toute la distribution.",{tg:'fm',play:(p,t)=>{if(t)buff(t,0,2)}});
+M("a13", "art", 3, 3, 2, "R", "🎭", "Illusionniste", "**Inspiration :** gagne **Recours**.", "À la fin du spectacle, même la recette avait disparu.",{insp:(p,m)=>give(m,'shield')});
+M("a14", "art", 5, 3, 5, "E", "🎭", "Cheffe d’orchestre", "Tes autres alliés ont +1 Attaque. **Inspiration :** gagne +1 en défense.", "D’un geste, elle fait taire quatre-vingts titulaires.",{aura:()=>1,insp:(p,m)=>buff(m,0,1)});
+M("x14", ["pol", "ing"], 4, 3, 4, "E", "🎭", "Ministre du Numérique", "**Itération. Entrée :** invoque un Conseiller 1/1.", "Le formulaire de dématérialisation est disponible au guichet.",{iter:1,play:p=>summon(p,'t_cons')});
+M("x15", ["pol", "ing"], 3, 2, 4, "R", "🎭", "Urbaniste", "**Entrée : Majorité** → donne +2 en défense à tes autres alliés.", "Sa maquette fait l’unanimité depuis qu’elle en a retiré les habitants.",{play:(p,t,m)=>{if(maj(p))for(const o of p.board)if(o!==m)buff(o,0,2)}});
+M("x16", ["pol", "art"], 4, 4, 3, "R", "🎭", "Maire comédien", "**Inspiration :** invoque un Conseiller 1/1.", "Il joue à guichets fermés depuis la fermeture de la mairie.",{insp:p=>summon(p,'t_cons')});
+M("x17", ["pol", "art"], 2, 2, 2, "R", "🎭", "Autrice de discours", "**Pot de départ :** si tu as la **Majorité**, invoque une Muse 3/3.", "Elle a écrit « je serai bref » à la page douze.",{death:p=>{if(maj(p))summon(p,'t_muse')}});
+M("x18", ["jur", "ing"], 3, 2, 3, "R", "🎭", "Avocate des brevets", "**Recours.** Tes autres alliés avec **Itération** ont +1 Attaque.", "Elle a déposé le concept de l’idée originale.",{kw:['shield'],aura:(s,m)=>m.d.iter?1:0});
+M("x19", ["jur", "ing"], 5, 3, 5, "E", "🎭", "Expert numérique", "**Itération. Entrée :** gèle un collaborateur adverse.", "Il a retrouvé le brouillon de la version définitive effacée.",{iter:1,tg:'em',play:(p,t)=>frz(t)});
+M("x20", ["aff", "art"], 3, 3, 3, "R", "🎭", "Producteur de cinéma", "**Inspiration :** gagne 1 Influence ce tour.", "Il a vendu les droits de la suite avant de lire le scénario.",{insp:p=>gain(p,1)});
+M("x21", ["aff", "art"], 5, 4, 4, "E", "🎭", "Collectionneuse", "**Entrée :** invoque une Installation 0/3 avec **Garde rapprochée** et pioche une carte.", "Elle a acheté le cartel. L’œuvre était comprise.",{play:p=>{summon(p,'t_inst');draw(p)}});
+M("x22", ["med", "ing"], 3, 2, 3, "R", "🎭", "Ingénieure du direct", "**Itération. Entrée :** déclenche un **Scandale**.", "Elle a rétabli le son pendant la pause confidentielle.",{iter:1,play:p=>scandal(p)});
+M("x23", ["med", "ing"], 4, 4, 3, "E", "🎭", "Journaliste tech", "**Entrée :** pioche une carte Ingénieur. **Buzz** : pioche aussi une carte Médias.", "L’appareil est révolutionnaire. Le précédent l’était jusqu’à hier.",{play:p=>{drawCaste(p,'ing',1);if(buzz(p))drawCaste(p,'med',1)}});
+M("x24", ["pol", "med"], 2, 2, 2, "R", "🎭", "Sondeur", "**Entrée : Majorité** → déclenche un **Scandale** et gagne +1/+1.", "Sa marge d’erreur est en tête au second tour.",{play:(p,t,m)=>{if(maj(p)){scandal(p);buff(m,1,1)}}});
+M("x25", ["jur", "med"], 4, 3, 4, "R", "🎭", "Chroniqueuse judiciaire", "**Entrée :** donne **Recours** à un allié. **Buzz** : gagne aussi **Recours**.", "Elle respecte la présomption d’innocence jusqu’à la coupure pub.",{tg:'fm',play:(p,t,m)=>{give(t,'shield');if(buzz(p))give(m,'shield')}});
+M("pL3", "pol", 6, 4, 6, "L", "🎭", "Le Président de séance", "**Entrée :** invoque deux Conseillers 1/1. En mono-Politique, ils ont **Urgence**.", "Sa cloche a plus de temps de parole que les non-inscrits.",{play:p=>{for(let i=0;i<2;i++){const m=summon(p,'t_cons');if(m&&mono(p)){give(m,'charge');m.sleep=false;m.left=1}}}});
+M("pL4", "pol", 8, 5, 6, "L", "🎭", "La Première ministre", "**Entrée :** tes autres alliés gagnent +1/+1. Avec la **Majorité**, +2/+2 à la place.", "Elle a obtenu la confiance en promettant de ne plus la demander.",{play:(p,t,m)=>{const n=maj(p)?2:1;for(const o of p.board)if(o!==m)buff(o,n,n)}});
+M("fL3", "aff", 6, 4, 6, "L", "🎭", "L’Héritière des palaces", "**Entrée :** gagne 2 d’**Immunité** par autre allié. **Pot de départ :** pioche 2 cartes.", "Elle a commencé tout en bas, à la réception du premier palace familial.",{play:p=>armorUp(p,2*(p.board.length-1)),death:p=>draw(p,2)});
+M("fL4", "aff", 8, 7, 7, "L", "🎭", "Le Roi du fret", "**Entrée :** pioche 2 cartes. Elles coûtent 2 de moins chacune.", "Il découvre que le monde est petit à chaque fois qu’il le facture au kilomètre.",{play:p=>{for(let i=0;i<2;i++){const c=draw(p);if(c)c.mod-=2}}});
+M("jL3", "jur", 7, 4, 6, "L", "🎭", "La Première présidente", "**Recours. Entrée :** gèle tous les collaborateurs adverses ayant au moins 4 Attaque.", "L’arrêt fait jurisprudence. La pause aussi.",{kw:['shield'],play:p=>opp(p).board.filter(o=>atk(o)>=4).forEach(frz)});
+M("jL4", "jur", 6, 3, 7, "L", "🎭", "Le Défenseur des droits", "**Garde rapprochée. Fin de tour :** donne **Recours** à un autre allié aléatoire sans **Recours**.", "Il a obtenu un rendez-vous pour tous ceux qui attendaient le sien.",{kw:['taunt'],endT:(p,m)=>give(rnd(p.board.filter(o=>o!==m&&!o.kw.has('shield'))),'shield')});
+M("mL3", "med", 6, 4, 5, "L", "🎭", "La Reine du vingt heures", "**Entrée : Scandale.** Inflige 1 dégât à chaque ennemi et pioche une carte.", "Elle vient de nous apprendre en exclusivité ce que nous savions depuis midi.",{play:p=>{scandal(p);const q=opp(p);for(const o of [q,...q.board])dmg(o,1);draw(p)}});
+M("mL4", "med", 7, 6, 6, "L", "🎭", "Le Baron de la presse", "**Fin de tour : Buzz** → inflige 3 dégâts au camp adverse. Sinon, pioche une carte.", "Il garantit le pluralisme de ses dix-sept titres dans un éditorial commun.",{endT:p=>buzz(p)?dmg(opp(p),3):draw(p)});
+M("iL3", "ing", 7, 5, 6, "L", "🎭", "La Pionnière du spatial", "**Itération. Entrée :** inflige autant de dégâts à un collaborateur adverse que tu as d’alliés.", "Elle avait demandé la Lune. Le budget a couvert la mise en orbite.",{iter:1,tg:'em',play:(p,t)=>dmg(t,p.board.length)});
+M("iL4", "ing", 6, 4, 5, "L", "🎭", "Le Maître des automates", "**Itération. Entrée :** donne **Recours** à tes autres alliés avec **Itération**.", "Son automate sait déjà déléguer. Il vise la direction générale.",{iter:1,play:(p,t,m)=>{for(const o of p.board)if(o!==m&&o.d.iter)give(o,'shield')}});
+M("aL3", "art", 7, 5, 6, "L", "🎭", "Le Ténor de l’Opéra", "**Entrée :** invoque un Fan 2/1 avec **Urgence**. **Inspiration :** recommence.", "Son dernier soupir dure depuis le deuxième acte.",{play:p=>summon(p,'t_fan'),insp:p=>summon(p,'t_fan')});
+M("aL4", "art", 8, 5, 5, "L", "🎭", "La Grande Réalisatrice", "**Entrée :** invoque une Muse 3/3 et une Installation 0/3 avec **Garde rapprochée**.", "Elle exige du naturel. On en est à la quarante-sixième prise.",{play:p=>{summon(p,'t_muse');summon(p,'t_inst')}});
+M("n8", "neu", 2, 1, 4, "C", "🎭", "Concierge", "**Garde rapprochée.**", "Il connaît tous les codes, surtout ceux qui viennent de changer.",{kw:['taunt']});
+M("n9", "neu", 1, 1, 1, "C", "🎭", "Coursière", "**Urgence. Pot de départ :** rends 1 Crédibilité à ton camp.", "Le pli est arrivé avant la décision.",{kw:['charge'],death:p=>heal(p,1)});
+M("n10", "neu", 3, 2, 3, "R", "🎭", "Archiviste", "**Pot de départ :** pioche une carte de ta caste principale.", "Il classe les promesses par date de péremption.",{death:p=>drawCaste(p,p.castes[0],1)});
+M("n11", "neu", 2, 2, 1, "C", "🎭", "Standardiste", "**Entrée :** chaque camp pioche une carte.", "Elle vous passe le service qui vient de vous renvoyer vers elle.",{play:p=>{draw(p);draw(opp(p))}});
+M("n12", "neu", 4, 3, 5, "R", "🎭", "Chauffeur officiel", "**Entrée :** donne **Garde rapprochée** et +1 en défense à un allié.", "Il connaît un raccourci par la voie réservée.",{tg:'fm',play:(p,t)=>{if(t){give(t,'taunt');buff(t,0,1)}}});
+M("n13", "neu", 4, 3, 3, "E", "🎭", "Interprète", "**Entrée :** pioche une carte de chaque caste de ton deck, hors neutres.", "Elle traduit « jamais » par « à ce stade ».",{play:p=>p.castes.forEach(k=>drawCaste(p,k,1))});
+M("n14", "neu", 3, 2, 4, "C", "🎭", "Agent de sécurité", "**Entrée :** gagne 1 d’**Immunité** par adversaire avec **Urgence**.", "L’extincteur est aux normes. Il reste à trouver la sortie.",{play:p=>armorUp(p,opp(p).board.filter(m=>m.kw.has('charge')).length)});
+M("n15", "neu", 5, 4, 5, "R", "🎭", "Cheffe du protocole", "**Entrée :** donne **Recours** à ton autre allié ayant le moins d’Attaque, au hasard en cas d’égalité.", "Elle a évité un incident diplomatique en déplaçant une chaise.",{play:(p,t,m)=>{const a=p.board.filter(o=>o!==m),v=Math.min(...a.map(atk));give(rnd(a.filter(o=>atk(o)===v)),'shield')}});
+S("n16", "neu", 2, "C", "📜", "Délai de grâce", "Gèle un collaborateur adverse. Rends 2 Crédibilité à ton camp.", "Le provisoire vient d’être reconduit pour cinq ans.",{tg:'em',play:(p,t)=>{frz(t);heal(p,2)}});
+S("n17", "neu", 1, "R", "📜", "Échange de dossiers", "Pioche 2 cartes. Ton adversaire en pioche une.", "On avait pourtant bien précisé « confidentiel » sur les deux enveloppes.",{play:p=>{draw(p,2);draw(opp(p))}});
+S("n18", "neu", 3, "C", "📜", "Cocktail dînatoire", "Rends 2 points de vie à tous tes collaborateurs et 2 Crédibilité à ton camp.", "Le consensus s’est fait autour des petits fours.",{play:p=>{for(const o of [p,...p.board])heal(o,2)},aiok:p=>p.board.some(o=>o.hp<o.max)});
+S("n19", "neu", 4, "E", "📜", "Réveil brutal", "Inflige 2 dégâts à tous les collaborateurs. Les survivants gagnent +1 Attaque.", "Le comité de huit heures a été avancé à sept heures cinquante-cinq.",{play:p=>{for(const o of [...p.board,...opp(p).board]){dmg(o,2);if(o.hp>0)buff(o,1,0)}},aiok:p=>opp(p).board.length>p.board.length});
+
 /* ---------- ILLUSTRATIONS ---------- */
 const SKIN = ['#f4d3bb','#e9b994','#d39b72','#b4784f','#8c5636','#603a22'];
 const HAIRC = ['#1c1411','#3a2416','#6a4124','#a8733e','#dcb76e','#8e8a86','#d8d6d2','#9c2f26','#e58db4'];
@@ -1485,7 +1582,7 @@ function figure(sp, d, R, c){
 function objectArt(d){
   return `<circle cx="80" cy="52" r="38" fill="url(#halo)" opacity=".75"/><text x="80" y="68" font-size="46" text-anchor="middle" filter="url(#odrop)">${d.e}</text>`;
 }
-const IMG = new Set(["H_aff", "H_art", "H_ing", "H_jur", "H_med", "H_pol", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "aL1", "aL2", "b1", "b2", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "fL1", "fL2", "i1", "i2", "i3", "i4", "i5", "i6", "i7", "i8", "iL1", "iL2", "j1", "j2", "j3", "j4", "j5", "j6", "j7", "j8", "jL1", "jL2", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "mL1", "mL2", "n0", "n1", "n2", "n3", "n4", "n5", "n6", "n7", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "pL1", "pL2", "t_cons", "t_fan", "t_inst", "t_muse", "x1", "x11", "x12", "x13", "x2", "x3", "x4", "x8", "x9"]);
+const IMG = new Set(["p12","p13","p14","f12","f13","f14","j12","j13","j14","m12","m13","m14","i12","i13","i14","a12","a13","a14","x14","x15","x16","x17","x18","x19","x20","x21","x22","x23","x24","x25","pL3","pL4","fL3","fL4","jL3","jL4","mL3","mL4","iL3","iL4","aL3","aL4","n8","n9","n10","n11","n12","n13","n14","n15","n16","n17","n18","n19","p10","p11","f10","f11","j10","j11","m10","m11","i10","i11","a10","a11","p9","f9","j9","m9","i9","a9","H_aff", "H_art", "H_ing", "H_jur", "H_med", "H_pol", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "aL1", "aL2", "b1", "b2", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "fL1", "fL2", "i1", "i2", "i3", "i4", "i5", "i6", "i7", "i8", "iL1", "iL2", "j1", "j2", "j3", "j4", "j5", "j6", "j7", "j8", "jL1", "jL2", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "mL1", "mL2", "n0", "n1", "n2", "n3", "n4", "n5", "n6", "n7", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "pL1", "pL2", "t_cons", "t_fan", "t_inst", "t_muse", "x1", "x11", "x12", "x13", "x2", "x3", "x4", "x8", "x9"]);
 const ACACHE = {};
 function art(d, crop = ''){
   if (IMG.has(d.id)) return `<img class="ill${crop ? ' c-' + crop : ''}" src="img/${d.id}.webp" alt="" decoding="async" draggable="false">`;
@@ -1668,17 +1765,23 @@ function snap(){
 function ev(type, o = {}){ if (G.rec) G.rec.push({type, ...o, s:snap()}); }
 
 function buildDeck(castes){
-  const pool = c => Object.values(CARDS).filter(d => !d.tok && !Array.isArray(d.c) && d.c === c);
-  const ids = [];
-  if (castes.length === 1){ for (const d of pool(castes[0])){ ids.push(d.id); if (d.r !== 'L') ids.push(d.id); } }
-  else {
-    for (const c of castes) for (const d of pool(c)) ids.push(d.id);
-    for (const d of Object.values(CARDS)) if (Array.isArray(d.c) && d.c.every(c => castes.includes(c))) ids.push(d.id, d.id);
-    ids.push('b1','b2');
+  const all=Object.values(CARDS).filter(d=>!d.tok);
+  const pool=k=>all.filter(d=>d.c===k&&!d.bridge);
+  const pick=(a,n)=>shuffle(a.slice()).slice(0,n);
+  const ids=[];
+  const add=cards=>ids.push(...cards.map(d=>d.id));
+  for(const k of castes){
+    const cards=pool(k), regular=cards.filter(d=>d.r!=='L');
+    // Conserver des ouvertures à faible coût dans les deux formats.
+    const early=pick(regular.filter(d=>d.cost<=2),3);
+    const rest=regular.filter(d=>!early.includes(d));
+    if(castes.length===1){add(cards);add(early);add(pick(rest,10-early.length));}
+    else {add(early);add(pick(rest,12-early.length));add(pick(cards.filter(d=>d.r==='L'),2));}
   }
-  const N = ['n3','n2','n7','n5','n4','n1','n6'];
-  const count = {}; let i = 0;
-  while (ids.length < 30){ const n = N[i % N.length]; i++; if ((count[n]||0) < 2){ ids.push(n); count[n] = (count[n]||0) + 1; } }
+  if(castes.length===2){
+    add(all.filter(d=>d.bridge || (Array.isArray(d.c)&&d.c.every(k=>castes.includes(k)))));
+  }
+  add(pick(pool('neu'),40-ids.length));
   return ids;
 }
 function mkP(i, name, castes, ai){
@@ -1729,7 +1832,7 @@ function kill(m){ if (!m) return; m.hp = -999; ev('kill', {k:key(m), src:G.src, 
 function give(m, kw){ if (!m) return; m.kw.add(kw); ev('kw', {k:key(m), kw, l:m.d.n}); }
 function strip(m){ if (!m) return; m.kw.delete('shield'); m.kw.delete('taunt'); ev('strip', {k:key(m), src:G.src, l:m.d.n}); }
 function gain(p, n){ p.mana += n; ev('mana', {k:hk(p), n}); }
-function armorUp(p, n){ p.armor += n; ev('armor', {k:hk(p), n}); }
+function armorUp(p, n){ if (n <= 0) return; p.armor += n; ev('armor', {k:hk(p), n}); }
 function scandal(p){ p.scandal = true; log('Scandale ! Le Buzz est actif ce tour.', 'x'); ev('scandal', {k:hk(p)}); }
 function rndEnemy(p){ const o = opp(p); return rnd([...o.board.filter(m => m.hp > 0), o]); }
 function bounce(m){ const o = m.owner; ev('bounce', {k:key(m), l:m.d.n}); o.board = o.board.filter(x => x !== m); if (o.hand.length < 10) o.hand.push(card(m.id)); }
@@ -1812,6 +1915,7 @@ function startTurn(p){
   log(NM() ? `Au tour de ${esc(p.name)}.` : p.i === 0 ? 'À vous de jouer.' : 'Tour de l’adversaire.', 't');
   ev('turn', {p:p.i});
   draw(p);
+  if (Math.ceil(G.turn/2)%3===0 && p.hand.length<10 && p.deck.length) draw(p);
   for (const m of [...p.board]) if (m.d.startT && m.hp > 0){ G.src = key(m); ev('trig', {d:m.d, why:'Début de tour', k:key(m)}); m.d.startT(p, m); }
   deaths(); G.src = null;
 }
@@ -1957,7 +2061,7 @@ function cardHTML(d, o={}){
   const L = (d.txt || '').replace(/\*\*/g, '').length, tsz = L > 105 ? ' tl' : L > 72 ? ' tm' : '';
   const a = o.a ?? d.a, h = o.h ?? d.h;
   return `<div class="card r${d.r} ${cs.length > 1 ? 'duo' : ''} ${o.cls || ''}" style="--cc:${c1};--cc2:${c2}" ${o.attr || ''}>
-    <div class="art">${art(d)}</div><img class="frm" src="img/ui/cadre-${cs[0]}.webp" alt="">${cs[1] ? `<img class="frm f2" src="img/ui/cadre-${cs[1]}.webp" alt="">` : ''}${d.r === 'L' ? '<img class="orn" src="img/ui/ornement-legendaire.webp" alt="">' : ''}
+    <div class="art">${art(d)}</div><img class="frm" src="img/ui/cadre-${cs[0]}.webp" alt="">${cs[1] ? `<img class="frm f2" src="img/ui/cadre-${cs[1]}.webp" alt=""><span class="alliance" aria-hidden="true"><img src="img/ui/alliances/${cs.join("-")}.webp" alt=""></span>` : ''}${d.r === 'L' ? '<img class="orn" src="img/ui/ornement-legendaire.webp" alt="">' : ''}
     ${ribbonName(d.n,cs)}<div class="tx${tsz}"><span class="cs">${label}</span><span class="tt">${fmt(d.txt)}</span></div>
     <div role="img" aria-label="Influence : ${cst}" data-v="${cst}" class="cost ${cc}${cst>=10?" digits2":""}">${numHTML(cst)}</div>${d.t === 'm' ? `<div class="st a${a > d.a ? ' up' : a < d.a ? ' dn' : ''}" aria-label="${a}">${numHTML(a)}</div><div class="st h${h < d.h ? ' hurt' : h > d.h ? ' up' : ''}" aria-label="${h}">${numHTML(h)}</div>` : ''}<span class="gemb" role="img" aria-label="${({C:'Commune',R:'Rare',E:'Épique',L:'Légendaire'})[d.r]}"></span></div>`;
 }
@@ -2597,9 +2701,9 @@ function renderPicks(){
   b.textContent = local && STEP === 0 ? `Valider, au tour de ${pname(1)}` : net ? (ROLE === 'host' ? 'Créer la partie' : 'Rejoindre la partie') : 'Entrer en séance';
   let txt;
   if (!PICK.length) txt = 'Sélectionnez une caste pour commencer.';
-  else if (PICK.length === 1) txt = `<b>Deck pur ${CASTES[PICK[0]].n}</b> : synergies et bonus « mono-caste » maximaux. Ajoutez une deuxième caste pour un deck hybride avec cartes « pont ».`;
+  else if (PICK.length === 1) txt = `<b>Deck pur ${CASTES[PICK[0]].n}</b> : 40 cartes dont 30 différentes, avec les bonus mono-caste. Ajoutez une deuxième caste pour un deck hybride avec cartes « pont ».`;
   else { const pont = Object.values(CARDS).filter(d => Array.isArray(d.c) && d.c.every(c => PICK.includes(c))).map(d => d.n);
-    txt = `<b>Deck hybride ${CASTES[PICK[0]].n} + ${CASTES[PICK[1]].n}</b>. Pouvoir de ${CASTES[PICK[0]].n}. Cartes pont : Pantouflard, Commission mixte paritaire${pont.length ? ', ' + pont.join(', ') : ''}.`; }
+    txt = `<b>Deck hybride ${CASTES[PICK[0]].n} + ${CASTES[PICK[1]].n}</b> · 40 cartes différentes. Pouvoir de ${CASTES[PICK[0]].n}. Cartes pont : Pantouflard, Commission mixte paritaire${pont.length ? ', ' + pont.join(', ') : ''}.`; }
   if (local && STEP === 1) txt = `${esc(pname(0))} a fait son choix (gardé secret). ` + txt;
   t.innerHTML = txt;
 }
@@ -2677,8 +2781,8 @@ const RULES = `<div class="modal guide" role="dialog" aria-modal="true" aria-lab
 <header><small>Gotha</small><h2 id="guideTitle">Règles de séance</h2>
 <nav aria-label="Rubriques des règles">${['Jouer','Cartes','Mots-clés','Castes'].map((n,i)=>`<button data-ui="chapter" data-page="${i}" aria-pressed="${i===0}">${n}</button>`).join('')}</nav></header>
 <section><h3>Ramenez la Crédibilité adverse à zéro</h3>
-<p>Chaque camp commence avec <b>30 points de Crédibilité</b>. Le second joueur reçoit une carte de plus et un <b>Café du matin</b> (+1 Influence).</p>
-<ol><li><b>Piochez et gagnez de l’Influence.</b> À chaque tour, vous piochez une carte et votre réserve augmente de 1, jusqu’à 10.</li>
+<p>Chaque camp reçoit un deck de <b>40 cartes</b> renouvelé à chaque partie et commence avec <b>30 points de Crédibilité</b>. Le second joueur reçoit une carte de plus et un <b>Café du matin</b> (+1 Influence).</p>
+<ol><li><b>Piochez et gagnez de l’Influence.</b> À chaque tour, vous piochez une carte et votre réserve augmente de 1, jusqu’à 10. Tous les trois tours personnels, piochez une carte supplémentaire si votre main a de la place et votre deck contient encore une carte.</li>
 <li><b>Jouez une carte.</b> Touchez-la deux fois ou sélectionnez-la puis appuyez sur « Jouer ». Les actions disparaissent après leur effet. Vous pouvez garder jusqu’à sept collaborateurs sur la table.</li>
 <li><b>Attaquez.</b> Dès le tour suivant, touchez un collaborateur entouré de vert puis sa cible. Visez la Crédibilité adverse ou un collaborateur ennemi. Dans ce dernier cas, chacun inflige ses dégâts à l’autre.</li></ol>
 <p>Une fois par tour, vous pouvez dépenser <b>2 points d’Influence</b> pour utiliser votre pouvoir de caste.</p></section>
@@ -2700,7 +2804,7 @@ const RULES = `<div class="modal guide" role="dialog" aria-modal="true" aria-lab
 <dt><img class="med" src="img/ui/m-med.webp" alt="">Buzz (Médias)</dt><dd>Effet renforcé si un Scandale a eu lieu ce tour.</dd>
 <dt><img class="med" src="img/ui/m-aff.webp" alt="">Rachat (Affaires)</dt><dd>Prenez le contrôle d’un collaborateur adverse.</dd>
 <dt><img class="med" src="img/ui/m-jur.webp" alt="">Recours (Juriste)</dt><dd>Le premier dégât subi est annulé.</dd>
-<dt>Mono-caste</dt><dd>Les figures légendaires ont un bonus si votre deck n'a qu'une caste (hors neutres).</dd>
+<dt>Mono-caste</dt><dd>Certaines figures légendaires ont un bonus si votre deck n'a qu'une caste (hors neutres).</dd>
 <dt>Pont</dt><dd>Cartes réservées aux decks hybrides, qui comptent pour les deux castes.</dd></dl>
 </section><div class="acts"><button class="btn gold" data-ui="close">Compris</button></div></div>`;
 

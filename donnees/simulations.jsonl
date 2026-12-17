@@ -1,0 +1,4 @@
+{"mode":"lot02","n":2592,"turns":8.551,"distinctDraws":14.289,"distinctPlayed":11.28,"burn":0.025,"coverage":95,"monoWins":440,"hybridWins":2152,"winsByPrimary":{"pol":460,"ing":420,"art":405,"aff":463,"jur":404,"med":440}}
+{"mode":"simple","n":2592,"turns":8.92,"distinctDraws":16.122,"distinctPlayed":12.441,"burn":0.063,"coverage":150,"monoWins":426,"hybridWins":2166,"winsByPrimary":{"pol":456,"ing":448,"art":411,"aff":428,"jur":420,"med":429}}
+{"mode":"bonus","n":2592,"turns":8.938,"distinctDraws":18.326,"distinctPlayed":12.74,"burn":0.242,"coverage":150,"monoWins":427,"hybridWins":2165,"winsByPrimary":{"pol":486,"ing":458,"art":398,"aff":423,"jur":411,"med":416}}
+{"mode":"double","n":2592,"turns":8.928,"distinctDraws":19.271,"distinctPlayed":12.809,"burn":0.417,"coverage":150,"monoWins":428,"hybridWins":2163,"winsByPrimary":{"pol":490,"ing":424,"art":423,"aff":416,"jur":432,"med":406}}

@@ -10,7 +10,7 @@ const stats={};const decks=[];
 for(const a of ks){decks.push([a]);}
 for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++)decks.push([ks[i],ks[j]]);
 // check deck sizes
-for(const d of decks){const n=E.buildDeck(d).length; if(n!==30) console.log('DECK SIZE',d,n);}
+for(const d of decks){const n=E.buildDeck(d).length; if(n!==40) console.log('DECK SIZE',d,n);}
 let games=0, errors=0, draws=0, turnsTot=0;
 const N=+process.argv[2]||600;
 function one(){return new Promise(res=>{
