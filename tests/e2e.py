@@ -172,7 +172,7 @@ async def suite_local(b, url):
 
 
 async def suite_net(b, url):
-    """En ligne via BroadcastChannel (?bc=1) : miroir, main cachée, reconnexion, fin, revanche."""
+    """En ligne via BroadcastChannel (?bc=1) : miroir, main cachée, rechargement de l’invité puis de l’hôte, fin, revanche."""
     url += '?bc=1'; errs = []; R = {}
     ctx = await b.new_context()
     H = await ctx.new_page(); await H.set_viewport_size({'width': 1440, 'height': 900})
@@ -202,10 +202,22 @@ async def suite_net(b, url):
                 await pg.wait_for_timeout(1800)
         await H.wait_for_timeout(1000); mir.append(await mirror())
     R['miroir par tour'] = mir
-    await Gp.reload(); await Gp.wait_for_timeout(1500)
-    if await Gp.locator('#goBtn').is_visible(): await join()
-    await Gp.wait_for_timeout(5000)
+    # Rechargements : chacun reprend la partie de son onglet, sans rien ressaisir.
+    await Gp.reload(); await Gp.wait_for_timeout(5000)
     R['reconnexion invité'] = await Gp.locator('#game').is_visible() and await mirror()
+    before = await H.evaluate("(()=>{const G=window.__T.G;return JSON.stringify(G.p.map(p=>[p.hp,p.deck.length,p.hand.map(c=>c.id),p.board.map(m=>m.id+m.hp)]))})()")
+    await H.reload(); await H.wait_for_timeout(5000)
+    after = await H.evaluate("(()=>{const G=window.__T.G;return G?JSON.stringify(G.p.map(p=>[p.hp,p.deck.length,p.hand.map(c=>c.id),p.board.map(m=>m.id+m.hp)])):null})()")
+    R['reprise hôte'] = await H.locator('#game').is_visible() and before == after and await mirror()
+    mir2 = []
+    for _ in range(2):
+        for pg in (H, Gp):
+            if await pg.locator('#endBtn:not([disabled])').count():
+                await play_turn(pg, attacks=1)
+                if await pg.locator('#endBtn:not([disabled])').count(): await pg.click('#endBtn')
+                await pg.wait_for_timeout(1800)
+        await H.wait_for_timeout(1000); mir2.append(await mirror())
+    R['jeu après reprise'] = mir2
     for _ in range(3):
         if await H.evaluate("window.__T.G.cur===0"): break
         if await Gp.locator('#endBtn:not([disabled])').count(): await Gp.keyboard.press('Escape'); await Gp.click('#endBtn')
@@ -223,6 +235,8 @@ async def suite_net(b, url):
     if not R['main hôte cachée']: errs.append('la main de l’hôte est visible chez l’invité')
     if not all(mir): errs.append(f'états divergents : {mir}')
     if not R['reconnexion invité']: errs.append('reconnexion de l’invité échouée')
+    if not R['reprise hôte']: errs.append('reprise de l’hôte après rechargement échouée')
+    if not all(mir2): errs.append(f'états divergents après la reprise : {mir2}')
     if None in R['verdicts']: errs.append(f'verdict manquant : {R["verdicts"]}')
     if not R['revanche']: errs.append('revanche non relancée')
     await ctx.close()

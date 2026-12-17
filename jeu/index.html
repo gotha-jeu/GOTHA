@@ -2541,10 +2541,40 @@ function netBeat(){
   }, 3000)];
 }
 function netClose(){
+  netForget();
   if (NET.tr){ try { NET.tr.send({t:'bye'}); } catch (e) {} setTimeout(() => NET.tr && NET.tr.close(), 200); }
   NET.timers.forEach(clearInterval); clearInterval(NET.rt); clearTimeout(NET.rcT);
   Object.assign(NET, {tr:null, role:null, seq:0, last:0, ack:0, iid:0, pending:null, q:Promise.resolve(), started:false, gotStart:false, conn:null, peer:null});
   netStatus('');
+}
+/* reprise après rechargement : chaque onglet garde sa partie en ligne (sessionStorage). L'hôte, qui fait autorité,
+   y garde l'état complet (mains et decks compris), sa numérotation et le dernier accusé ; l'invité, son code et ses castes. */
+const NET_KEY = 'gotha-partie-en-ligne';
+function netSave(){
+  if (!NET.role || HEADLESS) return;
+  const o = {v:1, t:Date.now(), role:NET.role, code:NET.code, name:NET.name, castes:NET.castes};
+  if (NET.role === 'host' && G && G.net === 'host')
+    Object.assign(o, {guestCastes:NET.guestCastes, peerName:NET.peerName, seq:NET.seq, ack:NET.ack, uid:UID, g:serHost()});
+  try { sessionStorage.setItem(NET_KEY, JSON.stringify(o)); } catch (e) {}
+}
+function netSaved(){
+  try { const o = JSON.parse(sessionStorage.getItem(NET_KEY) || 'null');
+    return o && o.v === 1 && Date.now() - o.t < 12 * 3600e3 && ['host', 'guest'].includes(o.role) && /^[A-Z0-9]{5}$/.test(o.code) ? o : null; } catch (e) { return null; }
+}
+function netForget(){ try { sessionStorage.removeItem(NET_KEY); } catch (e) {} }
+function serHost(){
+  const sc = c => ({uid:c.uid, id:c.id, mod:c.mod});
+  return {cur:G.cur, over:G.over, turn:G.turn, log:G.log, w:G.winner ? G.winner.i : -1, p:G.p.map(p => {
+    const o = {}; for (const k in p) if (!['deck', 'hand', 'board'].includes(k)) o[k] = p[k];
+    o.deck = p.deck.map(sc); o.hand = p.hand.map(sc);
+    o.board = p.board.map(m => { const x = {}; for (const k in m) if (k !== 'd' && k !== 'owner') x[k] = m[k]; x.kw = [...m.kw]; return x; });
+    return o; })};
+}
+function deHost(s){
+  G = {p:[], cur:s.cur, log:s.log || [], over:s.over, turn:s.turn, insp:null, winner:null, rec:null, src:null, hot:false, net:'host', view:0};
+  G.p = s.p.map(P => { const p = {...P, deck:P.deck.map(deCard), hand:P.hand.map(deCard)};
+    p.board = P.board.map(b => ({...b, d:CARDS[b.id], owner:p, kw:new Set(b.kw)})); return p; });
+  G.winner = s.w >= 0 ? G.p[s.w] : null;
 }
 /* sérialisation : l'hôte décrit l'état vu par l'invité (main de l'hôte cachée) */
 const serCard = c => ({uid:c.uid, id:c.id, mod:c.mod});
@@ -2583,6 +2613,7 @@ function netSendState(events, t = 'state'){
   if (!NET.tr) return;
   NET.seq++;
   NET.tr.send({t, seq:NET.seq, ack:NET.ack, ev:(events || []).slice(0, 80).map(e => serEvent(e, 1)), st:serFull(1)});
+  netSave();
 }
 async function hostAct(m){
   while (LOCK) await sleep(60);
@@ -2710,13 +2741,14 @@ function renderPicks(){
 
 function lobbyShow(h){ const el = $('#lobby'); el.hidden = !h; el.innerHTML = h || ''; $('#goBtn').hidden = !!h; if (h) el.scrollIntoView({block:'center', behavior:'smooth'}); }
 function shareLink(code){ if (window.claude) return ''; return location.href.split('#')[0].split('?')[0] + '#partie-' + code; }
-async function startOnline(){
-  NET.name = pname(0); NET.castes = [...PICKS[0]];
-  const role = ROLE === 'host' ? 'host' : 'guest', code = role === 'host' ? newCode() : codeVal();
-  lobbyShow(`<p><b>Connexion…</b></p><button class="btn" data-ui="cancelnet">Annuler</button>`);
-  try { await netOpen(role, code); }
+async function startOnline(saved){
+  NET.name = saved ? saved.name : pname(0); NET.castes = saved ? [...saved.castes] : [...PICKS[0]];
+  const role = saved ? saved.role : ROLE === 'host' ? 'host' : 'guest', code = saved ? saved.code : role === 'host' ? newCode() : codeVal();
+  if (saved && saved.g){ netResumeHost(saved); return; }
+  lobbyShow(`<p><b>${saved ? 'Reprise de la partie ' + code + '…' : 'Connexion…'}</b></p><button class="btn" data-ui="cancelnet">Annuler</button>`);
+  try { await netOpenRetry(role, code, saved ? 20 : 1); }
   catch (e){ netClose(); lobbyShow(`<p class="err">${esc(e.message || 'Connexion impossible.')}</p><button class="btn" data-ui="cancelnet">Retour</button>`); return; }
-  netBeat();
+  netBeat(); netSave();
   if (role === 'host'){
     const link = shareLink(code);
     lobbyShow(`<p>Partie créée. Donnez ce code à votre ami :</p><div class="bigcode">${code}</div>${link ? `<p class="lnk">ou ce lien : <span>${esc(link)}</span></p><div class="row2"><button class="btn" data-ui="copycode" data-v="${esc(link)}">Copier le lien</button>` : '<div class="row2">'}<button class="btn" data-ui="copycode" data-v="${code}">Copier le code</button><button class="btn" data-ui="cancelnet">Annuler</button></div><p class="wait">En attente de votre ami…</p>`);
@@ -2724,6 +2756,25 @@ async function startOnline(){
     lobbyShow(`<p><b>Connecté.</b> En attente de l’hôte…</p><button class="btn" data-ui="cancelnet">Annuler</button>`);
     NET.tr.send({t:'hello', name:NET.name, castes:NET.castes});
   }
+}
+/* Après un rechargement, PeerJS garde parfois l'ancien identifiant de l'hôte quelques secondes : on réessaie. */
+async function netOpenRetry(role, code, tries){
+  for (let k = 1; ; k++){
+    try { await netOpen(role, code); return; }
+    catch (e){ try { NET.peer && NET.peer.destroy(); } catch (x) {} NET.peer = null; NET.tr = null; if (k >= tries) throw e; await sleep(3000); }
+  }
+}
+async function netResumeHost(sv){
+  Object.assign(NET, {role:'host', code:sv.code, guestCastes:sv.guestCastes, peerName:sv.peerName, seq:sv.seq || 0, ack:sv.ack || 0, started:true});
+  deHost(sv.g); UID = sv.uid || 0; SEL = null; LOCK = false;
+  LAST = {mine:[...NET.castes], theirs:sv.guestCastes, o:{net:'host', names:[NET.name, NET.peerName]}};
+  closeOv(); $('#start').hidden = true; $('#game').hidden = false; window.scrollTo(0, 0);
+  buildTable(); chainReset(); render(); requestAnimationFrame(buildCity);
+  netStatus('Reprise de la partie… reconnexion de ' + (NET.peerName || 'votre ami') + '.', true);
+  try { await netOpenRetry('host', sv.code, 20); }
+  catch (e){ netStatus('Reprise impossible : ' + (e.message || 'connexion refusée.'), true); return; }
+  netBeat(); netSendState([], 'state');
+  if (G.over) finish();
 }
 function galleryHTML(){
   const groups = [...Object.keys(CASTES).filter(k => k !== 'neu').map(k => [MED(k) + CASTES[k].n, Object.values(CARDS).filter(d => !d.tok && !Array.isArray(d.c) && d.c === k)]),
@@ -2816,7 +2867,10 @@ if (!HEADLESS){
   addEventListener('pointerdown', () => SFX.ctx || sfxInit(), {once:true});
   spd.addEventListener('click', () => { SPEED = SPEED === 1 ? 2 : SPEED === 2 ? 4 : 1; try { localStorage.setItem('pv-speed', SPEED); } catch (e) {} spdTxt(); });
   { const mh = location.hash.match(/^#partie-([A-Za-z0-9]{5})$/); if (mh){ MODE = 'hot'; SUB = 'net'; ROLE = 'join'; $('#codeIn').value = mh[1].toUpperCase(); } }
+  const SAVED = netSaved();
+  if (SAVED){ MODE = 'hot'; SUB = 'net'; ROLE = SAVED.role === 'host' ? 'host' : 'join'; }
   renderPicks();
+  if (SAVED) setTimeout(() => startOnline(SAVED), 0);
   $('#picks').addEventListener('click', e => {
     const b = e.target.closest('[data-c]'); if (!b) return; const k = b.dataset.c, i = PICK.indexOf(k);
     if (i >= 0) PICK.splice(i, 1); else { if (PICK.length >= 2) PICK.shift(); PICK.push(k); }
@@ -2826,7 +2880,8 @@ if (!HEADLESS){
   $('#subBar').addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (!b) return; SUB = b.dataset.sub; STEP = 0; renderPicks(); });
   $('#roleBar').addEventListener('click', e => { const b = e.target.closest('[data-role]'); if (!b) return; ROLE = b.dataset.role; renderPicks(); });
   $('#names').addEventListener('input', () => renderPicks());
-  window.addEventListener('beforeunload', () => { if (NET.tr) try { NET.tr.send({t:'bye'}); } catch (e) {} });
+  window.addEventListener('beforeunload', () => { if (NET.tr && !netSaved()) try { NET.tr.send({t:'bye'}); } catch (e) {} });
+  window.addEventListener('pagehide', e => { if (!e.persisted && NET.role === 'host' && NET.peer) try { NET.peer.destroy(); } catch (x) {} });
   $('#backBtn').addEventListener('click', () => { STEP = 0; renderPicks(); });
   $('#goBtn').addEventListener('click', () => {
     if (MODE === 'hot' && SUB === 'net'){ startOnline(); return; }
