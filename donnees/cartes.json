@@ -111,7 +111,7 @@
     "caste": "pol",
     "pont": false,
     "type": "action",
-    "cout": 3,
+    "cout": 4,
     "rarete": "rare",
     "texte": "Renvoie un collaborateur adverse dans la main de son propriétaire. Invoque deux Conseillers 1/1.",
     "citation": "On ne change pas une équipe qui perd : on la remanie.",
@@ -124,7 +124,7 @@
     "caste": "pol",
     "pont": false,
     "type": "collaborateur",
-    "cout": 7,
+    "cout": 8,
     "attaque": 6,
     "resistance": 7,
     "rarete": "légendaire",
@@ -237,7 +237,7 @@
     "type": "collaborateur",
     "cout": 4,
     "attaque": 3,
-    "resistance": 5,
+    "resistance": 4,
     "rarete": "rare",
     "texte": "**Garde rapprochée.** **Itération.**",
     "citation": "A dessiné le schéma. Personne n'ose lui dire qu'il est à l'envers.",
@@ -309,7 +309,7 @@
     "caste": "ing",
     "pont": false,
     "type": "collaborateur",
-    "cout": 3,
+    "cout": 5,
     "attaque": 2,
     "resistance": 2,
     "rarete": "légendaire",
@@ -430,7 +430,7 @@
     "caste": "art",
     "pont": false,
     "type": "action",
-    "cout": 4,
+    "cout": 3,
     "rarete": "épique",
     "texte": "Transforme un collaborateur adverse en Installation 0/3 avec **Garde rapprochée**.",
     "citation": "Personne ne comprend. Tout le monde applaudit.",
@@ -661,7 +661,7 @@
     "caste": "aff",
     "pont": false,
     "type": "collaborateur",
-    "cout": 5,
+    "cout": 4,
     "attaque": 4,
     "resistance": 5,
     "rarete": "légendaire",
@@ -949,7 +949,7 @@
     "caste": "med",
     "pont": false,
     "type": "action",
-    "cout": 3,
+    "cout": 2,
     "rarete": "rare",
     "texte": "Inflige 3 dégâts à la Crédibilité adverse (6 si **Buzz**).",
     "citation": "« Révélations », suivi de rien de nouveau.",
@@ -1265,7 +1265,7 @@
     "type": "collaborateur",
     "cout": 2,
     "attaque": 2,
-    "resistance": 2,
+    "resistance": 3,
     "rarete": "rare",
     "texte": "**Itération.** **Inspiration :** +1 Attaque.",
     "citation": "Vend des œuvres qui n'existent pas à des gens qui n'existent pas.",
@@ -1332,7 +1332,7 @@
     "caste": "aff",
     "pont": false,
     "type": "collaborateur",
-    "cout": 4,
+    "cout": 3,
     "attaque": 3,
     "resistance": 3,
     "rarete": "épique",
@@ -1472,7 +1472,7 @@
     "caste": "jur",
     "pont": false,
     "type": "action",
-    "cout": 4,
+    "cout": 3,
     "rarete": "épique",
     "texte": "Gèle tous les collaborateurs adverses. Gagne 1 d’**Immunité** par cible.",
     "citation": "La transparence reprendra dès que les portes seront rouvertes.",
@@ -1599,7 +1599,7 @@
     "citation": "Il laisse au village trois ronds-points et deux successeurs.",
     "jeton": false,
     "illustration": "img/p14.webp",
-    "attaque": 3,
+    "attaque": 2,
     "resistance": 5
   },
   {
@@ -1720,7 +1720,7 @@
     "jeton": false,
     "illustration": "img/m13.webp",
     "attaque": 3,
-    "resistance": 2
+    "resistance": 3
   },
   {
     "id": "m14",
@@ -1843,7 +1843,7 @@
     "jeton": false,
     "illustration": "img/x14.webp",
     "attaque": 3,
-    "resistance": 4
+    "resistance": 5
   },
   {
     "id": "x15",
@@ -1915,7 +1915,7 @@
     "jeton": false,
     "illustration": "img/x18.webp",
     "attaque": 2,
-    "resistance": 3
+    "resistance": 4
   },
   {
     "id": "x19",
@@ -1933,7 +1933,7 @@
     "jeton": false,
     "illustration": "img/x19.webp",
     "attaque": 3,
-    "resistance": 5
+    "resistance": 6
   },
   {
     "id": "x20",
@@ -1987,7 +1987,7 @@
     "jeton": false,
     "illustration": "img/x22.webp",
     "attaque": 2,
-    "resistance": 3
+    "resistance": 4
   },
   {
     "id": "x23",
@@ -2094,7 +2094,7 @@
     "caste": "aff",
     "pont": false,
     "type": "collaborateur",
-    "cout": 8,
+    "cout": 7,
     "rarete": "légendaire",
     "texte": "**Entrée :** pioche 2 cartes. Elles coûtent 2 de moins chacune.",
     "citation": "Il découvre que le monde est petit à chaque fois qu’il le facture au kilomètre.",
@@ -2109,7 +2109,7 @@
     "caste": "jur",
     "pont": false,
     "type": "collaborateur",
-    "cout": 7,
+    "cout": 6,
     "rarete": "légendaire",
     "texte": "**Recours. Entrée :** gèle tous les collaborateurs adverses ayant au moins 4 Attaque.",
     "citation": "L’arrêt fait jurisprudence. La pause aussi.",
@@ -2146,7 +2146,7 @@
     "jeton": false,
     "illustration": "img/mL3.webp",
     "attaque": 4,
-    "resistance": 5
+    "resistance": 6
   },
   {
     "id": "mL4",
@@ -2154,7 +2154,7 @@
     "caste": "med",
     "pont": false,
     "type": "collaborateur",
-    "cout": 7,
+    "cout": 6,
     "rarete": "légendaire",
     "texte": "**Fin de tour : Buzz** → inflige 3 dégâts au camp adverse. Sinon, pioche une carte.",
     "citation": "Il garantit le pluralisme de ses dix-sept titres dans un éditorial commun.",
@@ -2214,7 +2214,7 @@
     "caste": "art",
     "pont": false,
     "type": "collaborateur",
-    "cout": 8,
+    "cout": 7,
     "rarete": "légendaire",
     "texte": "**Entrée :** invoque une Muse 3/3 et une Installation 0/3 avec **Garde rapprochée**.",
     "citation": "Elle exige du naturel. On en est à la quarante-sixième prise.",
