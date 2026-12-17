@@ -1044,6 +1044,26 @@ body:has(#ov:not([hidden])){overflow:hidden}
  #side #insp .read .rc,#side #insp .read .rn{padding-right:44px}
 }
 </style>
+<style id="gotha-mobile-main">
+/* Téléphone en portrait : toute la main d'un coup d'œil.
+   Cartes recadrées au ras du parchemin (cadre, illustration, nom, rareté, coût) ; attaque et résistance
+   dépassent sous la coupe comme sur la carte entière. Le texte complet reste dans la fiche, au toucher.
+   --hc : nombre de colonnes, posé par render(). */
+@media(max-width:760px) and (orientation:portrait){
+ #game{min-height:calc(100dvh - 62px);grid-template-rows:minmax(0,1fr) 0;row-gap:0}
+ #table{align-self:stretch}
+ #table>.board{flex:1 1 auto}
+ #table #handNav{display:none}
+ #table #hand.mini{display:grid;grid-template-columns:repeat(var(--hc,3),auto);justify-content:center;align-content:start;gap:0 7px;overflow:visible;padding:12px 6px 4px;scroll-snap-type:none}
+ #table #hand.mini .card{--cw:min(132px,calc((100vw - 40px - (var(--hc,3) - 1) * 7px) / var(--hc,3)));margin:0 0 calc(var(--cw) * -.516 + var(--cw) * .2) 0}
+ #table #hand.mini .card .frm{clip-path:inset(0 0 34% 0)}#table #hand.mini .card .frm.f2{clip-path:inset(0 0 34% 50%)}
+ #table #hand.mini .card .orn{display:none}
+ #table #hand.mini .card .tx{display:none!important}
+ #table #hand.mini .card .st{width:23%!important;bottom:calc(34% - 13%)!important}
+ #table #hand.mini .card .st.a{left:-2%!important}#table #hand.mini .card .st.h{right:-2%!important}
+ #table #hand.mini .card.sel{transform:translateY(-4px)}
+}
+</style>
 <style id="gotha-finitions">
 /* Sertissage ovale sur la traverse du cadre */
 .card .gemb{top:63.6%;width:9%;height:auto;aspect-ratio:1.36;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(165deg,#63370d,#ffe39a 23%,#a36119 50%,#63360d 68%,#ffdb85 94%);box-shadow:0 0 0 calc(var(--cw)*.003) #472309,0 calc(var(--cw)*.004) calc(var(--cw)*.007) #180b04c9}
@@ -2051,7 +2071,10 @@ function render(vm){
     n.classList.toggle('ok', mt && canPlay(me, c)); n.classList.toggle('sel', !!(SEL && SEL.c === c));
   });
   if (!narrow()){ const n = vm.p[vw].hand.length, cw = parseFloat(getComputedStyle(hand).getPropertyValue('--cw')) || 160, av = hand.clientWidth - 56; hand.style.setProperty('--ov', Math.max(-80, Math.min(4, (av - n * cw) / (2 * Math.max(1, n)))) + 'px'); } else hand.style.removeProperty('--ov');
-  if(narrow()) hand.refresh?.();
+  const mini = narrow() && matchMedia('(max-width:760px) and (orientation:portrait)').matches, nh = vm.p[vw].hand.length;
+  hand.classList.toggle('mini', mini);
+  if (mini) hand.style.setProperty('--hc', nh <= 6 ? 3 : nh <= 8 ? 4 : 5); else hand.style.removeProperty('--hc');
+  if(narrow() && !mini) hand.refresh?.();
   renderInsp(); renderLog(); applyMarks();
 }
 let LASTINSP = '';
