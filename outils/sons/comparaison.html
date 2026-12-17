@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOTHA · comparaison des bruitages</title>
+<style>
+@font-face{font-family:Barlow;src:url(../../polices/barlow-latin-400-normal.woff2) format('woff2')}
+body{margin:0;background:#0c2a1f;color:#f4efe2;font:16px Barlow,system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+h1{color:#d6b25a;margin:0 0 6px}
+p.note{color:#b7c3b6;margin:4px 0 16px;line-height:1.45}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#0d241b;border:1px solid #2c5544;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.bar label{display:flex;gap:8px;align-items:center}
+.bar input[type=range]{width:200px;accent-color:#d6b25a}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;border-bottom:1px solid #2c5544;text-align:left;vertical-align:middle}
+th{color:#d6b25a;font-weight:600;font-size:14px}
+td small{color:#b7c3b6;display:block;font-size:13px;word-break:break-word}
+tr.garde td{background:#ffffff06}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;background:#2c5544}
+.tag.s{background:#d6b25a;color:#241600}
+button{font:600 15px Barlow,system-ui,sans-serif;min-height:38px;padding:4px 14px;border-radius:8px;border:1px solid #d6b25a88;background:#14352b;color:#f4efe2;cursor:pointer;white-space:nowrap}
+button:hover{background:#1d4a3c}button.on{background:#d6b25a;color:#241600}
+#etat{color:#b7c3b6;font-size:14px}
+@media(max-width:700px){td:nth-child(4),th:nth-child(4){display:none}}
+</style></head><body><main>
+<h1>Bruitages de séance : avant / après</h1>
+<p class="note">Pour chacun des 26 événements : le son utilisé jusqu’ici (synthèse WebAudio, code repris tel quel de la version en ligne) et le son intégré après montage, joué avec les mêmes réglages que dans le jeu (gain, fondus). Les six événements conservés jouent le même son des deux côtés. Ouvrez cette page depuis un serveur local à la racine du dépôt : <code>python3 -m http.server 8000</code>, puis <code>http://127.0.0.1:8000/outils/sons/comparaison.html</code>.</p>
+<div class="bar"><label>Volume général <input type="range" id="vol" min="0" max="1.5" step="0.01" value="1"> <span id="volv">100 %</span></label>
+<button id="tousA">Tout écouter : avant</button><button id="tousN">Tout écouter : après</button><span id="etat">Chargement des fichiers…</span></div>
+<table><thead><tr><th>N°</th><th>Événement</th><th>Décision</th><th>Fichier, montage</th><th>Avant</th><th>Après</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<script>
+const ROWS = [{"n": "01", "ev": "Début du tour", "k": "turn", "garde": true}, {"n": "02", "ev": "Pioche", "k": "draw", "garde": false, "piste": "03", "f": "03-pioche", "orig": "OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav", "d0": 2.59, "d": 0.32, "cat": "discret", "lv": -30.0}, {"n": "03", "ev": "Carte jouée", "k": "cast", "garde": false, "piste": "05", "f": "05-carte", "orig": "PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav", "d0": 0.167, "d": 0.167, "cat": "discret", "lv": -25.0}, {"n": "04", "ev": "Arrivée", "k": "summon", "garde": false, "piste": "09", "f": "09-arrivee", "orig": "ROBTMvmt_Tower Deploy Hitech Robot Motor Dark Thump Servo Whine 04_ESM_TDG.wav", "d0": 1.036, "d": 0.75, "cat": "ordinaire", "lv": -21.0}, {"n": "05", "ev": "Pouvoir de caste", "k": "power", "garde": false, "piste": "36", "f": "36-pouvoir", "orig": "MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav", "d0": 5.2, "d": 1.2, "cat": "spectaculaire", "lv": -18.5}, {"n": "06", "ev": "Attaque", "k": "attack", "garde": false, "piste": "28", "f": "28-attaque", "orig": "DSGNStngr_Action Deploy Units Sword Slice Special Move Layered Swish 04_ESM_TDG.wav", "d0": 2.454, "d": 0.8, "cat": "ordinaire", "lv": -21.0}, {"n": "07", "ev": "Dégâts", "k": "dmg", "garde": false, "piste": "18", "f": "18-degats", "orig": "FGHTImpt_Combat Punch Impact Light Hit Delay Crunchy Vintage Quick Smack 05_ESM_AG.wav", "d0": 1.057, "d": 0.42, "cat": "ordinaire", "lv": -21.0}, {"n": "08", "ev": "Recours", "k": "shield", "garde": false, "piste": "37", "f": "37-recours", "orig": "Impact Hit Rapid Chord Reverb.wav", "d0": 3.206, "d": 0.95, "cat": "spectaculaire", "lv": -20.3}, {"n": "09", "ev": "Soin", "k": "heal", "garde": false, "piste": "17", "f": "17-soin", "orig": "Button Arp Twinkle.wav", "d0": 1.812, "d": 0.9, "cat": "ordinaire", "lv": -21.0}, {"n": "10", "ev": "Influence", "k": "mana", "garde": false, "piste": "20", "f": "20-influence", "orig": "DSGNStngr_Power Up Bright Positive Successful Light Saturation Crash Shimmer 05_ESM_AG.wav", "d0": 1.525, "d": 0.95, "cat": "ordinaire", "lv": -21.0}, {"n": "11", "ev": "Immunité", "k": "armor", "garde": false, "piste": "12", "f": "12-immunite", "orig": "METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav", "d0": 2.933, "d": 1.2, "cat": "spectaculaire", "lv": -18.9}, {"n": "12", "ev": "Renfort", "k": "buff", "garde": true}, {"n": "13", "ev": "Nouvel attribut", "k": "kw", "garde": false, "piste": "08", "f": "08-depart", "orig": "DSGNMisc_Misc Monster Tentacle Modulated Creature Shadow Abstract Swept Wobble Lfo 02_ESM_AG.wav", "d0": 2.041, "d": 0.85, "cat": "ordinaire", "lv": -21.0}, {"n": "14", "ev": "Affaiblissement", "k": "debuff", "garde": false, "piste": "02", "f": "02-affaiblissement", "orig": "WEAPWhip_WHIP Snap Crack 05_DDUMAIS_MWP2.wav", "d0": 1.471, "d": 0.6, "cat": "ordinaire", "lv": -21.0}, {"n": "15", "ev": "Démenti", "k": "strip", "garde": false, "piste": "04", "f": "04-dementi", "orig": "Arrow Hit Rattle.wav", "d0": 1.083, "d": 0.7, "cat": "ordinaire", "lv": -22.4}, {"n": "16", "ev": "Gel", "k": "freeze", "garde": false, "piste": "34", "f": "34-gel", "orig": "ICEBrk_Skill Freeze Whoosh Break Impact Layered Movement Shatter 03_ESM_TDG.wav", "d0": 2.509, "d": 1.05, "cat": "spectaculaire", "lv": -18.5}, {"n": "17", "ev": "Censure", "k": "kill", "garde": true}, {"n": "18", "ev": "Départ", "k": "die", "garde": false, "piste": "08", "f": "08-depart", "orig": "DSGNMisc_Misc Monster Tentacle Modulated Creature Shadow Abstract Swept Wobble Lfo 02_ESM_AG.wav", "d0": 2.041, "d": 0.85, "cat": "ordinaire", "lv": -21.0}, {"n": "19", "ev": "Scandale", "k": "scandal", "garde": true}, {"n": "20", "ev": "Rachat", "k": "steal", "garde": false, "piste": "19", "f": "19-rachat", "orig": "Ting Coins.wav", "d0": 1.104, "d": 0.8, "cat": "ordinaire", "lv": -21.0}, {"n": "21", "ev": "Renvoi en main", "k": "bounce", "garde": false, "piste": "03", "f": "03-pioche", "orig": "OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav", "d0": 2.59, "d": 0.32, "cat": "discret", "lv": -30.0}, {"n": "22", "ev": "Transformation", "k": "transform", "garde": false, "piste": "32", "f": "32-transformation", "orig": "GAMEMisc_Magic Creation 23_CB Sounddesign_APPlicable Sounds.wav", "d0": 3.186, "d": 1.15, "cat": "spectaculaire", "lv": -21.9}, {"n": "23", "ev": "Broyeuse", "k": "burn", "garde": false, "piste": "15", "f": "15-broyeuse", "orig": "FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav", "d0": 2.484, "d": 1.1, "cat": "spectaculaire", "lv": -18.5}, {"n": "24", "ev": "Déclenchement", "k": "trig", "garde": false, "piste": "27", "f": "27-declenchement", "orig": "METLMvmt_  Opening Lid Of Antique Blowtorch_344 Audio_Antique Small Metals.wav", "d0": 1.449, "d": 0.55, "cat": "discret", "lv": -25.0}, {"n": "25", "ev": "Victoire", "k": "win", "garde": true}, {"n": "26", "ev": "Défaite", "k": "lose", "garde": true}];
+const SMP_FILES = {draw:'03-pioche', bounce:'03-pioche', cast:'05-carte', summon:'09-arrivee', power:'36-pouvoir', attack:'28-attaque', dmg:'18-degats',
+  shield:'37-recours', heal:'17-soin', mana:'20-influence', armor:'12-immunite', kw:'08-depart', die:'08-depart', debuff:'02-affaiblissement',
+  strip:'04-dementi', freeze:'34-gel', steal:'19-rachat', transform:'32-transformation', burn:'15-broyeuse', trig:'27-declenchement'};
+/* événements qui n'avaient aucun son avant ce chantier */
+const SILENCE = ['bounce', 'burn', 'trig'];
+const SMP_EV = {draw:{v:2, vary:.04}, bounce:{v:1.6}, cast:{v:1.8, vary:.03}, dmg:{v:1.6, vary:.03}, kw:{v:.8}, trig:{v:1.6}, attack:{crest:.32, at:.45}};
+const SMP_GAIN = .19;
+const SFX = {ctx:null};
+let master, bus, bufs = {};
+function init(){
+  if (SFX.ctx) return;
+  const c = SFX.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  master = c.createGain(); master.gain.value = +document.getElementById('vol').value; master.connect(c.destination);
+  SFX.out = c.createGain(); SFX.out.gain.value = .32; SFX.out.connect(master);
+  bus = c.createGain(); bus.gain.value = SMP_GAIN;
+  bus.connect(master);
+  const etat = document.getElementById('etat'), noms = [...new Set(Object.values(SMP_FILES))]; let ok = 0;
+  noms.forEach(n => fetch('../../jeu/sons/' + n + '.m4a').then(r => r.arrayBuffer()).then(b => new Promise((a, z) => c.decodeAudioData(b, a, z))).then(b => {
+    const d = b.getChannelData(0); let i = 0; while (i < d.length && Math.abs(d[i]) < 1e-4 && i < b.sampleRate * .08) i++;
+    bufs[n] = {b, off:i / b.sampleRate}; etat.textContent = `${++ok} / ${noms.length} fichiers prêts`;
+  }).catch(e => { etat.textContent = 'Fichier illisible : ' + n + ' (' + e + ')'; }));
+}
+/* ---- son précédent : synthèse reprise de la version en ligne ---- */
+function tone(f, d, o = {}){
+  const c = SFX.ctx, t = c.currentTime + (o.at || 0), g = c.createGain(), os = c.createOscillator();
+  os.type = o.w || 'sine'; os.frequency.setValueAtTime(f, t); if (o.to) os.frequency.exponentialRampToValueAtTime(o.to, t + d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.v || .5, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  os.connect(g); g.connect(SFX.out); os.start(t); os.stop(t + d + .02);
+}
+function noise(d, o = {}){
+  const c = SFX.ctx, t = c.currentTime + (o.at || 0), n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0);
+  for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  src.buffer = b; f.type = o.ft || 'bandpass'; f.frequency.setValueAtTime(o.f || 1800, t); if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, t + d); f.Q.value = o.q || 1.2;
+  g.gain.value = o.v || .5; src.connect(f); f.connect(g); g.connect(SFX.out); src.start(t);
+}
+function sfx(k){
+  const c = SFX.ctx;
+  if (c.state === 'suspended') c.resume();
+    switch (k){
+    case 'cast': noise(.12, {f:2600, q:.8, v:.55}); tone(330, .18, {w:'triangle', v:.25, at:.02}); break;
+    case 'power': tone(523, .16, {w:'triangle', v:.3}); tone(784, .26, {w:'triangle', v:.25, at:.08}); break;
+    case 'attack': noise(.22, {f:500, to:3200, q:2, v:.6}); break;
+    case 'dmg': tone(150, .2, {to:55, v:.7}); noise(.08, {f:900, ft:'lowpass', v:.5}); break;
+    case 'shield': tone(1320, .3, {w:'triangle', v:.25}); tone(1980, .25, {w:'sine', v:.15, at:.03}); break;
+    case 'heal': case 'buff': case 'armor': case 'mana': case 'kw': tone(880, .22, {w:'triangle', v:.2}); tone(1318, .3, {w:'triangle', v:.16, at:.07}); break;
+    case 'debuff': case 'strip': tone(440, .22, {w:'square', to:300, v:.12}); break;
+    case 'freeze': tone(2093, .35, {v:.12}); tone(2637, .35, {v:.08, at:.05}); break;
+    case 'kill': case 'die': tone(392, .4, {w:'sawtooth', to:98, v:.16}); noise(.25, {f:400, ft:'lowpass', v:.35}); break;
+    case 'summon': case 'steal': case 'transform': tone(262, .12, {w:'triangle', v:.25}); tone(392, .18, {w:'triangle', v:.2, at:.06}); break;
+    case 'scandal': [311, 370, 466].forEach(f => tone(f, .5, {w:'sawtooth', v:.1})); noise(.3, {f:5000, ft:'highpass', v:.25}); break;
+    case 'turn': tone(659, .25, {w:'sine', v:.2}); tone(988, .4, {w:'sine', v:.16, at:.12}); break;
+    case 'draw': noise(.06, {f:4200, q:.7, v:.3}); break;
+    case 'win': [523, 659, 784, 1047].forEach((f, i) => tone(f, .5, {w:'triangle', v:.25, at:i * .12})); break;
+    case 'lose': [392, 330, 262, 196].forEach((f, i) => tone(f, .55, {w:'triangle', v:.22, at:i * .16})); break;
+  }
+}
+/* ---- son intégré ---- */
+function joueNouveau(k){
+  const n = SMP_FILES[k]; if (!n) return sfx(k);
+  const e = bufs[n]; if (!e) return;
+  const c = SFX.ctx, src = c.createBufferSource(), g = c.createGain();
+  src.buffer = e.b; g.gain.value = (SMP_EV[k] && SMP_EV[k].v) || 1; src.connect(g); g.connect(bus); src.start(c.currentTime, e.off);
+}
+const ACT = {a:k => sfx(k), n:joueNouveau};
+function joue(w, k){ init(); if (SFX.ctx.state === 'suspended') SFX.ctx.resume(); ACT[w](k); }
+document.getElementById('rows').innerHTML = ROWS.map(r => `<tr class="${r.garde ? 'garde' : ''}"><td>${r.n}</td><td><b>${r.ev}</b><small>${r.k}</small></td>
+  <td>${r.garde ? '<span class="tag">Son actuel conservé</span>' : `<span class="tag s">Sonniss, piste ${r.piste}</span>`}</td>
+  <td>${r.garde ? '<small>Synthèse inchangée</small>' : `<small>${r.f}.m4a · ${r.d0.toFixed(2)} s → ${r.d.toFixed(2)} s · ${r.cat} (${r.lv} dB)</small><small>${r.orig}</small>`}</td>
+  <td>${SILENCE.includes(r.k) ? '<small>Aucun son jusqu’ici</small>' : `<button data-w="a" data-k="${r.k}">▶ Avant</button>`}</td><td><button data-w="n" data-k="${r.k}">▶ Après</button></td></tr>`).join('');
+document.addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (b) joue(b.dataset.w, b.dataset.k); });
+const vol = document.getElementById('vol');
+vol.addEventListener('input', () => { document.getElementById('volv').textContent = Math.round(vol.value * 100) + ' %'; if (master) master.gain.value = +vol.value; });
+async function tous(w){ init(); await SFX.ctx.resume(); for (const r of ROWS){ if (w === 'a' && SILENCE.includes(r.k)) continue; document.querySelectorAll('button.on').forEach(x => x.classList.remove('on')); const b = document.querySelector(`button[data-w="${w}"][data-k="${r.k}"]`); b.classList.add('on'); b.scrollIntoView({block:'nearest'}); ACT[w](r.k); await new Promise(z => setTimeout(z, 1400)); } document.querySelectorAll('button.on').forEach(x => x.classList.remove('on')); }
+document.getElementById('tousA').onclick = () => tous('a'); document.getElementById('tousN').onclick = () => tous('n');
+addEventListener('pointerdown', init, {once:true});
+</script></body></html>

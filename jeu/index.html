@@ -2554,24 +2554,26 @@ function applyMarks(){
   for (const [k, a] of CH.marks){ const el = elK(k); if (!el) continue; const s = document.createElement('span'); s.className = 'mk'; s.textContent = a.join(' · '); el.appendChild(s); }
 }
 const bfmt = (a, h) => a && h ? `+${a}/+${h}` : a ? `+${a} Att.` : `+${h} Rés.`;
+/* sons d'impact : joués quand l'orbe atteint sa cible, et non à son départ */
+const SMP_IMPACT = new Set(['dmg', 'shield', 'debuff', 'freeze', 'strip']);
 async function playEvents(L){
   for (const e of L){
-    const s = e.s; sfx(e.type);
+    const s = e.s, orbed = SMP_IMPACT.has(e.type) && e.src && e.src !== e.k; if (!orbed) sfx(e.type);
     switch (e.type){
       case 'turn': chainEnd(); render(s); await banner(NM() ? (G.net && e.p === G.view ? 'À vous de jouer' : `Au tour de ${esc(G.p[e.p].name)}`) : e.p === 0 ? 'À vous de jouer' : 'Tour de l’adversaire'); break;
       case 'cast': chainEnd(); render(s); chainOpen(e.d, NM() ? (G.net && e.p === G.view ? 'Vous jouez' : `${esc(G.p[e.p].name)} joue`) : e.p === 0 ? 'Vous jouez' : 'L’adversaire joue'); await flash(e.d, e.p === (G.view || 0)); break;
       case 'power': chainEnd(); render(s); chainOpen(e.d, NM() ? (G.net && e.p === G.view ? 'Votre pouvoir de caste' : `Pouvoir de ${esc(G.p[e.p].name)}`) : e.p === 0 ? 'Votre pouvoir de caste' : 'Pouvoir adverse'); await pulse('h' + e.p); break;
       case 'trig': render(s); if (!CH.open) chainOpen(e.d, e.why); else sub(`↳ ${e.why} : ${e.d.n}`); await pulse(e.k); break;
       case 'attack': chainEnd(); render(s); await lunge(e.k, e.t); break;
-      case 'dmg': if (e.src && e.src !== e.k) await orb(e.src, e.k, 'd'); render(s); burstK(e.k,'d'); hit(e.k); float(e.k, '−' + e.n, 'd'); line(`<b>−${e.n}</b> ${e.l}`, 'd', e.k); await sleep(T(260)); break;
-      case 'shield': if (e.src && e.src !== e.k) await orb(e.src, e.k, 'd'); render(s); burstK(e.k, 'b'); float(e.k, 'Recours !', 's'); line(`<b>Recours</b> : ${e.l} encaisse sans dommage`, 'b', e.k); await sleep(T(260)); break;
+      case 'dmg': if (orbed){ await orb(e.src, e.k, 'd'); sfx(e.type); } render(s); burstK(e.k,'d'); hit(e.k); float(e.k, '−' + e.n, 'd'); line(`<b>−${e.n}</b> ${e.l}`, 'd', e.k); await sleep(T(260)); break;
+      case 'shield': if (orbed){ await orb(e.src, e.k, 'd'); sfx(e.type); } render(s); burstK(e.k, 'b'); float(e.k, 'Recours !', 's'); line(`<b>Recours</b> : ${e.l} encaisse sans dommage`, 'b', e.k); await sleep(T(260)); break;
       case 'heal': render(s); burstK(e.k, 'h'); float(e.k, '+' + e.n, 'h'); line(`<b>+${e.n}</b> ${e.l}`, 'h', e.k); await sleep(T(260)); break;
       case 'buff': if (e.src && e.src !== e.k) await orb(e.src, e.k, 'b'); render(s); burstK(e.k, 'b'); pulse(e.k); float(e.k, bfmt(e.a, e.h), 'b'); line(`<b>${bfmt(e.a, e.h)}</b> ${e.l}`, 'b', e.k); await sleep(T(260)); break;
-      case 'debuff': if (e.src && e.src !== e.k) await orb(e.src, e.k, 'k'); render(s); burstK(e.k,'d'); hit(e.k); float(e.k, `−${e.a} Att.`, 'd'); line(`<b>−${e.a} Attaque</b> ${e.l}`, 'd', e.k); await sleep(T(260)); break;
-      case 'freeze': if (e.src && e.src !== e.k) await orb(e.src, e.k, 'f'); render(s); burstK(e.k, 'f'); float(e.k, 'Gelé', 'f'); line(`<b>Gel</b> : ${e.l}`, 'f', e.k); await sleep(T(260)); break;
+      case 'debuff': if (orbed){ await orb(e.src, e.k, 'k'); sfx(e.type); } render(s); burstK(e.k,'d'); hit(e.k); float(e.k, `−${e.a} Att.`, 'd'); line(`<b>−${e.a} Attaque</b> ${e.l}`, 'd', e.k); await sleep(T(260)); break;
+      case 'freeze': if (orbed){ await orb(e.src, e.k, 'f'); sfx(e.type); } render(s); burstK(e.k, 'f'); float(e.k, 'Gelé', 'f'); line(`<b>Gel</b> : ${e.l}`, 'f', e.k); await sleep(T(260)); break;
       case 'kill': if (e.src && e.src !== e.k) await orb(e.src, e.k, 'k'); render(s); burstK(e.k, 'k'); line(`<b>Destruction</b> : ${e.l}`, 'd', e.k); await sleep(T(200)); break;
       case 'kw': render(s); burstK(e.k, 'b'); pulse(e.k); float(e.k, KW[e.kw], 'b'); line(`<b>${KW[e.kw]}</b> : ${e.l}`, 'b', e.k); await sleep(T(240)); break;
-      case 'strip': if (e.src && e.src !== e.k) await orb(e.src, e.k, 'x'); render(s); burstK(e.k,'d'); hit(e.k); float(e.k, 'Démenti', 'd'); line(`<b>Démenti</b> : ${e.l} perd Recours et Garde`, 'd', e.k); await sleep(T(240)); break;
+      case 'strip': if (orbed){ await orb(e.src, e.k, 'x'); sfx(e.type); } render(s); burstK(e.k,'d'); hit(e.k); float(e.k, 'Démenti', 'd'); line(`<b>Démenti</b> : ${e.l} perd Recours et Garde`, 'd', e.k); await sleep(T(240)); break;
       case 'mana': render(s); burstK(e.k, 'b'); float(e.k, `+${e.n} Influence`, 'b'); line(`<b>+${e.n}</b> Influence ce tour`, 'b', e.k); await sleep(T(240)); break;
       case 'armor': render(s); burstK(e.k, 'x'); float(e.k, `+${e.n} Imm.`, 'b'); line(`<b>+${e.n}</b> Immunité`, 'b', e.k); await sleep(T(240)); break;
       case 'scandal': render(s); line('<b>Scandale !</b> Le Buzz est actif ce tour', 'd', e.k); await stamp(); break;
@@ -2591,7 +2593,59 @@ async function playEvents(L){
 /* ---------- SONS ---------- */
 const SFX = {on:true, ctx:null, last:{}};
 try { SFX.on = localStorage.getItem('pv-sound') !== '0'; } catch (e) {}
-function sfxInit(){ if (HEADLESS || SFX.ctx) return; try { const C = window.AudioContext || window.webkitAudioContext; SFX.ctx = new C(); SFX.out = SFX.ctx.createGain(); SFX.out.gain.value = .32; SFX.out.connect(SFX.ctx.destination); } catch (e) { SFX.ctx = null; } }
+function sfxInit(){ if (HEADLESS || SFX.ctx) return; try { const C = window.AudioContext || window.webkitAudioContext; SFX.ctx = new C(); SFX.out = SFX.ctx.createGain(); SFX.out.gain.value = .32; SFX.out.connect(SFX.ctx.destination); smpInit(); } catch (e) { SFX.ctx = null; } }
+/* Bruitages enregistrés (banques Sonniss choisies par l'auteur, montés par outils/sons/monter.py, AAC .m4a).
+   Les six événements absents de cette table gardent leur son synthétisé : turn, buff, kill, scandal, win, lose.
+   Une piste partagée (pioche et renvoi en main, départ et nouvel attribut) n'est chargée qu'une fois. */
+const SMP_FILES = {draw:'03-pioche', bounce:'03-pioche', cast:'05-carte', summon:'09-arrivee', power:'36-pouvoir', attack:'28-attaque', dmg:'18-degats',
+  shield:'37-recours', heal:'17-soin', mana:'20-influence', armor:'12-immunite', kw:'08-depart', die:'08-depart', debuff:'02-affaiblissement',
+  strip:'04-dementi', freeze:'34-gel', steal:'19-rachat', transform:'32-transformation', burn:'15-broyeuse', trig:'27-declenchement'};
+/* SMP_GAIN aligne les fichiers (montés à −25, −21 ou −18,5 dB) sur le niveau des sons synthétisés conservés. */
+const SMP_VER = 1, SMP_GAIN = .19, SMP_MAXV = 6;
+const SMP_EV = {draw:{v:2, vary:.04}, bounce:{v:1.6}, cast:{v:1.8, vary:.03}, dmg:{v:1.6, vary:.03}, kw:{v:.8}, trig:{v:1.6}, attack:{crest:.32, at:.45}};
+const SMP = {raw:{}, buf:{}, voices:[], ko:false};
+/* Les fichiers sont téléchargés dès que la page est au repos (cache HTTP du navigateur), puis décodés quand le son s'initialise. */
+function smpFetch(){
+  if (HEADLESS || !window.fetch) return;
+  for (const n of new Set(Object.values(SMP_FILES))) fetch(`sons/${n}.m4a?v=${SMP_VER}`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b){ SMP.raw[n] = b; smpDecode(n); } }).catch(() => {});
+}
+function smpDecode(n){
+  const c = SFX.ctx, ab = SMP.raw[n]; if (!c || !ab || SMP.buf[n]) return;
+  delete SMP.raw[n];
+  new Promise((ok, ko) => { const r = c.decodeAudioData(ab, ok, ko); if (r && r.then) r.then(ok, ko); }).then(b => {
+    // amorce de l'encodeur AAC : on démarre au premier échantillon audible, pour ne pas retarder le son
+    const d = b.getChannelData(0); let i = 0; const lim = Math.min(d.length, Math.floor(b.sampleRate * .08));
+    while (i < lim && Math.abs(d[i]) < 1e-4) i++;
+    SMP.buf[n] = {b, off:i / b.sampleRate};
+  }, () => { SMP.ko = true; });
+}
+function smpInit(){
+  // pas de compresseur (il ajoute un gain automatique) : crêtes vers −16 dBFS et six voix au plus, sans saturation possible
+  const c = SFX.ctx; SMP.bus = c.createGain(); SMP.bus.gain.value = SMP_GAIN; SMP.bus.connect(c.destination);
+  for (const n of Object.keys(SMP.raw)) smpDecode(n);
+}
+function smpFade(v, t, d = .03){ try { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0.0001, t + d); v.src.stop(t + d + .01); } catch (e) {} }
+function smpStopAll(){ const c = SFX.ctx; if (!c) return; for (const v of SMP.voices) smpFade(v, c.currentTime, .05); SMP.voices = []; }
+/* Joue l'échantillon d'un événement ; renvoie false s'il n'existe pas (on retombe alors sur la synthèse). */
+function smpPlay(k){
+  const n = SMP_FILES[k]; if (!n) return false;
+  const e = SMP.buf[n]; if (!e) return !SMP.ko; // en cours de chargement : silence plutôt qu'un son d'une autre famille
+  const c = SFX.ctx, t = c.currentTime, o = SMP_EV[k] || {}, sp = RM ? 1 : SPEED;
+  const rate = o.vary ? 1 + (Math.random() * 2 - 1) * o.vary : 1;
+  let off = e.off; if (o.crest) off += Math.max(0, o.crest - o.at / sp); // crête de l'attaque calée sur le contact
+  const full = (e.b.duration - off) / rate, dur = sp > 1 ? Math.max(.2, full / Math.sqrt(sp)) : full;
+  SMP.voices = SMP.voices.filter(v => v.end > t);
+  for (const v of SMP.voices) if (v.n === n) smpFade(v, t, .025); // pas d'empilement d'un même son
+  SMP.voices = SMP.voices.filter(v => v.n !== n);
+  if (SMP.voices.length >= SMP_MAXV) smpFade(SMP.voices.shift(), t, .04);
+  const src = c.createBufferSource(), g = c.createGain(), lv = o.v || 1;
+  src.buffer = e.b; src.playbackRate.value = rate;
+  g.gain.setValueAtTime(lv, t);
+  if (dur < full - .01){ g.gain.setValueAtTime(lv, t + dur - .08); g.gain.linearRampToValueAtTime(0.0001, t + dur); }
+  src.connect(g); g.connect(SMP.bus); src.start(t, off); src.stop(t + dur + .02);
+  SMP.voices.push({n, src, g, end:t + dur});
+  return true;
+}
 function tone(f, d, o = {}){
   const c = SFX.ctx, t = c.currentTime + (o.at || 0), g = c.createGain(), os = c.createOscillator();
   os.type = o.w || 'sine'; os.frequency.setValueAtTime(f, t); if (o.to) os.frequency.exponentialRampToValueAtTime(o.to, t + d);
@@ -2609,6 +2663,7 @@ function sfx(k){
   if (HEADLESS || !SFX.on) return; if (!SFX.ctx) sfxInit(); const c = SFX.ctx; if (!c) return;
   if (c.state === 'suspended') c.resume();
   const now = performance.now(); if (now - (SFX.last[k] || 0) < 70) return; SFX.last[k] = now;
+  if (smpPlay(k)) return;
   switch (k){
     case 'cast': noise(.12, {f:2600, q:.8, v:.55}); tone(330, .18, {w:'triangle', v:.25, at:.02}); break;
     case 'power': tone(523, .16, {w:'triangle', v:.3}); tone(784, .26, {w:'triangle', v:.25, at:.08}); break;
@@ -3424,7 +3479,8 @@ if (!HEADLESS){
   document.body.insertAdjacentHTML('afterbegin', defsSVG());
   const spd = $('#spd'); const spdTxt = () => spd.querySelector('i').textContent = '×' + SPEED; spdTxt();
   const snd = $('#snd'); const sndUp = () => { snd.querySelector('img').src = SFX.on ? 'img/ui/btn-son.webp' : 'img/ui/btn-muet.webp'; snd.setAttribute('aria-label', SFX.on ? 'Couper le son' : 'Activer le son'); snd.classList.toggle('off', !SFX.on); }; sndUp();
-  snd.addEventListener('click', () => { SFX.on = !SFX.on; try { localStorage.setItem('pv-sound', SFX.on ? '1' : '0'); } catch (e) {} sndUp(); if (SFX.on) sfx('buff'); });
+  snd.addEventListener('click', () => { SFX.on = !SFX.on; try { localStorage.setItem('pv-sound', SFX.on ? '1' : '0'); } catch (e) {} sndUp(); if (SFX.on) sfx('buff'); else smpStopAll(); });
+  (window.requestIdleCallback || (f => setTimeout(f, 300)))(smpFetch);
   addEventListener('pointerdown', () => SFX.ctx || sfxInit(), {once:true});
   spd.addEventListener('click', () => { SPEED = SPEED === 1 ? 2 : SPEED === 2 ? 4 : 1; try { localStorage.setItem('pv-speed', SPEED); } catch (e) {} spdTxt(); });
   { const mh = location.hash.match(/^#partie-([A-Za-z0-9]{5})$/); if (mh){ MODE = 'hot'; SUB = 'net'; ROLE = 'join'; $('#codeIn').value = mh[1].toUpperCase(); } }

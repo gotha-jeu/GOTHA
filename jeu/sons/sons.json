@@ -1,0 +1,256 @@
+{
+ "02-affaiblissement": {
+  "piste": "02",
+  "evenements": [
+   "debuff"
+  ],
+  "categorie": "ordinaire",
+  "debut": 0.03,
+  "duree": 0.6,
+  "niveau_dB": -21.0,
+  "crete_dB": -3.7,
+  "octets": 12819,
+  "original": "WEAPWhip_WHIP Snap Crack 05_DDUMAIS_MWP2.wav",
+  "duree_originale": 1.471
+ },
+ "03-pioche": {
+  "piste": "03",
+  "evenements": [
+   "draw",
+   "bounce"
+  ],
+  "categorie": "discret",
+  "debut": 0.03,
+  "duree": 0.32,
+  "niveau_dB": -30.0,
+  "crete_dB": -1.5,
+  "octets": 9368,
+  "original": "OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav",
+  "duree_originale": 2.59
+ },
+ "04-dementi": {
+  "piste": "04",
+  "evenements": [
+   "strip"
+  ],
+  "categorie": "ordinaire",
+  "debut": 0.0,
+  "duree": 0.7,
+  "niveau_dB": -22.4,
+  "crete_dB": -1.5,
+  "octets": 13298,
+  "original": "Arrow Hit Rattle.wav",
+  "duree_originale": 1.083
+ },
+ "05-carte": {
+  "piste": "05",
+  "evenements": [
+   "cast"
+  ],
+  "categorie": "discret",
+  "debut": 0.0,
+  "duree": 0.167,
+  "niveau_dB": -25.0,
+  "crete_dB": -8.5,
+  "octets": 5817,
+  "original": "PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+  "duree_originale": 0.167
+ },
+ "08-depart": {
+  "piste": "08",
+  "evenements": [
+   "kw",
+   "die"
+  ],
+  "categorie": "ordinaire",
+  "debut": 0.0,
+  "duree": 0.85,
+  "niveau_dB": -21.0,
+  "crete_dB": -7.6,
+  "octets": 14962,
+  "original": "DSGNMisc_Misc Monster Tentacle Modulated Creature Shadow Abstract Swept Wobble Lfo 02_ESM_AG.wav",
+  "duree_originale": 2.041
+ },
+ "09-arrivee": {
+  "piste": "09",
+  "evenements": [
+   "summon"
+  ],
+  "categorie": "ordinaire",
+  "debut": 0.03,
+  "duree": 0.75,
+  "niveau_dB": -21.0,
+  "crete_dB": -10.0,
+  "octets": 11258,
+  "original": "ROBTMvmt_Tower Deploy Hitech Robot Motor Dark Thump Servo Whine 04_ESM_TDG.wav",
+  "duree_originale": 1.036
+ },
+ "12-immunite": {
+  "piste": "12",
+  "evenements": [
+   "armor"
+  ],
+  "categorie": "spectaculaire",
+  "debut": 0.03,
+  "duree": 1.2,
+  "niveau_dB": -18.9,
+  "crete_dB": -1.5,
+  "octets": 15390,
+  "original": "METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+  "duree_originale": 2.933
+ },
+ "15-broyeuse": {
+  "piste": "15",
+  "evenements": [
+   "burn"
+  ],
+  "categorie": "spectaculaire",
+  "debut": 0.05,
+  "duree": 1.1,
+  "niveau_dB": -18.5,
+  "crete_dB": -6.0,
+  "octets": 16555,
+  "original": "FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+  "duree_originale": 2.484
+ },
+ "17-soin": {
+  "piste": "17",
+  "evenements": [
+   "heal"
+  ],
+  "categorie": "ordinaire",
+  "debut": 0.0,
+  "duree": 0.9,
+  "niveau_dB": -21.0,
+  "crete_dB": -3.8,
+  "octets": 15517,
+  "original": "Button Arp Twinkle.wav",
+  "duree_originale": 1.812
+ },
+ "18-degats": {
+  "piste": "18",
+  "evenements": [
+   "dmg"
+  ],
+  "categorie": "ordinaire",
+  "debut": 0.0,
+  "duree": 0.42,
+  "niveau_dB": -21.0,
+  "crete_dB": -7.1,
+  "octets": 10394,
+  "original": "FGHTImpt_Combat Punch Impact Light Hit Delay Crunchy Vintage Quick Smack 05_ESM_AG.wav",
+  "duree_originale": 1.057
+ },
+ "19-rachat": {
+  "piste": "19",
+  "evenements": [
+   "steal"
+  ],
+  "categorie": "ordinaire",
+  "debut": 0.03,
+  "duree": 0.8,
+  "niveau_dB": -21.0,
+  "crete_dB": -1.6,
+  "octets": 14979,
+  "original": "Ting Coins.wav",
+  "duree_originale": 1.104
+ },
+ "20-influence": {
+  "piste": "20",
+  "evenements": [
+   "mana"
+  ],
+  "categorie": "ordinaire",
+  "debut": 0.03,
+  "duree": 0.95,
+  "niveau_dB": -21.0,
+  "crete_dB": -2.0,
+  "octets": 15519,
+  "original": "DSGNStngr_Power Up Bright Positive Successful Light Saturation Crash Shimmer 05_ESM_AG.wav",
+  "duree_originale": 1.525
+ },
+ "27-declenchement": {
+  "piste": "27",
+  "evenements": [
+   "trig"
+  ],
+  "categorie": "discret",
+  "debut": 0.1,
+  "duree": 0.55,
+  "niveau_dB": -25.0,
+  "crete_dB": -1.8,
+  "octets": 8541,
+  "original": "METLMvmt_  Opening Lid Of Antique Blowtorch_344 Audio_Antique Small Metals.wav",
+  "duree_originale": 1.449
+ },
+ "28-attaque": {
+  "piste": "28",
+  "evenements": [
+   "attack"
+  ],
+  "categorie": "ordinaire",
+  "debut": 0.05,
+  "duree": 0.8,
+  "niveau_dB": -21.0,
+  "crete_dB": -8.4,
+  "octets": 12506,
+  "original": "DSGNStngr_Action Deploy Units Sword Slice Special Move Layered Swish 04_ESM_TDG.wav",
+  "duree_originale": 2.454
+ },
+ "32-transformation": {
+  "piste": "32",
+  "evenements": [
+   "transform"
+  ],
+  "categorie": "spectaculaire",
+  "debut": 0.08,
+  "duree": 1.15,
+  "niveau_dB": -21.9,
+  "crete_dB": -1.5,
+  "octets": 15233,
+  "original": "GAMEMisc_Magic Creation 23_CB Sounddesign_APPlicable Sounds.wav",
+  "duree_originale": 3.186
+ },
+ "34-gel": {
+  "piste": "34",
+  "evenements": [
+   "freeze"
+  ],
+  "categorie": "spectaculaire",
+  "debut": 0.0,
+  "duree": 1.05,
+  "niveau_dB": -18.5,
+  "crete_dB": -7.4,
+  "octets": 17176,
+  "original": "ICEBrk_Skill Freeze Whoosh Break Impact Layered Movement Shatter 03_ESM_TDG.wav",
+  "duree_originale": 2.509
+ },
+ "36-pouvoir": {
+  "piste": "36",
+  "evenements": [
+   "power"
+  ],
+  "categorie": "spectaculaire",
+  "debut": 0.0,
+  "duree": 1.2,
+  "niveau_dB": -18.5,
+  "crete_dB": -3.9,
+  "octets": 14497,
+  "original": "MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
+  "duree_originale": 5.2
+ },
+ "37-recours": {
+  "piste": "37",
+  "evenements": [
+   "shield"
+  ],
+  "categorie": "spectaculaire",
+  "debut": 0.15,
+  "duree": 0.95,
+  "niveau_dB": -20.3,
+  "crete_dB": -1.5,
+  "octets": 14900,
+  "original": "Impact Hit Rapid Chord Reverb.wav",
+  "duree_originale": 3.206
+ }
+}

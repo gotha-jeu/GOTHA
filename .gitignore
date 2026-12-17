@@ -6,3 +6,6 @@ tests/captures/
 Thumbs.db
 __pycache__/
 node_modules/
+
+# Bruitages Sonniss originaux : hors dépôt (licence : pas de redistribution des fichiers bruts)
+sons-sources/
