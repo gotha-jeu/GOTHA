@@ -244,7 +244,61 @@ async def suite_net(b, url):
     return R
 
 
-SUITES = {'solo': suite_solo, 'galerie': suite_galerie, 'local': suite_local, 'net': suite_net}
+async def suite_reprise(b, url):
+    """Rechargement en pleine partie, contre l'IA puis à deux sur le même appareil : la partie reprend à l'identique."""
+    errs = []; R = {}
+    state = "(()=>{const G=window.__T.G;return G?JSON.stringify([G.turn,G.cur,G.p.map(p=>[p.hp,p.armor,p.mana,p.deck.map(c=>c.id),p.hand.map(c=>c.id+c.mod),p.board.map(m=>[m.id,m.atk,m.hp,[...m.kw]])])]):null})()"
+    async def ready(pg):
+        await pg.wait_for_function("window.__T.G && (window.__T.G.over || !document.querySelector('#endBtn').disabled || document.querySelector('#passGo'))", timeout=45000)
+    # Contre l'IA
+    ctx, pg = await new_page(b, 390, 844, errs, 'IA ')
+    await pg.goto(url); await pg.wait_for_timeout(1200)
+    await pg.click('[data-c=ing]'); await pg.click('[data-c=aff]'); await pg.click('#goBtn')
+    for _ in range(3):
+        await ready(pg); await play_turn(pg, attacks=2)
+        if await pg.locator('#endBtn:not([disabled])').count(): await pg.click('#endBtn')
+    await ready(pg); before = await pg.evaluate(state)
+    await pg.reload(); await pg.wait_for_timeout(2000); await ready(pg)
+    R['IA, mon tour'] = await pg.locator('#game').is_visible() and before == await pg.evaluate(state)
+    # Rechargement pendant le tour de l'IA : elle doit le terminer, puis la main revient au joueur
+    await pg.click('#endBtn'); await pg.wait_for_timeout(300); await pg.reload(); await pg.wait_for_timeout(1500)
+    try: await ready(pg); R['IA, son tour'] = await pg.evaluate("window.__T.G.over || window.__T.G.cur===0")
+    except Exception: R['IA, son tour'] = False
+    for _ in range(2):
+        await ready(pg)
+        if await pg.evaluate("window.__T.G.over"): break
+        await play_turn(pg, attacks=2)
+        if await pg.locator('#endBtn:not([disabled])').count(): await pg.click('#endBtn')
+    R['IA, suite'] = await pg.evaluate("window.__T.G.turn")
+    await pg.click('[data-ui=new]'); await pg.wait_for_timeout(500); await pg.reload(); await pg.wait_for_timeout(1500)
+    R['IA, accueil après abandon'] = await pg.locator('#start').is_visible()
+    await ctx.close()
+    # Deux joueurs sur le même appareil
+    ctx, pg = await new_page(b, 390, 844, errs, 'local ')
+    await pg.goto(url); await pg.wait_for_timeout(1200)
+    await pg.click('[data-mode=hot]'); await pg.click('[data-sub=local]')
+    await pg.click('[data-c=art]'); await pg.click('#goBtn'); await pg.click('[data-c=jur]'); await pg.click('#goBtn'); await pg.wait_for_timeout(1200)
+    for _ in range(3):
+        if await pg.locator('#passGo').count(): await pg.click('#passGo'); await pg.wait_for_timeout(500)
+        await play_turn(pg, attacks=1)
+        if await pg.locator('#endBtn:not([disabled])').count(): await pg.click('#endBtn')
+        await pg.wait_for_timeout(1200)
+    before = await pg.evaluate(state)
+    await pg.reload(); await pg.wait_for_timeout(2000)
+    R['local, main cachée'] = await pg.locator('#passGo').count() == 1
+    R['local, identique'] = before == await pg.evaluate(state)
+    await pg.click('#passGo'); await pg.wait_for_timeout(500); await play_turn(pg, attacks=1)
+    if await pg.locator('#endBtn:not([disabled])').count(): await pg.click('#endBtn')
+    await pg.wait_for_timeout(1500)
+    R['local, suite'] = await pg.locator('#passGo').count() == 1
+    await ctx.close()
+    for k, v in R.items():
+        if v is False: errs.append(f'échec : {k}')
+    R['erreurs'] = errs
+    return R
+
+
+SUITES = {'solo': suite_solo, 'galerie': suite_galerie, 'local': suite_local, 'reprise': suite_reprise, 'net': suite_net}
 
 
 async def main(names):

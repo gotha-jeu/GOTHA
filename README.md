@@ -22,7 +22,7 @@ node outils/simulation.js 300          # 300 parties IA contre IA : moteur et é
 node outils/lot01.js && node outils/lot02.js && node outils/extension.js   # cartes, decks de 40, pioche bonus
 node outils/equilibre.js 30            # équilibre des castes, IA contre IA, toutes les paires de decks
 pip install playwright && python3 -m playwright install chromium
-python3 tests/e2e.py                   # solo (320 à 1 440 px), galerie et règles, même appareil, en ligne
+python3 tests/e2e.py                   # solo (320 à 1 440 px), galerie et règles, même appareil, rechargement, en ligne
 ```
 
 ## Organisation
