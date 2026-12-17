@@ -309,7 +309,7 @@ async def suite_collection(b, url):
     await pg.click('[data-fmt=collection]'); await pg.fill('#accName', 'Testeur'); await pg.click('[data-ui=accok]'); await pg.wait_for_timeout(500)
     R['decks de départ'] = await pg.locator('#picks [data-deck]:not(.ko)').count() == 6
     # éditeur : deck de coalition (Politique, Médias, Juriste)
-    await pg.click('#picks [data-ui=coll]'); await pg.click('.dgrid [data-ui=dkedit][data-id="0"]'); await pg.wait_for_timeout(600)
+    await pg.click('#picks [data-ui=coll]'); await pg.click('[data-ui=coll][data-tab=decks]'); await pg.click('.dgrid [data-ui=dkedit][data-id="0"]'); await pg.wait_for_timeout(600)
     for i in ['p1', 'p2', 'p3', 'p4', 'p5', 'm1', 'm2', 'm3', 'm4', 'm5', 'j1', 'j2', 'j3', 'j4', 'j5']:
         for _ in range(3):  # le troisième clic doit être refusé
             el = pg.locator(f'[data-add="{i}"]'); await el.scroll_into_view_if_needed(); await el.click()
@@ -329,6 +329,25 @@ async def suite_collection(b, url):
     R['reprise avec le deck'] = before == await pg.evaluate("window.__T.G && JSON.stringify(window.__T.G.p.map(p=>[p.castes,p.deck.map(c=>c.id)]))")
     await pg.click('[data-ui=new]'); await pg.wait_for_timeout(500)
     R['compte conservé'] = await pg.locator('#picks [data-deck]').count() == 7
+    # paquets, broyeuse, Fonds secrets, missions
+    await pg.evaluate("window.__T.ACC.gagnes = 1")
+    await pg.click('#picks [data-ui=coll]'); await pg.wait_for_timeout(400)
+    before = await pg.evaluate("Object.values(window.__T.ACC.cartes).reduce((a,b)=>a+b,0) + window.__T.ACC.fonds")
+    await pg.click('.packzone [data-ui=pkopen]'); await pg.wait_for_timeout(400)
+    await pg.click('[data-ui=pkall]'); await pg.wait_for_timeout(1500)
+    R['paquet : cinq cartes retournées'] = await pg.locator('.pkc.on').count() == 5
+    after = await pg.evaluate("({n:Object.values(window.__T.ACC.cartes).reduce((a,b)=>a+b,0), f:window.__T.ACC.fonds, p:window.__T.ACC.jour + window.__T.ACC.gagnes})")
+    R['paquet : cartes ou Fonds secrets'] = after['n'] + after['f'] > before and after['p'] == 1
+    await pg.click('.acts [data-ui=coll][data-tab=cartes]'); await pg.click('[data-ui=coll][data-tab=missions]'); await pg.wait_for_timeout(300)
+    R['missions : trois du jour'] = await pg.locator('.mis').first.locator('li').count() == 3
+    await pg.locator('[data-ui=misrr]').first.click(); await pg.wait_for_timeout(200)
+    R['missions : une seule relance'] = await pg.locator('[data-ui=misrr]').count() == 0
+    await pg.evaluate("window.__T.ACC.fonds = 1600")
+    await pg.click('[data-ui=coll][data-tab=cartes]'); await pg.select_option('#cOwn', '0'); await pg.wait_for_timeout(200)
+    await pg.locator('[data-cz]:visible').first.click(); await pg.click('[data-ui=craft]'); await pg.wait_for_timeout(200)
+    R['fabrication'] = await pg.evaluate("window.__T.ACC.fonds < 1600 && !!window.__T.ACC.expl.atelier")
+    await pg.reload(); await pg.wait_for_timeout(1200)
+    R['progression conservée'] = await pg.evaluate("window.__T.ACC.ouverts === 1 && !!window.__T.ACC.expl.atelier && window.__T.ACC.mis.rr")
     # même appareil : deux decks de la collection
     await pg.click('[data-mode=hot]'); await pg.click('[data-sub=local]')
     await pg.locator('#picks [data-deck]').nth(0).click(); await pg.click('#goBtn')

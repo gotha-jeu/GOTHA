@@ -86,6 +86,60 @@ h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.05;margin:0;tex
 #ov .modal.acc{max-width:560px}
 #ov .modal.acc .accl{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--miel);font-weight:600}
 #start .picks .ct.deckt.gerer .band2{height:56px}
+/* Progression : paquets, Fonds secrets, missions (composants existants, en attendant les visuels de la direction artistique) */
+#ov .collection .ctabs{grid-template-columns:repeat(4,1fr);max-width:860px}
+#ov .ctabs .nb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--brass);color:#241600;font:800 14px 'Barlow Condensed';vertical-align:2px}
+#ov .wallet{margin:-6px 48px 10px 0;color:#e3d6bc}
+#ov .wallet b{color:var(--miel)}
+#ov .packs{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;padding:20px 0;align-items:start}
+#ov .packzone{display:grid;justify-items:center;gap:18px}
+#ov .pack{position:relative;width:170px;aspect-ratio:968/1468}
+#ov .pack img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #000a)}
+#ov .pack img:nth-child(1){transform:rotate(-8deg) translateX(-14px)}
+#ov .pack img:nth-child(2){transform:rotate(5deg) translateX(12px)}
+#ov .pack b{position:absolute;right:-10px;bottom:-6px;background:var(--brass);color:#241600;font:800 22px 'Barlow Condensed';padding:2px 12px;border-radius:99px;box-shadow:0 2px 6px #0008}
+#ov .packinfo{color:#e3d6bc;line-height:1.5}
+#ov .tarif{border-collapse:collapse;margin-top:8px}
+#ov .tarif :is(th,td){padding:4px 14px 4px 0;text-align:left}
+#ov .tarif th{color:var(--miel);font-weight:600}
+#ov .tarif img{width:18px;height:18px;vertical-align:-3px}
+#ov .pkopen .pkcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:16px 0 26px}
+#ov .pkc{position:relative;border:0;background:none;padding:0;cursor:pointer;aspect-ratio:968/1468;perspective:900px}
+#ov .pkc .dos,#ov .pkc .face{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transition:transform .45s ease}
+#ov .pkc .dos{object-fit:contain;filter:drop-shadow(0 6px 10px #000a)}
+#ov .pkc .face{transform:rotateY(180deg)}
+#ov .pkc .face .card{width:100%}
+#ov .pkc.on .dos{transform:rotateY(-180deg)}
+#ov .pkc.on .face{transform:none}
+#ov .pkc.rE:not(.on) .dos{filter:drop-shadow(0 0 14px #c77dff)}
+#ov .pkc.rL:not(.on) .dos{filter:drop-shadow(0 0 18px #ffcf5a)}
+#ov .gains,#ov .verdict .gains{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+#ov .gains li{background:#0b1e1a;border:1px solid var(--filet);border-left:4px solid var(--brass);border-radius:8px;padding:6px 10px;color:#f3e6c8;font-size:15px}
+#ov .missions{display:grid;gap:8px;padding:12px 0}
+#ov .missions h3{color:var(--miel);font:700 24px 'Barlow Condensed';margin:10px 0 4px}
+#ov .mis,#ov .expl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+#ov .mis li{display:grid;grid-template-columns:1fr 160px auto auto;gap:6px 14px;align-items:center;background:#081615;border:1px solid var(--filet);border-radius:10px;padding:10px 14px}
+#ov .mis li>div:first-child{display:flex;flex-direction:column;gap:2px}
+#ov .mis .rw{color:var(--miel);font-size:14px}
+#ov .mis .bar{height:10px;border-radius:99px;background:#ffffff14;overflow:hidden}
+#ov .mis .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass2),var(--brass))}
+#ov .mis small{color:#cfd8d2;white-space:nowrap}
+#ov .mis .btn{min-height:36px;padding:2px 12px;font-size:15px}
+#ov .mis li.done,#ov .expl li.done{border-color:#9fe3a866}
+#ov .mis li.done small,#ov .expl li.done small{color:#9fe3a8}
+#ov .expl{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+#ov .expl li{display:flex;flex-direction:column;gap:2px;background:#081615;border:1px solid var(--filet);border-radius:10px;padding:10px 14px;color:#e3d6bc}
+#ov .expl li b{color:var(--ivoire)}
+#ov .expl li:not(.done){opacity:.85}
+#ov .zoom .eco{color:#e3d6bc;margin:10px 0 0}
+#ov .zoom .eco b{color:var(--miel)}
+@media(max-width:760px){
+ #ov .collection .ctabs{grid-template-columns:1fr 1fr;margin-right:0}
+ #ov .packs{grid-template-columns:1fr;gap:16px}
+ #ov .pkopen .pkcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ #ov .mis li{grid-template-columns:1fr auto;padding:10px}
+ #ov .mis .bar{grid-column:1/-1}
+}
 @media(max-width:760px){
  #ov .collection .tools input[type=search]{flex:1 1 100%;max-width:none;width:100%}
  #ov .deckedit .edgrid{grid-template-columns:1fr;gap:6px}
@@ -1928,7 +1982,7 @@ function dmg(t, n){
 function heal(t, n){ const v = Math.max(0, Math.min(n, t.max - t.hp)); if (!v) return; t.hp += v; ev('heal', {k:key(t), n:v, l:lbl(t)}); }
 function buff(m, a, h){ m.atk += a; m.hp += h; m.max += h; ev('buff', {k:key(m), a, h, src:G.src, l:m.d.n}); }
 function debuff(m, a){ m.atk = Math.max(0, m.atk - a); ev('debuff', {k:key(m), a, src:G.src, l:m.d.n}); }
-function frz(m){ if (!m) return; m.frozen = 1; ev('freeze', {k:key(m), src:G.src, l:m.d.n}); }
+function frz(m){ if (!m) return; m.frozen = 1; ev('freeze', {k:key(m), src:G.src, l:m.d.n, p:m.owner.i}); }
 function kill(m){ if (!m) return; m.hp = -999; ev('kill', {k:key(m), src:G.src, l:m.d.n}); }
 function give(m, kw){ if (!m) return; m.kw.add(kw); ev('kw', {k:key(m), kw, l:m.d.n}); }
 function strip(m){ if (!m) return; m.kw.delete('shield'); m.kw.delete('taunt'); ev('strip', {k:key(m), src:G.src, l:m.d.n}); }
@@ -1969,7 +2023,7 @@ function deaths(){
       const dead = p.board.filter(m => m.hp <= 0);
       if (!dead.length) continue;
       any = true;
-      for (const m of dead) ev('die', {k:key(m), l:m.d.n});
+      for (const m of dead) ev('die', {k:key(m), l:m.d.n, p:p.i});
       p.board = p.board.filter(m => m.hp > 0);
       for (const m of dead){ log(`${m.d.n} quitte ses fonctions.`); if (m.d.death){ G.src = hk(p); ev('trig', {d:m.d, why:'Pot de départ', k:hk(p)}); m.d.death(p, m); } }
     }
@@ -2027,7 +2081,7 @@ function endTurnCore(){
   for (const m of p.board) if (m.frozen > 0) m.frozen--;
   if (!G.over) startTurn(opp(p));
 }
-async function doAct(fn){ G.rec = HEADLESS ? null : []; try { fn(); } finally { const r = G.rec; G.rec = null; if (r && G.net === 'host') netSendState(r); if (r && !G.net) locSave(); if (r) await playEvents(r); } }
+async function doAct(fn){ G.rec = HEADLESS ? null : []; const who = G.cur; try { fn(); } finally { const r = G.rec; G.rec = null; if (r) trackRecs(r, who); if (r && G.net === 'host') netSendState(r); if (r && !G.net) locSave(); if (r) await playEvents(r); } }
 async function endTurn(){
   if (G.over) return;
   LOCK = true; SEL = null; G.insp = null;
@@ -2092,11 +2146,12 @@ async function aiTurn(){
 /* ---------- PARTIE ---------- */
 function randomCastes(){ const ks = shuffle(Object.keys(CASTES).filter(k => k !== 'neu')); return Math.random() < .5 ? [ks[0]] : [ks[0], ks[1]]; }
 let LAST = null;
+let GID = 0;
 function newGame(mine, theirs, o = {}){
   if(!HEADLESS) document.getElementById('gothaFX')?.replaceChildren();
   UID = 0; SEL = null; LOCK = false;
-  G = {p:[], cur:0, log:[], over:false, turn:0, insp:null, winner:null, rec:null, src:null, hot:!!o.hot, net:o.net || null, view:0};
-  LAST = {mine, theirs, o};
+  G = {p:[], cur:0, log:[], over:false, turn:0, insp:null, winner:null, rec:null, src:null, hot:!!o.hot, net:o.net || null, view:0, gid:Date.now().toString(36) + '-' + (++GID)};
+  LAST = {mine, theirs, o}; if (!HEADLESS) GAINS = GAINS.slice(-20);
   const nm = o.names || ['Vous', 'L’adversaire'], dk = o.decks || [];
   if (dk[0]) mine = deckCastes(dk[0], mine && mine[0]);
   if (dk[1]) theirs = deckCastes(dk[1], theirs && theirs[0]);
@@ -2124,6 +2179,7 @@ function passScreen(i){
 function finish(){
   render();
   if (HEADLESS){ if (globalThis.ONEND) globalThis.ONEND(G); return; }
+  trackEnd(); const gains = gainsHTML();
   const w = G.winner;
   const WIN = ['La séance est levée, et vous avec : direction les sommets.', 'Votre réseau a tenu. Le leur cherche déjà un pantouflage.', 'Victoire nette. Les éditorialistes parlent déjà de « méthode ».'];
   const LOSE = ['Vous êtes grillé. Un poste d’ambassadeur vous attend quelque part.', 'Défaite. Officiellement, vous « prenez du recul ».', 'La Crédibilité est à zéro. Le livre de souvenirs sort à la rentrée.'];
@@ -2131,7 +2187,7 @@ function finish(){
   setTimeout(() => { sfx(w === null ? 'die' : (G.hot && !G.net) || w === ME() ? 'win' : 'lose'); openOv(`<div class="modal end verdict" role="dialog" aria-modal="true" aria-labelledby="verdictTitle">
 <small>Fin de séance</small><h2 id="verdictTitle">${h}</h2>
 <div class="duel">${G.p.map(p=>`<div class="camp ${w===p?'laureat':''}"><div class="portrait">${art(HD(p.castes[0]),'thumb')}</div><strong>${esc(p.name)}</strong><span>${p.castes.map(k=>CASTES[k].n).join(' · ')}</span></div>`).join('')}
-<div class="bilan"><b>${Math.max(0,G.p[0].hp)} – ${Math.max(0,G.p[1].hp)}</b>Crédibilité</div></div><p>${t}</p><div class="acts" style="justify-content:center"><button class="btn gold" data-ui="again">Revanche</button><button class="btn" data-ui="new">${G.net ? 'Quitter la partie' : 'Changer de caste'}</button></div></div>`); }, 500);
+<div class="bilan"><b>${Math.max(0,G.p[0].hp)} – ${Math.max(0,G.p[1].hp)}</b>Crédibilité</div></div><p>${t}</p>${gains}<div class="acts" style="justify-content:center"><button class="btn gold" data-ui="again">Revanche</button><button class="btn" data-ui="new">${G.net ? 'Quitter la partie' : LAST.o.decks && LAST.o.decks.some(Boolean) ? 'Changer de deck' : 'Changer de caste'}</button></div></div>`); }, 500);
 }
 
 /* ---------- RENDU ---------- */
@@ -2693,14 +2749,14 @@ function locResume(sv){
 }
 function serGame(){
   const sc = c => ({uid:c.uid, id:c.id, mod:c.mod});
-  return {cur:G.cur, over:G.over, turn:G.turn, log:G.log, hot:G.hot, view:G.view, w:G.winner ? G.winner.i : -1, p:G.p.map(p => {
+  return {cur:G.cur, over:G.over, turn:G.turn, log:G.log, hot:G.hot, view:G.view, gid:G.gid, w:G.winner ? G.winner.i : -1, p:G.p.map(p => {
     const o = {}; for (const k in p) if (!['deck', 'hand', 'board'].includes(k)) o[k] = p[k];
     o.deck = p.deck.map(sc); o.hand = p.hand.map(sc);
     o.board = p.board.map(m => { const x = {}; for (const k in m) if (k !== 'd' && k !== 'owner') x[k] = m[k]; x.kw = [...m.kw]; return x; });
     return o; })};
 }
 function deGame(s, net){
-  G = {p:[], cur:s.cur, log:s.log || [], over:s.over, turn:s.turn, insp:null, winner:null, rec:null, src:null, hot:!!s.hot && !net, net, view:net ? 0 : s.view || 0};
+  G = {p:[], cur:s.cur, log:s.log || [], over:s.over, turn:s.turn, insp:null, winner:null, rec:null, src:null, hot:!!s.hot && !net, net, view:net ? 0 : s.view || 0, gid:s.gid};
   G.p = s.p.map(P => { const p = {...P, deck:P.deck.map(deCard), hand:P.hand.map(deCard)};
     p.board = P.board.map(b => ({...b, d:CARDS[b.id], owner:p, kw:new Set(b.kw)})); return p; });
   G.winner = s.w >= 0 ? G.p[s.w] : null;
@@ -2708,7 +2764,7 @@ function deGame(s, net){
 /* sérialisation : l'hôte décrit l'état vu par l'invité (main de l'hôte cachée) */
 const serCard = c => ({uid:c.uid, id:c.id, mod:c.mod});
 function serFull(v){
-  return {cur:G.cur, over:G.over, turn:G.turn, w:G.winner ? G.winner.i : (G.over ? -1 : null), log:G.log.slice(0, 40),
+  return {cur:G.cur, over:G.over, turn:G.turn, gid:G.gid, w:G.winner ? G.winner.i : (G.over ? -1 : null), log:G.log.slice(0, 40),
     p:G.p.map(p => ({i:p.i, name:p.name, castes:p.castes, hp:p.hp, max:p.max, armor:p.armor, mana:p.mana, maxMana:p.maxMana, deck:p.deck.length, hand:p.i === v ? p.hand.map(serCard) : p.hand.length,
       board:p.board.map(m => ({uid:m.uid, id:m.id, atk:m.atk, hp:m.hp, max:m.max, kw:[...m.kw], frozen:m.frozen, sleep:m.sleep, left:m.left})), powerUsed:p.powerUsed, scandal:p.scandal, fat:p.fat}))};
 }
@@ -2728,7 +2784,7 @@ function deSnap(s){
 const deEvent = e => ({...e, d:defOf(e.d), s:deSnap(e.s)});
 function applyFull(st){
   const keepInsp = G && G.insp && G.insp.d && !G.insp.m ? G.insp : null;
-  G = {p:[], cur:st.cur, log:st.log || [], over:st.over, turn:st.turn, insp:keepInsp, winner:null, rec:null, src:null, hot:false, net:'guest', view:1};
+  G = {p:[], cur:st.cur, log:st.log || [], over:st.over, turn:st.turn, insp:keepInsp, winner:null, rec:null, src:null, hot:false, net:'guest', view:1, gid:st.gid};
   G.p = st.p.map(P => {
     const p = {i:P.i, name:P.name, castes:P.castes, ai:false, hp:P.hp, max:P.max, armor:P.armor, mana:P.mana, maxMana:P.maxMana, deck:new Array(P.deck).fill(0),
       hand:Array.isArray(P.hand) ? P.hand.map(deCard) : ghostHand(P.hand), board:[], powerUsed:P.powerUsed, scandal:P.scandal, fat:P.fat};
@@ -2787,7 +2843,7 @@ async function guestApply(m){
     return;
   }
   LOCK = true;
-  if (!gap && m.ev && m.ev.length){ try { await playEvents(m.ev.map(deEvent)); } catch (e) { console.error(e); } }
+  if (!gap && m.ev && m.ev.length){ try { const L = m.ev.map(deEvent); trackRecs(L, G.cur); await playEvents(L); } catch (e) { console.error(e); } }
   applyFull(m.st); LOCK = !!NET.pending; render();
   if (G.over) finish();
 }
@@ -2799,7 +2855,8 @@ const ACC_KEY = 'gotha-compte';
 const BASE_SET = 'p1 p2 p3 p4 p5 p6 p7 p8 pL1 pL2 i1 i2 i3 i4 i5 i6 i7 i8 iL1 iL2 a1 a2 a3 a4 a5 a6 a7 a8 aL1 aL2 f1 f2 f3 f4 f5 f6 f7 f8 fL1 fL2 j1 j2 j3 j4 j5 j6 j7 j8 jL1 jL2 m1 m2 m3 m4 m5 m6 m7 m8 mL1 mL2 n1 n2 n3 n4 n5 n6 n7 b1 b2 x1 x2 x3 x4 x8 x9 x11 x12 x13'.split(' ');
 let ACC = null, FORMAT = 'libre', DPICKS = [null, null], ED = null, COLLTAB = 'decks';
 function accLoad(){
-  try { const o = JSON.parse(localStorage.getItem(ACC_KEY) || 'null'); ACC = o && o.v === 1 && o.pseudo && o.cartes && Array.isArray(o.decks) ? o : null; } catch (e) { ACC = null; }
+  try { const o = JSON.parse(localStorage.getItem(ACC_KEY) || 'null'); ACC = o && o.v === 1 && o.pseudo && o.cartes && Array.isArray(o.decks) ? accDefaults(o) : null; } catch (e) { ACC = null; }
+  dailyTick();
   FORMAT = ACC ? 'collection' : 'libre';
   try { if (ACC && localStorage.getItem('pv-format') === 'libre') FORMAT = 'libre'; } catch (e) {}
 }
@@ -2812,9 +2869,9 @@ function starterDeck(k){
 }
 function accCreate(pseudo){
   const cartes = {}; for (const id of BASE_SET) cartes[id] = maxCopies(CARDS[id]);
-  ACC = {v:1, pseudo, cree:Date.now(), cartes, decks:[], nid:1};
+  ACC = accDefaults({v:1, pseudo, cree:Date.now(), cartes, decks:[], nid:1});
   for (const k of Object.keys(CASTES).filter(k => k !== 'neu')) ACC.decks.push({id:ACC.nid++, nom:CASTES[k].n + ' · départ', main:k, cartes:starterDeck(k)});
-  accSave();
+  accSave(); dailyTick();
 }
 /* Contre l'IA, en mode Collection : un deck de départ d'une caste tirée au hasard, pour partir à armes égales. */
 const aiCaste = () => rnd(Object.keys(CASTES).filter(k => k !== 'neu'));
@@ -2843,7 +2900,7 @@ function collPicks(local, net){
   const i = local ? STEP : 0, sel = DPICKS[i];
   $('#pickTitle').textContent = (local ? pname(STEP) + ' : ' : '') + 'Choisissez un deck';
   $('#picks').innerHTML = ACC.decks.map(dk => deckTile(dk, {on:dk.id === sel, attr:`data-deck="${dk.id}"`})).join('')
-    + `<button class="ct deckt gerer" data-ui="coll"><div class="band2"><h3>Gérer ma collection</h3></div><div class="bd">Créez et modifiez vos decks, parcourez vos cartes.</div></button>`;
+    + `<button class="ct deckt gerer" data-ui="coll" ${packsLeft() ? 'data-tab="paquets"' : ''}><div class="band2"><h3>Gérer ma collection</h3></div><div class="bd">${packsLeft() ? `<span class="chip">${packsLeft()} paquet${packsLeft() > 1 ? 's' : ''} à ouvrir</span> ` : ''}Decks, cartes, paquets et missions.</div></button>`;
   const dk = deckOf(sel), inf = dk && deckInfo(dk), b = $('#goBtn');
   b.disabled = !inf || !inf.ok || (net && ROLE === 'join' && codeVal().length !== 5);
   let txt = !dk ? 'Sélectionnez un de vos decks.' : !inf.ok ? `<b>${esc(dk.nom)}</b> n’est pas jouable : ${esc(inf.errs[0])}`
@@ -2855,7 +2912,8 @@ function collPicks(local, net){
 function fmtRender(){
   document.querySelectorAll('#fmtBar .mbtn').forEach(b => b.classList.toggle('on', b.dataset.fmt === FORMAT));
   $('#fmtColl').textContent = ACC ? 'Ma collection' : 'Créer un compte';
-  $('#fmtCollS').textContent = ACC ? `${ACC.pseudo} · vos cartes, vos decks` : 'Pour collectionner des cartes';
+  if (ACC) dailyTick();
+  $('#fmtCollS').textContent = ACC ? `${ACC.pseudo} · ` + (packsLeft() ? `${packsLeft()} paquet${packsLeft() > 1 ? 's' : ''} à ouvrir` : 'vos cartes, vos decks') : 'Pour collectionner des cartes';
 }
 /* fenêtres : compte, collection, éditeur */
 function accOpen(){
@@ -2890,21 +2948,230 @@ function shelfFilter(){
 function shelfWire(){ ['#cFind', '#cFam', '#cOwn'].forEach(s => { const el = $(s); if (el) el[s === '#cFind' ? 'oninput' : 'onchange'] = shelfFilter; }); shelfFilter(); }
 function collOpen(tab){
   if (!ACC){ accOpen(); return; }
-  COLLTAB = tab || COLLTAB;
-  const groups = COLL_GROUPS(), all = groups.flatMap(([, l]) => l), have = all.filter(d => owned(d.id)).length;
-  const tabs = `<nav class="ctabs" aria-label="Collection"><button data-ui="coll" data-tab="decks" aria-pressed="${COLLTAB === 'decks'}">Mes decks (${ACC.decks.length})</button><button data-ui="coll" data-tab="cartes" aria-pressed="${COLLTAB === 'cartes'}">Mes cartes (${have}/${all.length})</button></nav>`;
+  COLLTAB = tab || COLLTAB; dailyTick();
+  const groups = COLL_GROUPS(), all = groups.flatMap(([, l]) => l), have = all.filter(d => owned(d.id)).length, np = packsLeft(), nm = ACC.mis.l.filter(m => !m.ok).length;
+  const tabs = `<nav class="ctabs" aria-label="Collection"><button data-ui="coll" data-tab="decks" aria-pressed="${COLLTAB === 'decks'}">Mes decks (${ACC.decks.length})</button><button data-ui="coll" data-tab="cartes" aria-pressed="${COLLTAB === 'cartes'}">Mes cartes (${have}/${all.length})</button><button data-ui="coll" data-tab="paquets" aria-pressed="${COLLTAB === 'paquets'}">Paquets${np ? ` <span class="nb">${np}</span>` : ''}</button><button data-ui="coll" data-tab="missions" aria-pressed="${COLLTAB === 'missions'}">Missions${nm ? ` <span class="nb">${nm}</span>` : ''}</button></nav>`;
   let body;
-  if (COLLTAB === 'cartes'){
+  if (COLLTAB === 'paquets') body = packsBody();
+  else if (COLLTAB === 'missions') body = missionsBody();
+  else if (COLLTAB === 'cartes'){
     body = groups.map(([label, list], i) => `<section class="family" data-group="${i}"><h3>${label}</h3><div class="gal">${list.sort((a, b) => a.cost - b.cost).map(d => {
       const n = owned(d.id); return withBadge(cardHTML(d, {cls:n ? '' : 'miss', attr:`data-fid="${d.id}" data-cz="${d.id}" role="button" tabindex="0" aria-label="${esc(d.n)}, ${n ? n + ' possédée' + (n > 1 ? 's' : '') : 'manquante'}"`}), n ? '×' + n : 'Manquante', n ? '' : 'non'); }).join('')}</div></section>`).join('');
   } else {
     body = `<div class="dgrid">${ACC.decks.map(dk => deckTile(dk, {tag:'div', tools:`<div class="dtools"><button class="btn" data-ui="dkedit" data-id="${dk.id}">Modifier</button><button class="btn" data-ui="dkcopy" data-id="${dk.id}">Dupliquer</button><button class="btn" data-ui="dkdel" data-id="${dk.id}">Supprimer</button></div>`})).join('')}
       <button class="ct deckt gerer" data-ui="dkedit" data-id="0"><div class="band2"><h3>Nouveau deck</h3></div><div class="bd">De 30 à 40 cartes, autant de castes que vous voulez.</div></button></div>`;
   }
-  openOv(`<div class="modal wide collection mine" role="dialog" aria-label="Ma collection"><div class="shelf"><h2>Ma collection · ${esc(ACC.pseudo)}</h2>${tabs}${COLLTAB === 'cartes' ? shelfTools(true) : ''}</div>${body}
+  openOv(`<div class="modal wide collection mine" role="dialog" aria-label="Ma collection"><div class="shelf"><h2>Ma collection · ${esc(ACC.pseudo)}</h2><p class="wallet"><b>${fsTxt(ACC.fonds)}</b> · ${np} paquet${np > 1 ? 's' : ''} à ouvrir</p>${tabs}${COLLTAB === 'cartes' ? shelfTools(true) : ''}</div>${body}
     <div class="acts"><button class="btn" data-ui="accdel">Supprimer mon compte</button><button class="btn gold" data-ui="collclose">Fermer</button></div></div>`);
   if (COLLTAB === 'cartes') shelfWire();
 }
+/* ---------- PROGRESSION : paquets, broyeuse, Fonds secrets, missions, exploits, défis ---------- */
+/* Paquets gratuits uniquement : un par jour (cumulable jusqu'à trois), plus ceux des exploits et des paliers de défis.
+   Cinq cartes tirées parmi les cartes des lots (hors édition de base). Les exemplaires au-delà du maximum jouable partent
+   à la broyeuse et rapportent des Fonds secrets, qui servent à fabriquer les cartes manquantes. */
+const PACK_N = 5, PITY = 30, DAILY_MAX = 3;
+const RATES = [['L', .02], ['E', .06], ['R', .22], ['C', .70]];
+const DISSOLVE = {C:5, R:20, E:100, L:400}, CRAFT = {C:40, R:100, E:400, L:1600};
+const RNAME = {C:'commune', R:'rare', E:'épique', L:'légendaire'};
+const packPool = () => Object.values(CARDS).filter(d => !d.tok && d.id !== 'n0' && !d.id.startsWith('t_') && !BASE_SET.includes(d.id));
+const fsTxt = n => n.toLocaleString('fr-FR') + ' Fonds secrets';
+const packsLeft = () => ACC ? (ACC.jour || 0) + (ACC.gagnes || 0) : 0;
+const dayKey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dayNum = k => Math.round(new Date(k + 'T12:00:00').getTime() / 864e5);
+function accDefaults(a){
+  for (const [k, v] of [['fonds', 0], ['jour', 0], ['gagnes', 0], ['pity', 0], ['ouverts', 0], ['quot', null], ['mis', null]]) if (!(k in a)) a[k] = v;
+  for (const k of ['stats', 'expl', 'paliers']) if (!a[k] || typeof a[k] !== 'object') a[k] = {};
+  if (!Array.isArray(a.vu)) a.vu = [];
+  return a;
+}
+/* Le paquet du jour et les missions se renouvellent au changement de date locale. */
+function dailyTick(now = Date.now()){
+  if (!ACC) return false;
+  const today = dayKey(now); let ch = false;
+  if (ACC.quot !== today){
+    const days = ACC.quot ? Math.max(0, dayNum(today) - dayNum(ACC.quot)) : 1;
+    ACC.jour = Math.min(DAILY_MAX, (ACC.jour || 0) + days); ACC.quot = today; ch = true;
+  }
+  if (!ACC.mis || ACC.mis.jour !== today){ ACC.mis = {jour:today, rr:false, l:drawMissions([])}; ch = true; }
+  if (ch) accSave();
+  return ch;
+}
+/* tirage d'un paquet : raretés indépendantes, au moins une rare, légendaire garantie au 30e paquet sans légendaire */
+function rollRarity(){ let x = Math.random(); for (const [r, p] of RATES){ if (x < p) return r; x -= p; } return 'C'; }
+function packRoll(pity){
+  const rs = Array.from({length:PACK_N}, rollRarity);
+  if (rs.every(r => r === 'C')) rs[PACK_N - 1] = 'R';
+  if (!rs.includes('L') && pity + 1 >= PITY) rs[PACK_N - 1] = 'L';
+  return rs;
+}
+function packOpen(){
+  if (!ACC || !packsLeft()) return null;
+  if (ACC.jour > 0) ACC.jour--; else ACC.gagnes--;
+  const pool = packPool(), rs = packRoll(ACC.pity || 0), out = [];
+  for (const r of rs){
+    const all = pool.filter(d => d.r === r);
+    // épiques et légendaires : on évite d'abord les cartes déjà complètes
+    const fresh = r === 'E' || r === 'L' ? all.filter(d => owned(d.id) < maxCopies(d)) : [];
+    const d = rnd(fresh.length ? fresh : all), had = owned(d.id);
+    if (had < maxCopies(d)){ ACC.cartes[d.id] = had + 1; out.push({id:d.id, neuf:!had}); }
+    else { ACC.fonds += DISSOLVE[r]; out.push({id:d.id, broye:DISSOLVE[r]}); }
+  }
+  ACC.pity = rs.includes('L') ? 0 : (ACC.pity || 0) + 1; ACC.ouverts = (ACC.ouverts || 0) + 1;
+  if (rs.includes('L')) exploit('legende');
+  accSave();
+  return out;
+}
+const canDissolve = id => ACC && !BASE_SET.includes(id) && owned(id) > 0;
+const canCraft = id => ACC && !BASE_SET.includes(id) && owned(id) < maxCopies(CARDS[id]) && ACC.fonds >= CRAFT[CARDS[id].r];
+function dissolve(id){
+  if (!canDissolve(id)) return false;
+  const d = CARDS[id]; ACC.cartes[id]--; if (!ACC.cartes[id]) delete ACC.cartes[id];
+  ACC.fonds += DISSOLVE[d.r]; bump('dissous_' + d.r, 1); accSave(); return true;
+}
+function craft(id){
+  if (!canCraft(id)) return false;
+  const d = CARDS[id]; ACC.fonds -= CRAFT[d.r]; ACC.cartes[id] = owned(id) + 1; exploit('atelier'); accSave(); return true;
+}
+const decksUsing = id => ACC ? ACC.decks.filter(dk => dk.cartes.includes(id)).length : 0;
+
+/* missions du jour (Fonds secrets), exploits (un paquet chacun, une seule fois), défis cumulés (un paquet par palier) */
+const MISSIONS = [
+  {id:'win2', s:'victoires', g:2, f:100, t:'Remporter 2 parties'},
+  {id:'play3', s:'parties', g:3, f:50, t:'Jouer 3 parties jusqu’au bout'},
+  {id:'dmg60', s:'dmg', g:60, f:60, t:'Infliger 60 dégâts à la Crédibilité adverse'},
+  {id:'kill10', s:'kills', g:10, f:60, t:'Pousser 10 collaborateurs adverses vers la sortie'},
+  {id:'frz6', s:'frz', g:6, f:60, t:'Geler 6 collaborateurs adverses'},
+  {id:'act8', s:'actions', g:8, f:50, t:'Jouer 8 Actions'},
+  {id:'pow6', s:'pouvoir', g:6, f:50, t:'Utiliser 6 fois votre pouvoir de caste'},
+  {id:'vcoal', s:'v_coal', g:1, f:80, t:'Gagner avec un gouvernement de coalition (3 castes ou plus)'},
+  {id:'vmono', s:'v_mono', g:1, f:60, t:'Gagner avec un deck d’une seule caste'},
+  ...['pol', 'ing', 'art', 'aff', 'jur', 'med'].map(k => ({id:'c_' + k, s:'c_' + k, g:12, f:60, caste:1, t:`Jouer 12 cartes ${CASTES[k].n}`})),
+];
+const EXPLOITS = [
+  {id:'double', n:'Coup double', t:'Pousser deux collaborateurs adverses vers la sortie en une seule action.'},
+  {id:'menage', n:'Grand ménage', t:'En pousser quatre vers la sortie en une seule action.'},
+  {id:'ascension', n:'Sans une égratignure', t:'Gagner avec 25 de Crédibilité ou plus.'},
+  {id:'extremis', n:'In extremis', t:'Gagner avec 3 de Crédibilité ou moins.'},
+  {id:'blitz', n:'Dissolution express', t:'Gagner en 8 tours personnels ou moins.'},
+  {id:'coalition', n:'Union nationale', t:'Gagner avec un deck de trois castes ou plus.'},
+  {id:'mono', n:'Ligne du parti', t:'Gagner avec un deck d’une seule caste.'},
+  {id:'reseau', n:'Débat public', t:'Gagner une partie en ligne.'},
+  {id:'recyclage', n:'Recyclage', t:'Dissoudre deux cartes rares.'},
+  {id:'atelier', n:'Fait maison', t:'Fabriquer une carte avec les Fonds secrets.'},
+  {id:'legende', n:'Consécration', t:'Obtenir une carte légendaire dans un paquet.'},
+];
+const DEFIS = [
+  {s:'dmg', n:'Dégâts à la Crédibilité adverse', p:[400, 1000, 2500, 5000]},
+  {s:'frz', n:'Collaborateurs adverses gelés', p:[20, 60, 150]},
+  {s:'kills', n:'Collaborateurs adverses poussés vers la sortie', p:[50, 150, 400]},
+  {s:'victoires', n:'Victoires', p:[5, 20, 50, 100]},
+];
+let GAINS = [];
+function drawMissions(keep){
+  const l = [...keep];
+  while (l.length < 3){
+    const ids = new Set(l.map(m => m.id)), cast = l.some(m => MISSIONS.find(x => x.id === m.id).caste);
+    const c = MISSIONS.filter(m => !ids.has(m.id) && !(cast && m.caste) && !(keep.rejet === m.id));
+    l.push({id:rnd(c).id, n:0, ok:false});
+  }
+  return l;
+}
+function missionReroll(i){
+  const m = ACC && ACC.mis && ACC.mis.l[i];
+  if (!m || m.ok || ACC.mis.rr) return false;
+  const keep = ACC.mis.l.filter((_, j) => j !== i); keep.rejet = m.id;
+  const nl = drawMissions(keep); ACC.mis.l.splice(i, 1, nl[2]); ACC.mis.rr = true; accSave(); return true;
+}
+function award(txt){ GAINS.push({g:G && G.gid, t:txt}); if (G && !G.over && !HEADLESS) toast(txt); }
+function exploit(id){
+  if (!ACC || ACC.expl[id]) return;
+  const x = EXPLOITS.find(e => e.id === id); if (!x) return;
+  ACC.expl[id] = Date.now(); ACC.gagnes = (ACC.gagnes || 0) + 1; award(`Exploit « ${x.n} » : un paquet`);
+}
+function bump(s, n){
+  if (!ACC || !n) return;
+  const before = ACC.stats[s] || 0; ACC.stats[s] = before + n;
+  if (ACC.mis) for (const m of ACC.mis.l){ const def = MISSIONS.find(x => x.id === m.id);
+    if (def && def.s === s && !m.ok){ m.n = Math.min(def.g, m.n + n); if (m.n >= def.g){ m.ok = true; ACC.fonds += def.f; award(`Mission accomplie : ${def.t} (+${fsTxt(def.f)})`); } } }
+  const df = DEFIS.find(d => d.s === s);
+  if (df){ let t = ACC.paliers[s] || 0; while (t < df.p.length && ACC.stats[s] >= df.p[t]){ t++; ACC.gagnes = (ACC.gagnes || 0) + 1; award(`Défi « ${df.n} », palier ${t} : un paquet`); } ACC.paliers[s] = t; }
+  if (s === 'dissous_R' && ACC.stats[s] >= 2) exploit('recyclage');
+}
+/* suivi en partie : contre l'IA et en ligne, jamais à deux sur le même appareil */
+const trackOn = () => !!(ACC && G && !HEADLESS && !(G.hot && !G.net) && G.gid);
+const meIdx = () => G.net ? ME().i : 0;
+function trackRecs(L, who){
+  if (!trackOn() || !L || !L.length) return;
+  const me = meIdx(), foe = 1 - me; let kills = 0;
+  for (const e of L){
+    if (e.type === 'dmg' && e.k === 'h' + foe) bump('dmg', e.n || 0);
+    else if (e.type === 'die' && e.p === foe){ bump('kills', 1); if (who === me) kills++; }
+    else if (e.type === 'freeze' && e.p === foe) bump('frz', 1);
+    else if (e.type === 'cast' && e.p === me && e.d){ bump('cartes', 1); if (e.d.t === 's') bump('actions', 1); for (const k of castesOf(e.d)) if (k !== 'neu') bump('c_' + k, 1); }
+    else if (e.type === 'power' && e.p === me) bump('pouvoir', 1);
+  }
+  if (kills >= 2) exploit('double');
+  if (kills >= 4) exploit('menage');
+  accSave();
+}
+function trackEnd(){
+  if (!trackOn() || ACC.vu.includes(G.gid)) return;
+  ACC.vu = [G.gid, ...ACC.vu].slice(0, 30);
+  const me = G.p[meIdx()], win = G.winner === me, ks = me.castes.length;
+  bump('parties', 1);
+  if (win){
+    bump('victoires', 1); if (ks >= 3) bump('v_coal', 1); if (ks === 1) bump('v_mono', 1);
+    if (me.hp >= 25) exploit('ascension');
+    if (me.hp <= 3) exploit('extremis');
+    if (Math.ceil(G.turn / 2) <= 8) exploit('blitz');
+    if (ks >= 3) exploit('coalition');
+    if (ks === 1) exploit('mono');
+    if (G.net) exploit('reseau');
+  }
+  accSave();
+}
+function gainsHTML(){
+  const l = G ? GAINS.filter(x => x.g === G.gid) : [];
+  return l.length ? `<ul class="gains" aria-label="Gains de la partie">${l.map(x => `<li>${esc(x.t)}</li>`).join('')}</ul>` : '';
+}
+
+/* écrans : paquets, ouverture, missions */
+const packArt = (n = '') => `<div class="pack" aria-hidden="true"><img src="img/ui/dos.webp" alt=""><img src="img/ui/dos.webp" alt=""><img src="img/ui/dos.webp" alt="">${n ? `<b>${n}</b>` : ''}</div>`;
+function packsBody(){
+  const n = packsLeft(), left = PITY - (ACC.pity || 0);
+  return `<div class="packs"><div class="packzone">${packArt(n ? '×' + n : '')}
+    <button class="btn gold" data-ui="pkopen" ${n ? '' : 'disabled'}>${n ? 'Ouvrir un paquet' : 'Aucun paquet à ouvrir'}</button></div>
+    <div class="packinfo"><p><b>${n ? n + (n > 1 ? ' paquets' : ' paquet') + ' à ouvrir.' : 'Plus de paquet pour aujourd’hui.'}</b> ${ACC.jour >= DAILY_MAX ? 'Votre réserve de paquets du jour est pleine : ouvrez-en un pour qu’elle se remplisse à nouveau.' : 'Un nouveau paquet gratuit arrive chaque jour, cumulable jusqu’à trois.'} Les exploits et les paliers de défis en rapportent d’autres.</p>
+    <p>Chaque paquet contient ${PACK_N} cartes des lots, dont au moins une rare. Une légendaire est garantie au plus tard ${left <= 1 ? 'dans le prochain paquet' : `d’ici ${left} paquets`}.</p>
+    <p>Les exemplaires en trop (plus de deux, ou plus d’une légendaire) passent à la <b>broyeuse</b> et deviennent des <b>Fonds secrets</b>. Ceux-ci servent à fabriquer les cartes qui vous manquent, depuis l’onglet « Mes cartes ».</p>
+    <table class="tarif"><tr><th></th><th>Broyeuse</th><th>Fabrication</th></tr>${['C', 'R', 'E', 'L'].map(r => `<tr><td><img src="img/ui/gemme-${r}.webp" alt=""> ${RNAME[r][0].toUpperCase() + RNAME[r].slice(1)}</td><td>+${DISSOLVE[r]}</td><td>${CRAFT[r]}</td></tr>`).join('')}</table></div></div>`;
+}
+function missionsBody(){
+  const mis = ACC.mis.l.map((m, i) => { const d = MISSIONS.find(x => x.id === m.id);
+    return `<li class="${m.ok ? 'done' : ''}"><div><b>${esc(d.t)}</b><span class="rw">+${fsTxt(d.f)}</span></div><div class="bar"><i style="width:${Math.round(100 * m.n / d.g)}%"></i></div><small>${m.ok ? 'Accomplie' : m.n + ' / ' + d.g}</small>${!m.ok && !ACC.mis.rr ? `<button class="btn" data-ui="misrr" data-i="${i}">Changer</button>` : ''}</li>`; }).join('');
+  const ex = EXPLOITS.map(x => `<li class="${ACC.expl[x.id] ? 'done' : ''}"><b>${esc(x.n)}</b><span>${esc(x.t)}</span><small>${ACC.expl[x.id] ? 'Réussi' : '1 paquet'}</small></li>`).join('');
+  const df = DEFIS.map(d => { const t = ACC.paliers[d.s] || 0, v = ACC.stats[d.s] || 0, goal = d.p[Math.min(t, d.p.length - 1)], fin = t >= d.p.length;
+    return `<li class="${fin ? 'done' : ''}"><div><b>${esc(d.n)}</b><span class="rw">${fin ? 'Tous les paliers' : `Palier ${t + 1} sur ${d.p.length} : 1 paquet`}</span></div><div class="bar"><i style="width:${Math.min(100, Math.round(100 * v / goal))}%"></i></div><small>${v.toLocaleString('fr-FR')} / ${goal.toLocaleString('fr-FR')}</small></li>`; }).join('');
+  return `<div class="missions"><section><h3>Missions du jour</h3><p class="small">Trois missions par jour, renouvelées à minuit. Vous pouvez en changer une par jour. Elles comptent contre l’IA et en ligne, pas à deux sur le même appareil.</p><ul class="mis">${mis}</ul></section>
+    <section><h3>Défis</h3><ul class="mis">${df}</ul></section>
+    <section><h3>Exploits</h3><p class="small">Chaque exploit rapporte un paquet, une seule fois.</p><ul class="expl">${ex}</ul></section></div>`;
+}
+function packReveal(out){
+  openOv(`<div class="modal wide pkopen" role="dialog" aria-label="Ouverture d’un paquet"><h2>Paquet ouvert</h2><p class="small">Touchez les cartes pour les retourner.</p>
+    <div class="pkcards">${out.map((o, i) => { const d = CARDS[o.id];
+      return `<button class="pkc r${d.r}" data-ui="pkflip" data-i="${i}" aria-label="Carte ${i + 1}, face cachée"><img class="dos" src="img/ui/dos.webp" alt=""><div class="face">${withBadge(cardHTML(d), o.broye ? 'Broyeuse +' + o.broye : o.neuf ? 'Nouvelle' : '×' + owned(o.id), o.broye ? 'non' : '')}</div></button>`; }).join('')}</div>
+    <div class="acts"><button class="btn" data-ui="pkall">Tout retourner</button><button class="btn" data-ui="coll" data-tab="cartes">Voir mes cartes</button><button class="btn gold" data-ui="pkopen" ${packsLeft() ? '' : 'hidden'}>Paquet suivant (${packsLeft()})</button><button class="btn gold" data-ui="coll" data-tab="paquets" ${packsLeft() ? 'hidden' : ''}>Terminer</button></div></div>`);
+}
+function packFlip(b){ if (!b || b.classList.contains('on')) return; b.classList.add('on'); b.setAttribute('aria-label', b.querySelector('.face').textContent.trim().slice(0, 80)); sfx(b.classList.contains('rL') || b.classList.contains('rE') ? 'power' : 'cast'); }
+function cardZoom(id){
+  const d = CARDS[id], n = owned(id), mx = maxCopies(d), base = BASE_SET.includes(id), use = decksUsing(id);
+  const eco = !ACC ? '' : base ? '<p class="small">Carte de l’édition de base : elle ne se dissout pas et vous l’avez en exemplaires complets.</p>'
+    : `<p class="eco">Possédée${n > 1 ? 's' : ''} : <b>${n} / ${mx}</b> · ${fsTxt(ACC.fonds)}</p><div class="acts">
+      <button class="btn gold" data-ui="craft" data-id="${id}" ${canCraft(id) ? '' : 'disabled'}>Fabriquer (${CRAFT[d.r]})</button>
+      <button class="btn" data-ui="dissolve" data-id="${id}" ${canDissolve(id) ? '' : 'disabled'}>Dissoudre (+${DISSOLVE[d.r]})</button></div>${use && n ? `<p class="small">Utilisée dans ${use} deck${use > 1 ? 's' : ''}.</p>` : ''}`;
+  openOv(`<div class="modal zoom">${cardHTML(d, {cls:'big'})}${readHTML(d)}${eco}<div class="acts"><button class="btn" data-ui="coll" data-tab="cartes">Retour à ma collection</button></div></div>`);
+}
+
 function edOpen(id){
   const dk = deckOf(id);
   ED = dk ? {id:dk.id, nom:dk.nom, main:dk.main, cartes:[...dk.cartes]} : {id:0, nom:'Nouveau deck', main:null, cartes:[]};
@@ -3128,7 +3395,8 @@ const RULES = `<div class="modal guide" role="dialog" aria-modal="true" aria-lab
 <p>Une fois par tour, vous pouvez dépenser <b>2 points d’Influence</b> pour utiliser votre pouvoir de caste.</p>
 <h3>Mode libre ou collection</h3>
 <p><b>Mode libre</b>, sans compte : choisissez une ou deux castes, le deck de 40 cartes est tiré au hasard à chaque partie.</p>
-<p><b>Ma collection</b>, avec un compte : vous possédez vos cartes et jouez vos propres decks, de <b>30 à 40 cartes</b>, avec <b>deux exemplaires</b> au plus de chaque carte et <b>une seule</b> de chaque légendaire. Le deck peut mêler autant de castes que vous voulez : une seule donne les bonus mono-caste, deux ouvrent les cartes pont, trois ou plus forment un gouvernement de coalition. Contre l’IA, celle-ci joue un deck de départ d’une caste tirée au hasard.</p></section>
+<p><b>Ma collection</b>, avec un compte : vous possédez vos cartes et jouez vos propres decks, de <b>30 à 40 cartes</b>, avec <b>deux exemplaires</b> au plus de chaque carte et <b>une seule</b> de chaque légendaire. Le deck peut mêler autant de castes que vous voulez : une seule donne les bonus mono-caste, deux ouvrent les cartes pont, trois ou plus forment un gouvernement de coalition. Contre l’IA, celle-ci joue un deck de départ d’une caste tirée au hasard.</p>
+<p><b>Paquets et Fonds secrets.</b> Un paquet gratuit par jour (cumulable jusqu’à trois), et d’autres pour chaque exploit et chaque palier de défi. Un paquet contient cinq cartes des lots, dont au moins une rare. Les exemplaires en trop passent à la broyeuse et deviennent des Fonds secrets, qui permettent de fabriquer les cartes manquantes. Les missions du jour rapportent aussi des Fonds secrets. Missions, exploits et défis comptent contre l’IA et en ligne, pas à deux sur le même appareil.</p></section>
 <section hidden><h3>Lire une carte</h3><div class="legend"><div><span class="pearl" aria-hidden="true"></span><p><b>Influence</b> : ce que coûte la carte.</p></div><div><img src="img/ui/b-atk.webp" alt=""><p><b>Attaque</b> : les dégâts infligés.</p></div><div><img src="img/ui/b-def.webp" alt=""><p><b>Résistance</b> : les dégâts encaissés avant de quitter ses fonctions.</p></div></div>
 <h3>Ordre des effets</h3><p>Les numéros du panneau « Résolution » et les pastilles du plateau indiquent dans quel ordre les effets s’appliquent.</p></section><section hidden><h3>Mots-clés</h3><dl>
 <dt>Garde rapprochée</dt><dd>Les ennemis doivent l'attaquer en priorité.</dd>
@@ -3195,7 +3463,7 @@ if (!HEADLESS){
   document.addEventListener('click', e => {
     const ad = e.target.closest('#ov [data-add]'); if (ad){ edAdd(ad.dataset.add); return; }
     const rm = e.target.closest('#ov [data-rm]'); if (rm){ edRm(rm.dataset.rm); return; }
-    const cz = e.target.closest('#ov [data-cz]'); if (cz){ const d = CARDS[cz.dataset.cz]; openOv(`<div class="modal zoom">${cardHTML(d, {cls:'big'})}${readHTML(d)}<div class="acts"><button class="btn" data-ui="coll" data-tab="cartes">Retour à ma collection</button></div></div>`); return; }
+    const cz = e.target.closest('#ov [data-cz]'); if (cz){ cardZoom(cz.dataset.cz); return; }
     const g = e.target.closest('[data-g]'); if (g){ shelfState={q:$('#findCard').value,group:$('#family').value,y:$('.collection').scrollTop,id:g.dataset.g}; const d = CARDS[g.dataset.g]; openOv(`<div class="modal zoom">${cardHTML(d, {cls:'big'})}${readHTML(d)}<div class="acts"><button class="btn" data-ui="gal">Retour à la galerie</button></div></div>`); return; }
     const u = e.target.closest('[data-ui]'); if (!u) return; const a = u.dataset.ui;
     if(a==='journal' && G && !$('#game').hidden){
@@ -3225,6 +3493,14 @@ if (!HEADLESS){
     else if (a === 'accdel') openOv(`<div class="modal acc" role="dialog" aria-modal="true"><h2>Supprimer votre compte ?</h2><p>Votre collection et vos ${ACC ? ACC.decks.length : 0} decks seront effacés de cet appareil. C’est définitif.</p><div class="acts"><button class="btn" data-ui="coll">Annuler</button><button class="btn gold" data-ui="accdelok">Supprimer définitivement</button></div></div>`);
     else if (a === 'accdelok'){ try { localStorage.removeItem(ACC_KEY); } catch (x) {} ACC = null; FORMAT = 'libre'; DPICKS = [null, null]; closeOv(); renderPicks(); toast('Compte supprimé.'); }
     else if (a === 'dkedit') edOpen(+u.dataset.id);
+    else if (a === 'pkopen'){ const out = packOpen(); if (out) packReveal(out); }
+    else if (a === 'pkflip') packFlip(u);
+    else if (a === 'pkall') document.querySelectorAll('#ov .pkc:not(.on)').forEach((b, i) => setTimeout(() => packFlip(b), i * 160));
+    else if (a === 'misrr'){ if (missionReroll(+u.dataset.i)) collOpen('missions'); }
+    else if (a === 'craft'){ const d = CARDS[u.dataset.id]; if (craft(d.id)){ toast(`${d.n} fabriquée.`); cardZoom(d.id); } }
+    else if (a === 'dissolve'){ const d = CARDS[u.dataset.id], n = owned(d.id), use = decksUsing(d.id); if (canDissolve(d.id)) openOv(`<div class="modal acc" role="dialog" aria-modal="true"><h2>Dissoudre ${esc(d.n)} ?</h2><p>Un exemplaire part à la broyeuse : +${DISSOLVE[d.r]} Fonds secrets. Il vous en restera ${n - 1}.${use && n === 1 ? ` Elle est utilisée dans ${use} deck${use > 1 ? 's' : ''}, qui ne ser${use > 1 ? 'ont' : 'a'} plus jouable${use > 1 ? 's' : ''} sans elle.` : ''}</p><div class="acts"><button class="btn" data-ui="czback" data-id="${d.id}">Annuler</button><button class="btn gold" data-ui="dissolveok" data-id="${d.id}">Dissoudre</button></div></div>`); }
+    else if (a === 'dissolveok'){ const d = CARDS[u.dataset.id]; if (dissolve(d.id)) toast(`+${DISSOLVE[d.r]} Fonds secrets.`); cardZoom(d.id); }
+    else if (a === 'czback') cardZoom(u.dataset.id);
     else if (a === 'dksave') edSave();
     else if (a === 'edtog'){ $('#edList').classList.toggle('open'); edRender(); }
     else if (a === 'dkcopy'){ const dk = deckOf(+u.dataset.id); if (dk){ ACC.decks.push({...dk, id:ACC.nid++, nom:(dk.nom + ' (copie)').slice(0, 28), cartes:[...dk.cartes]}); accSave(); collOpen('decks'); } }
