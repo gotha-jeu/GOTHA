@@ -58,6 +58,7 @@ Les données de référence (`donnees/cartes.json`, `castes.json`, `REGLES.md`) 
 - Publié comme artifact claude.ai « Gotha — jeu de cartes ». Pour cette publication, `../polices/` est réécrit en `polices/`, car l'artifact sert `index.html` à la racine.
 - Correctif du 16 décembre 2026 : l'invité qui recharge sa page reprend la numérotation de ses actions après le dernier accusé de l'hôte. Sans cela, l'hôte les ignorait toutes.
 - Publié sur GitHub Pages le 16 décembre 2026 : https://gotha-jeu.github.io/GOTHA/ (dépôt public `gotha-jeu/GOTHA`). Le workflow `.github/workflows/pages.yml` relance simulation et e2e à chaque push sur `main`, et ne publie que si les deux passent. Le site ne contient que `jeu/`, `polices/` et la redirection `index.html`.
+- Refonte mobile du 17 décembre 2026, validée par l'auteur sur téléphone (bloc CSS `gotha-mobile-main`, fonctions `portraitPhone`, `fanHand`, `placePlateau`). En portrait sur téléphone seulement : main en éventail de cartes entières, collaborateurs dimensionnés selon leur nombre, plateau recalé pour que le cuir couvre les deux camps, bandeau d'effets masqué. Bureau et paysage inchangés.
 - **Anonymat** : l'identité de l'auteur ne doit apparaître nulle part, ni dans les fichiers ni dans les commits. Ce dépôt signe ses commits « GOTHA <gotha@localhost> » (configuration locale).
 
 ## Chantiers en attente
